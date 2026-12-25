@@ -31,3 +31,6 @@ userId → sessionId → conversationId/messageId → taskId → runId/execution
 | UI stream | principal 및 workspace별 구독; sequence/reconnect/만료 확인 |
 
 Persona/행동 원칙·승인 정책은 공통이며 공식 지식과 검증 경험은 ACL 범위에서만 공유한다. Working Memory/현재 개인 대화·업로드 파일·업무 상태를 전역 Context로 넣지 않는다. 팀장 관제는 허용된 업무·자원 메타데이터/승인·결과만 표시한다. 업무 순서의 상세 후보는 [Task Scheduler](../execution/TASK_SCHEDULER.md), 모델 및 부하 검증은 [Inference](../ai/INFERENCE.md) 참조.
+
+## 독립 Agent 실행 (D-042)
+인증 세션과 대화, Task, Agent Run 및 외부 runtimeSessionId는 별도 객체다. 동일 사용자 복수 Task도 격리하고 사용자의 별도 목표를 동일 runtime working directory/history에 자동 합치지 않는다. 공유 Ollama를 사용하되 매 실행에 허용 Context/파일/권한/예산을 매핑하고 Workspace 창과 실제 실행 수명을 분리한다. 실제 Hermes 세션 기능은 제품 ACL을 보장하지 않으므로 Core의 소유권 및 OS 격리를 적용. [Runtime](../execution/AGENT_RUNTIME.md).

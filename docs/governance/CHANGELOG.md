@@ -32,3 +32,9 @@
 - 기존 미채택 아이디어인 Core/Runtime 분리, Model Router, Feedback/Decision Memory, 성장 평가·Regression Test, AI Onboarding·Skill 인증, 능동형·야간 업무, 위임 승인, 역할별 Agent 협업을 별도 PROPOSED로 기록.
 - 관련 상세 문서/PRD·BRD/API/Data/개발 구조·인덱스·로드맵·수용 테스트 및 draw.io 논리 구조도에 연결. D-032~D-041 등록. 기존 D-001~D-031 및 단계별 Gate는 유지.
 - 공개 제품 설계만 반영, 실제 회사 업무 및 민감 자료 없음. 제품 코드 및 실환경 테스트/배포 미진행; 모든 추가 Gate NOT_RUN.
+
+## 2026-12-25 — 범용 Agent 실행 기준선 정정
+- 사용자의 신규 업무마다 기능 개발하는 구조에 대한 지적과 설계 방향 수정 요청을 반영하여 D-042 확정 방향, D-043 설계 후보, D-044 미결 등록. Windows Server 환경은 명시하되 실제 Edition/버전은 미확인.
+- 기존 Core/세션/스케줄러를 유지하고 일반 업무 동적 실행, 임시 작업 코드/제품 개발 분리, Task별 Sandbox·artifact 및 결과 전달, 미등록 Viewer와 파일 생성 분리를 명시. Hermes를 일반 업무 실행 엔진 우선 검증 후보로 격상하고 자체 Runtime 대안, 공식 API/코드 실행/Windows 지원 범위와 최소 64K context·5080 실측 제약 검토.
+- 상세 [Runtime](../execution/AGENT_RUNTIME.md), [draw.io](../architecture/AGENT_RUNTIME.drawio), 사업·제품·아키텍처·세션·실행/Plugin·AI·권한·API·데이터·협업·UI·인프라·개발 구조·수용 기준과 문서 인덱스 갱신. 일반 업무 사례를 위한 신규 전용 Tool/Plugin 구현 금지, 지속 Plugin 개발 및 기존 12개 UI 목표는 유지.
+- P1~P6 순서 유지. G-AGENT PoC 및 P6 승인 메일 E2E 제안; 전부 NOT_RUN. 제품 코드·실제 파일/메일·환경 변경·배포 없음. 문서만 수정.

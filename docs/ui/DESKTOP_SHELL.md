@@ -45,3 +45,6 @@ UI-001~012의 채택은 구현 시작이나 구체 라이브러리 확정을 의
 - Dynamic Plugin: 안전한 Tool 등록 및 로딩만 허용한다. Core와 승인/권한 계층 변경은 자기 확장의 범위가 아니다. [Plugin 설계](../execution/PLUGINS.md)와 연결한다.
 
 UI Command의 의미·전달·결과 계약은 [UI Command 계약](../api/EXTENSION_CONTRACTS.md), 전체 Tool 후보는 [Tools](TOOLS.md), 편집 가능한 논리 구조도는 [Workspace와 실행 아키텍처](../architecture/WORKSPACE_EXECUTION.drawio)를 참조한다.
+
+## 범용 업무 결과 창
+UI Tool Registry는 화면 표시와 상호작용용이며 범용 Agent가 파일을 생성할 수 있는지와 독립적이다. 승인된 실제 artifact가 있으면 기존 파일/Document/Spreadsheet 등 Viewer를 사용하고 미지원 Viewer는 인가된 다운로드와 제한 안내를 제공한다. 사용자 요구가 새로운 지속 UI 기능이면 UI-012를 적용. 임시 script 실행 자체를 브라우저 JS/HTML 또는 Plugin 활성화로 처리하지 않는다.

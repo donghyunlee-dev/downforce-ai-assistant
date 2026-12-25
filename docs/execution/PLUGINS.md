@@ -1,7 +1,7 @@
 # Hermes 기반 자기 확장 및 Dynamic Plugin
 
 ## 목표
-AI 비서가 미구현 기능을 발견하면 RTX 5080 참조 환경의 Hermes Agent를 통해 설계·개발하고 승인된 기능을 현재 사용자 업무창으로 제공하도록 한다. 기능이 없을 때 단순 불가 답변으로 끝내지 않되 자율 개발과 배포를 구분한다. 팀장 승인, 검증, 격리가 없으면 활성화하지 않는다. 코어 승인/인증/정책/감사는 자가 수정 대상이 아니다.
+AI 비서가 지속적인 제품 기능의 실제 부재를 발견하고 범용 실행/재사용만으로 요구를 만족할 수 없다면 RTX 5080 참조 환경의 Hermes 등의 개발 Agent를 통해 설계·개발하고 승인된 기능을 현재 사용자 업무창으로 제공한다. 개별 업무는 먼저 [범용 Agent Runtime](AGENT_RUNTIME.md)에서 해결하며, Excel 파일 생성 자체는 Viewer 개발 사유가 아니다. 기능이 없을 때 단순 불가 답변으로 끝내지 않되 자율 개발과 배포를 구분한다. 팀장 승인, 검증, 격리가 없으면 활성화하지 않는다. 코어 승인/인증/정책/감사는 자가 수정 대상이 아니다.
 
 ## Excel Viewer 사례
 사용자 Excel 파일 첨부 → 파일 검증/권한과 작업 Context 확인 → Registry에서 Excel Viewer 검색 → 미구현이면 요구사항, 보안·파일 크기·기능 범위·테스트 계획 작성 → 승인된 독립 작업 공간에서 Hermes 개발 작업 접수 → branch/worktree/sandbox 생성 → 실패 테스트 우선 → 구현·unit/integration/UI tests·lint/build·보안 검토 → 사용자/팀장에게 결과, 변경 diff, 실제 검증 근거 및 rollback 보고 → 팀장 명시 승인 → 버전 고정 artifact 등록 및 활성 → 기존 Workspace에 Excel viewer Window instance 열고 사용자 파일 표시. Viewer 읽기 전용부터; 수식·매크로 실행 금지, 파일 내용은 인가된 사용자·작업에만 제공. 지원하지 않는 형식 또는 구현/검증/승인 실패 시 이유와 대안 표시. 완료 전 기능을 동작했다고 표현하지 않는다.
@@ -12,7 +12,7 @@ Queue가 장기 작업을 비동기로 처리, progress/cancel/timeout/failed, r
 
 ## 자기 확장 상세 설계 (D-029~D-031, 제안)
 
-기능 확장은 모델 가중치 재학습이 아니라 **Knowledge Memory + Experience Memory + Capability Registry**의 축적이다. 기존 Registry에 해당 capability가 있으면 개발하지 않고 재사용한다. 기능의 개발, 실제 작업 실행, 운영 활성화는 서로 다른 작업이며 각 승인 범위를 준수한다.
+기능 확장은 모델 가중치 재학습이 아니라 **Knowledge Memory + Experience Memory + Capability Registry**의 축적이다. 기존 Registry의 capability 또는 범용 Tool/임시 실행 코드로 목표를 달성할 수 있으면 개발하지 않는다. 반복 실행이 필요한 Skill도 제품 Plugin과 구분한다. 기능의 개발, 실제 작업 실행, 운영 활성화는 서로 다른 작업이며 각 승인 범위를 준수한다.
 
 | 성장 수준 | 범위 |
 |---|---|
@@ -79,3 +79,6 @@ Core와 Plugin의 경계 및 runtime 계약이 우선이다. 초기부터 모든
 
 ## 추가 구현 난점 및 보완 후보
 Core(인증·승인·업무 Scheduler·Memory Manager·Audit·Tool/UI Command 검증)는 보호 영역으로 둔다. Excel/PDF/Image/Log Viewer, API Tester, DB Explorer 등 기능별 Plugin은 검증된 SDK/Manifest/API에 의존한다. 기능 추가가 반드시 핵심 React/Spring Boot 서비스의 수정·재배포로 이어지지 않도록 Plugin 격리/등록/활성화 구조를 검토한다. AI가 새 Tool을 제안해도 등록 버전·호환 API, 의존성 충돌, CSP/iframe 등 안전한 로딩 방식, 잘못된 코드 차단, CPU/RAM quota, 권한, artifact 무결성, Rollback 및 복구를 실제 테스트한다. 화면 표시 실패 시 재활성화하거나 임의 배포하지 않고 대안/현재 상태를 보고한다. 신규 기능의 사용 방법 및 테스트 증거를 지식 후보로 정리하고 [Skill 인증](../ai/GROWTH_EVALUATION.md)과 연계할 수 있다.
+
+## 일반 실행과 자기 확장의 경계 (D-042)
+제품 개발과 업무 수행을 분리한다. 일반 목표 해결용 임시 Python 등은 제한된 작업 공간에서만 정책에 따라 실행하며 제품 Git/빌드/배포/Registry에 영향을 주지 않는다. 새 Viewer를 명시적으로 요청하거나 승인된 실행 환경으로도 해결할 수 없는 영구 기능이 필요할 때만 별도 개발 승인과 활성화 승인을 거친다. D-013, D-029의 Excel Viewer E2E 및 Level 2 자기 확장 목표는 유지하되 모든 미등록 업무에 적용하지 않는다. Hermes는 일반 실행 엔진 후보와 개발 엔진 후보 모두 가능하나 실행 권한 및 Workspace를 분리한다.

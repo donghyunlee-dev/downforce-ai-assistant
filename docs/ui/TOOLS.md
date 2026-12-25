@@ -72,3 +72,6 @@ Tool은 독립적인 application lifecycle을 가진다. 하나의 Tool 타입�
 - Chromium + noVNC/WebRTC: 실제 원격 화면 및 사용자 입력 공유 확장 후보. 여러 브라우저를 띄워도 session/cookie, 다운로드, 권한이 격리되어야 한다.
 - Electron: 별도 데스크톱 제품 대안이며 현재 확정된 Web Desktop을 대체하지 않는다.
 브라우저 실행은 GPU/CPU/RAM 상태와 동시 인스턴스 수를 측정해 제한한다. 자동 로그인/권한 우회는 범위 밖이다.
+
+## Tool의 역할 구분
+UI Tool은 결과 표현 및 조작, 실행 Tool은 Agent Runtime에서 인가된 데이터를 읽거나 작업을 수행하는 capability로 구분한다. Excel Viewer가 없더라도 범용 실행 환경이 실제 파일을 생성·검증하고 Artifact로 반환할 수 있어야 한다. 새 UI Plugin이 꼭 필요한 경우만 별도 승인 후 개발. [Runtime](../execution/AGENT_RUNTIME.md).

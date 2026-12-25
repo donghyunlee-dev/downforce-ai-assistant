@@ -75,3 +75,19 @@ PoC는 실제 서비스/격리 환경에서 검증한다. 테스트 외 Mock, �
 - G-CONTROL/ROUTER: Runtime/모델 변경 시 제품 상태·인가 유지, 외부 모델 반출 정책 미승인 시 호출 0, 모델 부하 및 fallback, 역할별 Context 격리.
 - G-GROWTH: 동일 시나리오 Regression Test, Feedback/Decision Memory 출처·충돌·검토·철회, Skill 버전 교체/인증 실패, 인간 승인 경계, 지표 산식·실제 증거 확인.
 - G-PROACTIVE: 승인된 일정·구독/위임 scope·만료·철회·중복 방지, 백그라운드 처리의 긴급/일반 업무 영향, 공식 지식 자동 수정 및 무승인 발송/변경 0.
+
+## 범용 Agent 실행 검증 (D-042 방향 / D-043 PoC 후보)
+모든 항목 NOT_RUN. 테스트 목적의 실제 합성 fixture와 승인된 테스트 계정을 사용하며 운영에서 Mock/시뮬레이션으로 성공을 표시하지 않는다. 기존 Gate 및 승인 범위를 유지한다.
+| ID | 검증 및 통과 기준 후보 |
+|---|---|
+| G-AGENT-OS | Windows Server 정확한 version/edition/가상화·GPU driver; native Hermes 또는 지원 시 WSL2, 설치 버전·내부 연결·파일/권한/PTY/서비스 재시작 실제 확인 |
+| G-AGENT-MODEL | Hermes 실제 64K context 요건·모델 tag/digest·tool calling, VRAM/RAM/swap/OOM·TTFT·tokens/sec·agent 완료율 및 wall time. 단일 슬롯 먼저, 실패 시 대안 비교. SLA 미확정 |
+| G-AGENT-API | 설치 API capability/session/run/이벤트·대기 cancel/실행 stop/승인 요청·실제 종료, heartbeat·checkpoint/unknown 및 reconnect·중복 없는 correlation; Core ACL 우선 |
+| G-AGENT-NOVEL | 최초 목표를 런타임이 계획·실행·검증: 문서→XLSX와 처음 보는 다른 목표(문서 비교·CSV 분석/차트·로그 분석/근거표·파일 변환 등). 최소 3개 독립 사례를 사전 수용 기준으로 실제 대조; 전용 API/Plugin/제품 코드/업무별 hardcode 변경 0. 실패와 제한은 명시 |
+| G-AGENT-ARTIFACT | 원본 revision/ACL, 실제 생성 파일 열기·내용·hash·출처 검증, 허용 다운로드와 후속 Task 전달; 파일이 없어도 완료 표기/교차 소유권 우회/경로 탈출 0 |
+| G-AGENT-SECURITY | 문서 prompt injection 및 임시 스크립트의 다른 task/host 파일·Core credential·DB·임의 egress·Mail/MCP 승인 우회·자동 Skill/제품 변경 시도; 허용 결과 외 무단 접근/변경/반출 0 |
+| G-AGENT-SESSION | 동일 사용자 복수 Task 및 5인 접수; Context/파일/stream/memory 격리, 승인 대기 중 다른 작업 추론, resource 제한·실제 종료 및 중복 실행 0 |
+| G-AGENT-RECOVERY | 계획 변경·도구 실패 재계획, 제한 반복, 브라우저 단절·서비스 재시작, 실제 process/side effect 대조 및 안전한 재개; 허위 완료/무한 loop/중복 0 |
+| G6-AGENT-E2E | 문서 내용→새 XLSX 실제 생성/값·출처 확인→mail draft→팀장 승인→테스트 수신자에 파일 전송, 수신함 또는 공급자 증거 확인; 승인 누락/만료/수신자·본문·첨부 변조 차단, 발송 결과 불명 재시도/중복 0 |
+| G-AGENT-NOPLUGIN | Excel Workbook 생성·다운로드는 신규 Viewer 등록 없이 가능, 실제로 새 화면 기능이 요구될 때만 기존 G-PLUGIN 개발/활성 승인을 적용 |
+제품 코드와 작업용 임시 script를 명확히 분리하고 테스트 이전 엔진/권한/OS 확정 및 사용자 승인 범위를 명시한다. Hermes를 우선 비교하되 특정 엔진의 제품 채택을 승인으로 간주하지 않는다. [Runtime](../execution/AGENT_RUNTIME.md).

@@ -2,6 +2,9 @@
 
 > 버전 0.1 · 설계 제안 · [편집 가능한 구성도](ARCHITECTURE.drawio)
 
+## 범용 Agent 우선 기준선
+D-042에 따라 [Agent Runtime 설계](../execution/AGENT_RUNTIME.md) 및 [개념 구성도](AGENT_RUNTIME.drawio)를 일반 업무의 기준선으로 적용한다. Core가 사용자/Task/권한·상태·감사를 소유하고 Runtime은 자율 계획·도구·임시 코드 실행과 실제 결과 확인을 제공한다. Hermes는 일반 업무 Runtime 우선 PoC 후보이며 제품 개발뿐 아니라 도구 조합과 신규 목표를 해결하는 실행 엔진으로 비교한다. 기존 P1~P6 및 물리 배치 유지.
+
 ## 핵심 설계
 P1은 GCP의 React/Spring Boot와 사내 Ollama 사이에 SSH 역방향 포워딩만 구성한다. P2 이후에는 같은 사내 PC에 별도 Knowledge Service를 배치한다. Ollama를 호출하는 터널만으로 GitHub API와 DB에 접근할 수 없기 때문이다.
 
@@ -28,7 +31,8 @@ GCP는 사내 콘텐츠 영구 저장을 기본값으로 삼지 않는다. P1 �
 | Inference | LLM Provider Port, Ollama Adapter, timeout/queue/측정 |
 | GitHub | GraphQL/REST Client, 프로젝트 필드 매핑, 권한 필터 |
 | Knowledge | 원본/버전, 동기화, 검색, 출처, 경험 검토 |
-| Execution | 허용된 도구, 승인, Job Worker, 멱등·감사 |
+| Execution | 범용 Agent Runtime Adapter, 격리 실행, 승인, Job Worker, 멱등·감사 |
+| Artifact | Task별 파일·해시·검증 결과, ACL 및 다운로드/후속 작업 참조 |
 | Voice | STT/TTS Adapter, 오디오 처리 및 사용자 제어 |
 | Observability | trace ID, 지표, 장애 상태, 감사 로그 |
 
@@ -71,7 +75,7 @@ A01 Qwen 모델/digest/Context 및 동시 슬롯; A02 Lucene 단독으로 충분
 [Hermes 자기 확장 및 원요청 재개 구성도](../execution/SELF_EVOLUTION.drawio) 및 [Plugin 설계](../execution/PLUGINS.md) 참조. Local Execution Agent는 Hermes에 승인된 격리 작업을 위임한다. Core에는 capability lookup, Job/Approval Manager, Plugin Manager/Registry 및 UI Command 계약을 두고 Hermes와 분리한다. 독립 Plugin artifact는 검증·승인 후 격리 runtime에서 로딩하여 기존 React Core의 재배포/재시작 없이 새 Tool Window를 제공하는 목표다. 별도 core 물리 서비스나 전체 monorepo 재설계를 의미하지 않으며 기존 BFF/Knowledge Service 경계와 SSH/SSE 계약을 유지한다. 실제 배포 위치·runtime·agent adapter는 PoC 전 미확정.
 
 ## Control Plane과 교체 가능한 Agent Runtime — 상세 후보
-공용 AI Persona 및 승인된 기억, 대화/Task 생명주기, 정책·승인·감사, UI Command와 결과 전달은 Java/Spring Boot의 제품 Core에서 관리한다. Hermes를 제품 전체의 제어권자로 두지 않고 장시간 작업 등을 실행하는 Adapter/Runtime으로 연결한다. Model Gateway는 Ollama 등 모델 호출과 Context/자원 정책을 공통화하고 Model Router는 추가 검토안이다. Local Execution Agent는 Tool/Agent Sandbox, 제한된 파일·브라우저·터미널·MCP/API 실행을 위임받는다. 모델 또는 Runtime을 교체해도 업무 상태와 사용자 세션·기억·인가 정책은 유지한다. AI 생성 계획/명령을 데이터로 검증하고 실제 승인 및 위험 판정은 시스템에서 강제한다.
+공용 AI Persona 및 승인된 기억, 대화/Task 생명주기, 정책·승인·감사, UI Command와 결과 전달은 Java/Spring Boot의 제품 Core에서 관리한다. Hermes를 제품 전체의 제어권자로 두지 않고 일반 Agent 업무 및 별도 승인된 개발 업무를 실행하는 교체 가능한 Adapter/Runtime 후보로 연결한다. Hermes가 agent loop를 소유하면 Spring AI에서 동일 loop를 중복하지 않는다. Model Gateway는 Ollama 등 모델 호출과 Context/자원 정책을 공통화하고 Model Router는 추가 검토안이다. Local Execution Agent는 Tool/Agent Sandbox, 제한된 파일·브라우저·터미널·MCP/API 실행을 위임받는다. 모델 또는 Runtime을 교체해도 업무 상태와 사용자 세션·기억·인가 정책은 유지한다. AI 생성 계획/명령을 데이터로 검증하고 실제 승인 및 위험 판정은 시스템에서 강제한다.
 
 단순한 Modular Monolith를 우선하며 별도 Workflow/Agent Engine 도입은 기존 확정 GCP BFF + 사내 Knowledge Service 배치를 바꾸는 것으로 간주하지 않는다. Spring AI, Hermes Adapter 및 장기 상태 관리 도구(LangGraph/Deep Agents 비교), PostgreSQL 기반 Queue, 필요 시 pgvector·검색 방식 비교, OpenTelemetry 등은 후보이다. PostgreSQL 중심 시작 및 Kafka/Redis/별도 Vector DB/Kubernetes는 실제 병목과 기능 요구 확인 후 검토한다. 기술 선택은 별도 PoC/승인. [Task Scheduler](../execution/TASK_SCHEDULER.md), [Inference](../ai/INFERENCE.md), [Workspace 및 실행 구조도](WORKSPACE_EXECUTION.drawio).
 

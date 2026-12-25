@@ -13,7 +13,7 @@
 | Task Scheduler | 정책에 따른 우선순위·공정성·자원 배분, runnable step 선택, checkpoint 관리 |
 | Inference Worker | 현재 step별 모델 Context/토큰/timeout, 생성 완료 또는 취소 확인 후 자원 반환 |
 | Tool Worker | 조회 API, 파일 작업, 브라우저/terminal, 비동기 Tool 결과 |
-| Agent Worker | Hermes 등 장시간 개발; 독립 실행 세션, artifact 및 heartbeat |
+| Agent Worker | 일반 목표를 동적 계획·실행·재계획하는 Runtime(Hermes 등), 별도 승인된 개발; 독립 실행 세션, artifact 및 heartbeat |
 | Policy / Approval / Audit | 실행 전 인가 및 승인, 결과 확인, 실패/누락 기록; Agent가 제어할 수 없는 권한 경계 |
 
 [Workspace 및 실행 구조도](../architecture/WORKSPACE_EXECUTION.drawio) 참조.
@@ -47,3 +47,6 @@
 팀장 전용 Task Manager Tool에서 권한 내 접속자 수, 업무별 상태(대기/추론/도구/승인/실패), 대기 시간, 오류, 자원 사용률, 실행 결과 및 감사 기록을 확인한다. 우선순위 조정, pause/resume/cancel/승인은 별도 권한 정책이다. 직원은 자신의 업무만 확인한다. LLM·GPU 작업에 대한 예상 대기시간을 실측하기 전 정확한 완료 시각을 표시하지 않는다.
 
 초기 5명 접수, 세션·파일·stream·도구 격리, 안전한 긴급 업무 전환, 짧은 질의 대기, starvation/queue full/중복/동일 자원 충돌, 승인 대기 중 슬롯 반환, 취소 및 장애 재개, 잘못된 결과의 귀속 방지, CPU/GPU/RAM 자원 충돌 시 동작을 검증한다. 실측 지표는 queue wait, TTFT, 추론 tokens/sec, task completion time, p50/p95, 처리량, peak VRAM/RAM, 실패/재시도·취소·slot 누수. 합의된 SLA는 아직 없다. [검증](../delivery/EXTENSION_TESTS.md) 참조.
+
+## 동적 Agent 실행 — D-042 기준선
+업무별 static DAG 또는 Agent 역할을 미리 구현하지 않는다. Agent가 다음 행동을 정하고 결과에 따라 계획을 수정할 수 있으며 Core가 실행 범위·의존성·정책·예산을 검증하고 체크포인트를 보존한다. Runtime 내부 agent loop가 장시간 추론을 점유할 때 실제 inference admission 제어 가능성·취소·중복 방지를 검증한다. Hermes의 webhook/API run completion, SSE 및 승인/stop/cancel 지원을 설치 버전에서 확인하며 Core 작업 상태를 대체하지 않는다. [Runtime](AGENT_RUNTIME.md).

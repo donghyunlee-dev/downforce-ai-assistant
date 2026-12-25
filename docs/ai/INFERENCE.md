@@ -19,3 +19,6 @@ AI의 정체성·기억·업무 상태는 모델과 분리하여 교체 가능�
 
 ## 병렬 처리 실험 후보
 사용자 수와 병렬 inference slot 수는 다르다. 기준 참고값은 OLLAMA_NUM_PARALLEL=1, OLLAMA_MAX_LOADED_MODELS=1, OLLAMA_CONTEXT_LENGTH=8192이며 실제 설치 버전과 모델 지원, 메모리 실측 후에만 운영 적용한다. OLLAMA_MAX_QUEUE 등은 실제 엔진 버전의 지원 및 App Queue와의 이중 대기 동작을 확인한다. 슬롯 당 4K/8K/16K 등 Context, KV cache의 메모리 증가를 모델 구조·정밀도와 함께 측정한다. 2개 이상 병렬 슬롯 및 긴 Context는 1 슬롯을 통과한 후 평가한다. 5명 동시 접수에서 Queue 대기와 사용자별 추론/도구 실행 시간을 분리 측정한다. 5명이 동시 추론할 수 있다고 가정하지 않는다. 공식 참고: https://docs.ollama.com/faq
+
+## Hermes 일반 업무 호환성 검증
+Hermes 공식 [Quickstart](https://hermesagent.com/docs/getting-started/quickstart) 및 [Provider](https://hermesagent.com/docs/integrations/providers) 문서는 Tool 사용 시 최소 64,000 context tokens를 요구한다. P1 일반 대화의 4K/8K/16K 실험과 다르며 Ollama의 실제 context를 검증한다. 5080 16GB에서 64K KV cache/weight/runtime 메모리 및 throughput을 기록해 실제 업무 완료률과 함께 엔진 채택 여부를 판단한다. 무리하게 context 제한을 우회하거나 외부 모델로 fallback하지 않는다. Hermes 불충족 시 동일 Core의 자체 Agent Runtime 후보를 비교. [Runtime](../execution/AGENT_RUNTIME.md).

@@ -54,3 +54,6 @@ plugin/task/execution/approval feature의 Port로 Hermes Adapter, capability loo
 
 ## 업무 동시성 및 교체 가능한 실행 엔진 — 후보
 기존 물리 배치는 유지하고 사내 서비스 내부 feature를 task, scheduler, inference, execution, approval, workspace, knowledge, observability로 분리한다. Task Scheduler의 독립 Task/Inference/Execution Queue, 정책·승인·이벤트, model/agent adapter, checkpoint와 결과 라우팅은 [Task Scheduler](../docs/execution/TASK_SCHEDULER.md)에 상세화한다. Control Plane이 상태와 인가를 소유하며 Hermes/Tool은 Runtime adapter로 한정한다. PostgreSQL 정본, 초기 단일 추론 슬롯, Spring AI/Workflow 도구 및 Model Router는 별도 검증/승인 후 확정한다. P1의 영속화 미포함 원칙 및 P1~P6 Gate를 보존한다.
+
+## 범용 Agent Runtime 기준선
+기존 task/execution/approval에 AgentRuntimePort 및 Hermes Adapter 우선 PoC, 필요 시 자체 Spring AI + 격리 Worker Adapter를 비교한다. 하나의 runtime이 agent loop를 수행할 때 Core가 같은 loop를 중복하지 않는다. Artifact feature 후보는 파일 저장/검증/hash/ref/다운로드·ACL을 관리; 작업 임시 코드와 제품 개발용 Plugin Job은 구분한다. Core가 인증·대화·Task/상태·승인·감사를 소유하고 runtime ID와 실제 결과를 매핑한다. P1 단순 모델 연결은 유지하며 범용 실행 PoC를 P2 기반 이후 우선 검증. [Runtime](../docs/execution/AGENT_RUNTIME.md).

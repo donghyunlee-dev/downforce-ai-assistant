@@ -44,3 +44,14 @@ P1 구현 승인 전: 실제 장비/OS/JDK/Boot/Node/모델 tag와 네트워크,
 - 위임 승인, Morning Briefing·Watcher·정기 보고·야간 배경 작업 (정책 및 운영 검증 이후).
 - 추가 시각화 Tool, 실시간 공유 원격 브라우저 방식, Window 조작/배치 정책 상세 (P5/확장 A/B 검증).
 각 후보의 도입/순서/기술·수치와 운영 정책은 [결정 등록부](../governance/DECISIONS.md) 및 [추가 검증](EXTENSION_TESTS.md)을 근거로 팀장 결정 후 승인한다. 코드 구현은 여전히 미진행이다.
+
+## 범용 Agent 실행 검증 우선순위 (D-042/D-043)
+기존 P1~P6 순서·Gate와 UI/자기 확장 목표는 유지한다. 일반 업무의 성공을 확장 B Plugin 개발 이후로 미루지 않도록 P2에서 읽기/영속 기반이 확보된 후, 승인된 범용 실행 최소 PoC(G-AGENT)를 우선 수행하는 후보를 추가한다. 단순 대화 G1은 agent 전체 검증이 되지 않는다. P6 이전에는 부작용 없는 합성 fixture와 인가된 읽기/isolated output만 실행; 회사 데이터, 제품 코드 변경, 메일 실제 발송 등은 해당 Gate와 팀장 승인 필요. P6 E2E에서 승인된 테스트 메일 발송 및 다중 사용자·복구를 검증한다. UI 및 신규 Plugin은 제품의 독립 목표로 유지하되 일반 업무에 강제 선행하지 않는다.
+| 후보 PoC | 목적 |
+|---|---|
+| AR-P1 | 실제 Windows Server 버전/Edition과 Ollama/Qwen, Hermes native 또는 가능 시 WSL2 지원, 64K effective context 메모리·속도, API capability 확인 |
+| AR-P2 | 독립 일반 Agent run, Workspace 파일·코드·회수, Policy 강제·도구 결과/실패·SSE/취소 |
+| AR-P3 | 등록되지 않은 목표 여러 개를 같은 Runtime에서 수행, 실제 파일 검증·artifact 저장/다운로드, 제품 코드·전용 Tool/Plugin 변경 0 |
+| AR-P4 | 복수 세션, agent loop 추론 슬롯·tool/승인 대기, 중단/reconnect/재개 및 실패·권한·공정성 |
+| AR-P5 (P6) | 통합 문서→XLSX→승인→테스트 메일 및 변조/중복/UNKNOWN 부정 테스트 |
+전부 NOT_RUN. Hermes가 주요 요건을 충족하면 우선 활용하고 실패/제약 시 자체 Spring AI/격리 Worker를 비교한다. 기술 채택·구현 착수·운영 정책은 별도 승인. [Runtime](../execution/AGENT_RUNTIME.md), [수용 기준](EXTENSION_TESTS.md).

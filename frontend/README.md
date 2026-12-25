@@ -50,3 +50,6 @@ modules/plugins는 Plugin Registry 조회·상태·승인 연계·버전 고정 
 
 
 확정 UI의 논리 구조는 DesktopShell → CommandBar Overlay 및 WorkspaceManager → Canvas/WindowManager/ToolRegistry → 개별 Tool instance. Conversation은 일반 Tool이고, 기본 화면에 고정 채팅/LNB/Dashboard를 두지 않는다. Canvas의 world 좌표와 viewport(pan/zoom)를 처음 설계부터 분리한다. 추가 후보 디렉터리 canvas/layout/dispatcher/registry/tools의 책임은 기능 경계에 따라 결정하며 실제 Scaffold는 승인 전 작성하지 않는다. UI Command를 사용자 직접 조작과 같은 Window API에 연결하고, UI 상태와 서버 Task 상태는 분리한다. [UI](../docs/ui/DESKTOP_SHELL.md), [계약](../docs/api/EXTENSION_CONTRACTS.md), [Tool 후보](../docs/ui/TOOLS.md).
+
+## 범용 업무 결과 표현
+tasks/approvals/workspace/tools를 재사용하고 authorized artifact 참조를 통해 결과·검증 상태·다운로드를 제공한다. 각 업무마다 전용 UI/Plugin을 생성하도록 강제하지 않는다. Viewer는 선택적 결과 표현이며 UI-012의 지속 기능 확장 요구는 유지한다. Hermes 내부 API에 브라우저가 직접 접근하지 않는다.

@@ -91,3 +91,6 @@ Gradle/CLI Agent, 가상 Display/VNC 인코딩, 브라우저 탭 및 미디어 �
 ## 자기 확장 개발 부하 및 운용 후보 (D-030)
 
 RTX 5080급 16GB VRAM/32GB system RAM 단일 PC에서 Ollama/Qwen 추론과 Hermes 개발 loop, Git/Docker sandbox, Node test/build, Playwright가 공유하는 VRAM·RAM·CPU·디스크·네트워크를 측정한다. 초기 development worker 동시성 1과 제한된 Queue를 제안하며 대화 접수와 개발 작업은 별개이다. 빌드와 브라우저 테스트는 CPU/RAM quota·timeout·격리, LLM 추론은 슬롯·우선순위/취소 규칙을 사용한다. 장기 작업 상태/결과는 영속 Job ID로 보존하고 서비스 재시작 이후 실제 상태를 대조한다. 승인을 우회하는 자동 Package 설치/네트워크 접근/host mount 금지. 실제 Hermes 호출·completion event·취소·복구 방식과 로컬 성능은 검증 전이다.
+
+## Windows Server 기반 범용 Agent 운영
+사내 호스트는 Windows Server 환경이며 정확한 버전/Edition·드라이버와 WSL2/격리 기능 지원은 OPEN이다. Hermes native 가이드는 Windows 10/11을 명시하므로 현장 호환성을 별도 확인하고 WSL2 가능 시 대안 비교(PTY 등). host Ollama와 cross-boundary 네트워크/권한을 검증하며 외부 포트 공개 금지. 로컬 Hermes API 및 Core adapter만 내부 인증 접근, CPU/RAM/disk quota·task별 권한/파일·프로세스 종료 검증. 공식 문서의 Hermes 64K context 요건은 P1 일반 추론과 별도 실측해야 한다; 5080 16GB VRAM/32GB RAM에서 안정성·성능 미충족 시 엔진 대안 비교. [Runtime 및 공식 출처](../execution/AGENT_RUNTIME.md).

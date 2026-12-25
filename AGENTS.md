@@ -23,3 +23,6 @@
 
 ## 완료 기준
 구현 작업은 테스트 결과, 변경 범위, 검증 환경, 미검증 항목, 승인 필요 사항을 보고한다. 추정치를 실측으로 표시하지 않는다. Public 저장소에 Windsoft UI를 도입하지 않는다.
+
+## 범용 Agent 개발 기준
+[D-042](docs/governance/DECISIONS.md) 및 [Agent Runtime](docs/execution/AGENT_RUNTIME.md)을 일반 실행의 기준선으로 삼는다. 업무마다 새 제품 기능/API/Plugin을 구현하는 구조 및 사례별 하드코딩 금지. 임시 작업 스크립트의 승인된 제한 실행과 제품 소스 개발을 구분한다. 런타임 선택 및 정책/권한·실제 실행·제품 구현은 별도 승인한다. Hermes 우선 PoC는 채택 완료를 의미하지 않는다.

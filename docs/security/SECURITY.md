@@ -16,3 +16,6 @@ PTY의 자유 입력은 명령 문자열 검사만으로 신뢰하지 않는다.
 ## 자기 확장 실행 경계 (D-029 후보 상세)
 
 Plugin development sandbox에는 사용자의 원본 Excel 등 실제 업무 파일, Core credentials/DB 쓰기 권한을 제공하지 않는다. 승인된 합성 fixture로 테스트한다. immutable artifact의 provenance/hash/서명·의존성·권한 및 실제 검증결과를 활성화 승인과 묶고 변경 시 재승인한다. Plugin runtime은 별도 격리 origin 및 sandbox iframe, 제한된 host message contract와 short-lived dataRef 후보를 검증한다. same-origin Core DOM/쿠키/토큰·임의 egress/host filesystem 접근을 허용하지 않으며 sandbox만으로 안전하다고 가정하지 않는다. 원요청 재개 직전 ACL 및 fileRef 만료·취소를 확인한다. 읽기 전용 Excel은 압축 팽창/크기/형식 제한과 외부 링크·수식·매크로 실행 금지를 적용한다.
+
+## 범용 Runtime의 강제 경계
+Agent가 생성한 모든 코드를 비신뢰 실행으로 분류한다. 단순 명령 문자열 검사, Hermes profile/session, 환경변수 제거 또는 WSL만으로 격리를 보장하지 않는다. 실제 OS/컨테이너/VM 저권한 경계·read-only 입력·task별 출력·egress 제한·quota·secret 제외를 검증한다. Agent가 MCP/메일/HTTP/Shell로 외부 변경을 직접 하지 못하게 Core 승인 broker 경로만 허용한다. immutable artifact 검증 및 인가된 다운로드, 압축/매크로/외부 링크/악성 입력·수식 문자열 검사, 권한 철회 및 결과 버전 확인. Hermes API server는 loopback과 Core 전용 인증으로 제한하며 native Windows/WSL의 실제 격리·파일/네트워크 경계를 검증한다. [Runtime](../execution/AGENT_RUNTIME.md).

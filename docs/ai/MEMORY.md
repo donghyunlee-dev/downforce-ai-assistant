@@ -32,3 +32,6 @@ Knowledge Memory(공식 업무 지식), Experience Memory(검증·승인된 문�
 | Decision Memory | 승인된 의사결정, 근거, 범위, 적용일·철회 | 결정/검토안/폐기 여부 구분, 관련 source revision 및 승인 참조 |
 
 Semantic/Episodic/Procedural/Organizational/Working Memory와 결합한다. AI가 생성한 문서를 다시 인용했다고 독립 검증된 사실이 되는 것이 아니다. 출처와 테스트 증거를 확인하고 그 지식이 오래되었거나 반박되면 재검토/회수한다. 회사 공통 및 팀 기억은 해당 ACL의 사용자만 사용하며 개인 Working Memory와 원문은 공유하지 않는다. Vector DB에 모든 내용을 무분별하게 적재하지 않고 데이터 유형, 검증 상태, 출처, 보존·삭제를 기준으로 분리한다. 성장 평가와 업무 인증의 상세 후보는 [성장 평가](GROWTH_EVALUATION.md).
+
+## 범용 실행의 경험과 Skill
+세션별 임시 스크립트, 도구와 실제 결과·실패를 검증 근거로 연결하며 그대로 공용 Skill/Memory에 자동 등록하지 않는다. 반복 가능하고 검증된 절차는 ACL·버전·테스트·승인에 따라 재사용 후보화한다. Hermes 내부 session history와 자동 학습/Skill은 제품 정본과 분리하고 cross-user recall 및 전역 쓰기를 금지/검증한다. [Runtime](../execution/AGENT_RUNTIME.md).

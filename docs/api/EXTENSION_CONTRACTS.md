@@ -64,3 +64,13 @@ Command에는 workspaceId, commandId, runId/taskId, sequence, schemaVersion 및 
 
 ## 업무 상태 및 이벤트 보완 — 후보
 대화 Run, Task, step/실행 attempt, Workspace를 독립 식별한다. 작업 접수는 비동기 202 및 본인 Task 참조; 사용자별 status/queue 위치(공개 가능한 범위)/progress/approval/result events 전달. 완료 전 브라우저가 종료되어도 P2+ 영속 Task를 서버에서 유지한다. 단계별 persist한 상태와 sequence 기반 replay/reconnect, 상태 조회 fallback을 사용한다. 실시간 이벤트에는 다른 사용자의 대화·업무 내용·첨부 참조가 포함되지 않는다. Task 관리 요청(우선순위 변경, 승인, pause/resume/cancel)은 주체별 권한·상태 버전·멱등성을 검증할 것. 화면 닫기와 업무 취소를 별도 API로 처리할 것. 자세한 실행 설계는 [Task Scheduler](../execution/TASK_SCHEDULER.md).
+
+## 범용 Agent 및 업무 Artifact 계약 후보
+기존 Task API를 재사용한다. Core가 taskId/agentRunId와 runtimeInstance/runtimeSessionId/remoteRunId를 내부적으로 연결하고, owner/team/conversation/workspace 및 권한 scope와 수행 예산, plan/policy revision을 바인딩한다. 실제 runtime API는 Core adapter에 감추고 session/run/step 시작, 도구 결과, 상태, 승인 요청, artifact.publish, 최종 증거·실패·취소·UNKNOWN 이벤트를 sequence/correlation과 함께 보존한다.
+| 후보 Method/Path | 목적 |
+|---|---|
+| POST /api/v1/tasks | 목표 + conversation/workspace + authorized input refs; 202/taskId |
+| GET /api/v1/tasks/{id}/artifacts | 소유권 및 ACL 내 검증된 결과 |
+| GET /api/v1/artifacts/{id} | 검증된 메타데이터 및 revision |
+| GET /api/v1/artifacts/{id}/content | 인가된 파일 다운로드/미리보기; 불가 파일명·MIME 검사 |
+파일을 직접 만들어야 하는 업무마다 전용 API 생성 금지. 파생 artifact를 다른 단계에 전달할 때 task owner, revision, hash와 목적 권한 검증. 외부 전송 draft는 artifactId/hash, 수신자, 본문·정책 버전을 승인과 결합; 재검증 후 발송하고 원격 결과 불명은 UNKNOWN. [Runtime](../execution/AGENT_RUNTIME.md).

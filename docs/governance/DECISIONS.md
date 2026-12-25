@@ -45,6 +45,9 @@
 | D-039 | PROPOSED | 역할별 Main/Developer/Reviewer/Knowledge Manager/Help Desk, 동일 모델 순차 공유 및 Context 격리 | 12-25 아이디어 / [Architecture](../architecture/ARCHITECTURE.md) |
 | D-040 | PROPOSED | 확정 UI의 세부 운영·구현 후보: Tool 카탈로그, 사용자 조작 우선, 독립 상태/실행, Command 검증/ACK, 좌표·Mini Map·Undo, 화면/음성 동기화·리소스 관리, 브라우저 방식 비교 | 12-25 검토 / [Shell](../ui/DESKTOP_SHELL.md), [Tools](../ui/TOOLS.md), [API](../api/EXTENSION_CONTRACTS.md) |
 | D-041 | OPEN | 실제 동시 추론 설정·우선순위 수치·중복 판별·pause/resume·worker 및 lease 방식, UI 라이브러리/라이선스, router/외부 반출·정기 일정·Skill 평가 정책 | 12-25 미검증; D-024~027 유지 |
+| D-042 | CONFIRMED | 범용 Agent 중심 제품 방향: 세션별 동적 목표 계획·범용 도구/격리 코드 실행·검증·재판단. 예시/새 업무마다 Core/API/Plugin 개발하지 않음. 일반 실행과 지속 기능 개발 분리; 사내 호스트 Windows Server 환경 | 12-25 사용자의 방향 수정 지시 및 환경 명시 / [Runtime](../execution/AGENT_RUNTIME.md) |
+| D-043 | PROPOSED | Hermes를 개발 전용이 아닌 일반 업무 Runtime 우선 PoC 후보로 비교, Core 상태·권한·승인·감사 보존, 자체 Spring AI/Worker 대안, Task별 Sandbox·Artifact 계약 및 G-AGENT/AR-P1~P5 검증 | 12-25 설계/공식 문서 검토 / [Runtime](../execution/AGENT_RUNTIME.md), Architecture, API, Roadmap, Tests |
+| D-044 | OPEN | 실제 Windows Server Edition/버전·native/WSL2/격리, Hermes 설치 버전/API 지원·세션/권한·64K context와 5080 성능, 엔진 채택, 임시 코드 승인 범위·의존성·파일 보존·외부 연결 및 Gate 구체 배치/수치 | 12-25 검증 전; D-024~027/D-031/D-041 유지 |
 
 D-012 세부 목표(실제 작업과 복수 검색 창의 실시간 표시 및 결과 문서화)는 [Tool 설계](../ui/TOOLS.md)에 보완하였다. D-019 상세 후보 및 자원 추정은 실측 미완료이며 D-025/D-026의 기술·성능 결정은 OPEN을 유지한다. 기존 SSH 역방향 터널을 변경하는 결정은 없으며 Outbound WSS는 확장 후보이다.
 
@@ -54,3 +57,5 @@ D-012 세부 목표(실제 작업과 복수 검색 창의 실시간 표시 및 �
 - D-006의 5인 독립 사용자 요구 및 D-018의 3개 Queue 설계 후보를 혼동하지 않는다. 실제 RTX 5080 처리량 및 Hermes 다중 세션은 검증 전이다.
 - 앞선 추가 기획 검토안의 기본 선택값은 실제 사용자 승인으로 간주하지 않는다. UI 12개 외 추가 성장·운영·모델·스케줄 세부·Agent 아이디어는 PROPOSED/OPEN이며 구현 시작 승인도 없다.
 
+## D-042의 기존 설계 정정
+업무별 사전 기능 목록 및 미구현 업무마다 Plugin을 개발해야 한다는 해석을 폐기한다. D-013/UI-012와 D-029의 지속적인 제품 기능 자기 확장 목표 및 별도 개발·활성화 승인은 유지하되 일반 업무 수행의 선행 조건이 아니다. D-032/D-033의 Core/Runtime 분리를 활용하며 Hermes 역할의 개발 전용 해석을 D-043으로 확장 검토한다. 기술 선택과 구현 시작·권한 변경 및 실제 장비 검증은 승인되지 않았다.

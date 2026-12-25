@@ -69,3 +69,6 @@ G1 시작 전: GCP VM 및 사내 PC OS/드라이버, 회사 외부 접속 도메
 
 ## 추가 요구의 검증
 기존 G1~G6은 그대로 유지한다. 5명 독립 사용자, OS UI 12개, 팀장 승인/협업, Help Desk, 원격 Tool, Hermes Plugin의 추가 Gate와 음성 상세는 [확장 검증](EXTENSION_TESTS.md), [로드맵](ROADMAP.md) 참조. 5명 사용 요구는 확정이나 GPU 병렬 처리량과 SLA는 실측 전 미확정이다.
+
+## 범용 Agent 기준선 보완
+P1은 단순 추론·접수만 검증하며 기존 Gate 순서를 유지한다. P2 읽기/영속화 기반 확보 이후 범용 Agent Runtime을 실제 Windows Server/Ollama에서 비교하는 G-AGENT 후보, P6에서 범용 실행·파일→승인된 메일을 통합 검증하는 수용 조건은 [확장 검증](EXTENSION_TESTS.md)에 정의한다. 사례별 API/Plugin/Workflow 구현으로 범용성을 통과할 수 없다. 실장비/업무/승인 PoC는 NOT_RUN.

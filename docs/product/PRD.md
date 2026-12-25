@@ -1,6 +1,6 @@
 # Downforce AI Assistant — PRD
 
-> 버전 0.1 · 검토용 · BRD 요구사항 B01~B14 대응
+> 버전 0.1 · 검토용 · BRD 요구사항 B01~B15 대응
 
 ## 제품 원칙
 화면에 사실을 표시하기 전에 근거를 확보한다. 답변의 자연스러움보다 정확성, 작업 성공보다 권한 통제를 우선한다. 사용자 간 대화·업무 상태를 공유하지 않는다.
@@ -60,12 +60,14 @@ P5에서 Dockview를 후보로 검토한다. LLM 출력은 HTML/JavaScript로 �
 | F16 | 성장 | 공식 문서 부족 발견 및 문서 초안, 검증된 경험 재사용, 근거·버전 추적 |
 | F17 | OS 기반 UI | UI-001~012 전부 구현 및 수용 시험 |
 | F18 | 터미널 및 브라우저 | 실제 독립 PTY, 복수 Browser 창에서 실시간 명령 출력·검색 과정과 결과 표시, 인가된 사용자 직접 조작, 결과 Document 창, 사용자별 격리·위험 작업 통제. [상세 및 PoC](../ui/TOOLS.md) |
-| F19 | 기능 자기 확장 | Excel 예시에서 미구현 기능 탐지→계획→격리 개발·테스트→팀장 승인→등록→동일 Workspace 표시, 실패 시 복구 |
+| F19 | 기능 자기 확장 | 지속적인 제품 기능(예: Excel Viewer)이 실제로 필요할 때 별도 개발→검증→팀장 승인→등록→동일 Workspace 표시, 실패 시 복구 |
+| F20 | 범용 Agent 업무 실행 | 새 목표를 동적 계획→격리 실행→검증/재계획, 신규 제품 기능·하드코딩 없이 실제 artifact 및 근거 생성 |
+| F21 | 독립 Agent 실행 및 결과 전달 | 대화·Task·run·파일·권한 매핑, 상태/재접속/취소/승인, 인가된 artifact 다운로드 및 단계 간 참조 |
 F09 및 기존 Workspace 정의는 [Desktop Shell](../ui/DESKTOP_SHELL.md)의 12개 요구로 구체화한다. 관리·승인 화면도 고정 사이드바/Dashboard 대신 독립 Tool 창으로 제공한다. F10의 승인 주체는 위험하거나 결정이 필요한 작업에서는 반드시 팀장이다. 단계 배치는 [로드맵](../delivery/ROADMAP.md) 참조.
 
 ## F19 자기 확장 사례의 상세 수용 기준 (D-029, 제안)
 
-기능 부재를 감지하면 기존 요청과 권한 있는 파일 참조를 보존하고 개발 Job 상태/실제 Terminal 로그를 독립 창에서 표시한다. Hermes는 승인된 격리 Workspace로 개발하고 검증 증거를 제출한다. 팀장 활성화 승인 후 Registry를 갱신하여 기존 Core 서비스 재배포 없이 같은 사용자 Workspace에서 원래 파일의 실제 데이터를 표시한다. 재접속·취소·실패·반려·rollback을 처리하며 동일 기능 요청은 승인된 활성 Plugin을 재사용한다. 최초 PoC는 읽기 전용 Excel Viewer이며 .xlsx부터 검증, 복잡한 Excel 편집/매크로·수식 실행/완전 호환은 범위 밖이다. 구체 설계·단계는 [자가개발](../execution/PLUGINS.md) 및 [확장 검증](../delivery/EXTENSION_TESTS.md) 참조.
+일반 범용 실행으로 해결할 수 없고 지속 제품 기능이 실제 필요하다고 판단한 경우에만 개발 요청을 제안한다. 그 기능 부재를 감지하면 기존 요청과 권한 있는 파일 참조를 보존하고 개발 Job 상태/실제 Terminal 로그를 독립 창에서 표시한다. Hermes는 승인된 격리 Workspace로 개발하고 검증 증거를 제출한다. 팀장 활성화 승인 후 Registry를 갱신하여 기존 Core 서비스 재배포 없이 같은 사용자 Workspace에서 원래 파일의 실제 데이터를 표시한다. 재접속·취소·실패·반려·rollback을 처리하며 동일 기능 요청은 승인된 활성 Plugin을 재사용한다. 최초 PoC는 읽기 전용 Excel Viewer이며 .xlsx부터 검증, 복잡한 Excel 편집/매크로·수식 실행/완전 호환은 범위 밖이다. 구체 설계·단계는 [자가개발](../execution/PLUGINS.md) 및 [확장 검증](../delivery/EXTENSION_TESTS.md) 참조.
 
 ## 확정 UI의 사용자 경험
 일반 페이지나 고정된 챗봇 패널을 메인 화면으로 삼지 않는다. AI와 사용자가 빈 Desktop Canvas에서 필요한 독립 Tool 창들을 열어 작업한다. 질문/업무 지시는 최상위 Command Bar 또는 음성으로 입력하고 기록은 Conversation Tool로 본다. 사진/이미지는 Image Viewer, 문서는 Document Tool, 이외 업무 결과도 적합한 Tool을 실행해 표시한다. 여러 문서/데이터/차트/터미널/브라우저 등 다중 인스턴스를 조합할 수 있어야 한다. AI와 사용자 모두 Window Manager를 통해 조작하고 업무별 Virtual Desktop, 복원, Infinite Canvas 및 Auto Layout을 지원한다. 상세 UI-001~012와 후보 설계는 [Desktop Shell](../ui/DESKTOP_SHELL.md), [Tool 카탈로그](../ui/TOOLS.md), [UI 계약](../api/EXTENSION_CONTRACTS.md) 참조.
@@ -74,3 +76,6 @@ F09 및 기존 Workspace 정의는 [Desktop Shell](../ui/DESKTOP_SHELL.md)의 12
 다른 브라우저를 사용하는 5명이 각자의 Task/대화/작업과 결과를 독립적으로 관리할 수 있어야 한다. 접수/처리량/추론 동시성은 별도 지표이다. 추론과 Tool 실행/승인 대기를 분리하고 공정성/우선순위/복구/충돌 방지의 후보 설계는 [Task Scheduler](../execution/TASK_SCHEDULER.md)에 정의한다. 업무별 영속 상태 및 복구는 단계별 저장 계층 도입 이후 검증을 요구하며 초기 P1 메모리 제한을 유지한다.
 
 미채택 기능 제안(추가 성장 측정·Skill 인증/온보딩, 능동 업무/야간 점검, Model Router/위임 승인, 역할별 Agent)은 [결정 등록부](../governance/DECISIONS.md)의 상태에 따라 별도 제품 승인 전 구현하지 않는다.
+
+## 범용 Agent 실행의 핵심 수용 기준 (D-042)
+동일 실행 기반에서 문서 분석·새 Excel 파일 생성·메일 초안/승인 발송, 추가로 처음 보는 파일 분석·보고서·차트 등의 업무를 처리한다. Excel 생성과 Viewer(화면 표시)는 서로 별개이다. 업무마다 API/Plugin/화면·제품 코드 변경을 요구하지 않으며 임시 작업 스크립트는 인가된 Sandbox 안에서만 실행한다. 성공은 실제 파일과 정확한 내용, 출처, 승인된 외부 결과로 판단한다. 개별 공급자 및 미지원 자료는 제한을 설명한다. [Runtime](../execution/AGENT_RUNTIME.md), [Gate](../delivery/EXTENSION_TESTS.md).
