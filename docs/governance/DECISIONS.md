@@ -32,5 +32,8 @@
 | D-026 | OPEN | 기존 설계의 목표 지표 및 P5/P6 이후 확장 단계 순서/범위, 확정된 5명 요구(D-006)의 실제 부하 성능·GPU 슬롯·SLA | 검증 전 |
 | D-027 | OPEN | Public이 아닌 운영 업무 저장소의 이름·ACL·보존·연동 자격증명 | 사용자 별도 승인 |
 | D-028 | PROPOSED | 초기 공개 벤치마킹 자료를 PoC 후보 및 비교 근거로 관리; 제품 UI 자체 개발 유지; 실제 검증 전 기술 확정 금지 | 12-23 조사, [벤치마킹](../development/BENCHMARKS.md) |
+| D-029 | PROPOSED | D-013/D-021 상세: Level 2 자기 확장, 요청 보존·비동기 Hermes 개발/실제 로그·승인·version 고정 artifact 동적 로딩 및 동일 Workspace 원요청 재개, capability 재사용; Level 1~4 성장 구분 | 12-25 자기 확장 검토 / PLUGINS, Architecture, PRD, API, UI, Memory, Data, Security, frontend/backend |
+| D-030 | PROPOSED | 5080 단일 개발 작업 Queue 및 자원 quota, B-P1~B-P6 세부 PoC 및 G-PLUGIN 검증 항목. 기존 P1~P6 Gate 유지 | 12-25 자기 확장 검토 / INFRA, ROADMAP, EXTENSION_TESTS |
+| D-031 | OPEN | Hermes 외부 호출/완료·취소 계약, 개발 모델 품질·실제 속도·RAM/VRAM, Plugin runtime origin/배포 위치·권한/manifest 계약·지원 Excel 범위, 활성 승인·재개·rollback 실제 검증 | 12-25 자기 확장 검토 / PLUGINS·EXTENSION_TESTS; 구현 승인 및 실측 전 미확정 |
 
 D-012 세부 목표(실제 작업과 복수 검색 창의 실시간 표시 및 결과 문서화)는 [Tool 설계](../ui/TOOLS.md)에 보완하였다. D-019 상세 후보 및 자원 추정은 실측 미완료이며 D-025/D-026의 기술·성능 결정은 OPEN을 유지한다. 기존 SSH 역방향 터널을 변경하는 결정은 없으며 Outbound WSS는 확장 후보이다.

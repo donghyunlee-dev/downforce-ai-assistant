@@ -38,3 +38,8 @@ Job, task, approval 상태는 각각 분리하고 traceId, resource/version, own
 | Browser remote view | frame/RFB 입력, resize, control transfer | noVNC 또는 WebRTC 검증, 화면/입력 전용 |
 | 실행 Tool | open_terminal, execute_command, open_browser, navigate_browser, open_document, close_window, update_task | schema 및 인가 검증, 위험 작업 별도 승인 |
 Session 생성/종료 API, sequence/replay 범위, reconnect/timeout/최대 세션 수, 사용자·AI 제어권 전환 계약은 OPEN. UI Window를 닫았다고 프로세스가 종료되었다고 가정하지 않으며 종료 확인 후 자원을 회수한다. 승인 및 권한 철회 시 해당 채널을 차단한다. 화면 스트리밍과 실행 제어는 분리한다.
+
+## 자기 확장 요청/재개 계약 후보 (D-029)
+
+Plugin 개발 요청에는 requestId, requester/owner/team, runId, workspaceId, requestedCapability, originalTaskId, authorizedFileRef(만료 가능), idempotencyKey, requiredPermissions, planVersion을 저장한다. 원본 파일을 Hermes 개발 요청 body나 공개 GitHub에 전달하지 않는다. 접수 후 202 + taskId/pluginRequestId를 반환한다. 개발/검증/승인/등록/로드 상태 및 취소는 기존 Task/Approval 계약과 연결한다. Hermes Adapter는 correlation/jobId, progress/log sequence, terminal status, sourceCommit, testReportRef, artifactDigest, manifest 및 errorCode를 반환하도록 설계하되 실제 CLI/SDK/API 지원 검증 전 계약 후보로 둔다.
+활성화 승인에 정확한 artifact digest, source commit, manifest 권한 및 정책 버전을 결합한다. UI OPEN_WINDOW은 활성화된 toolId, version, instanceId, authorized dataRef를 포함하고 backend가 소유권·권한·등록 상태 검사 후 발행한다. 완료 이벤트 중복·재연결은 originalTaskId 기준 멱등 처리한다. 새 버전 등록/활성화나 사용자 권한이 달라질 경우 재검증하며 만료/취소는 자동 재개하지 않는다. Plugin UI host 통신은 별도 allowlist message schema·origin/source 검증 후보이며 임의 HTML/JS 실행이나 Core token 공유는 금지한다.

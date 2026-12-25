@@ -12,3 +12,7 @@
 
 ## 원격 Terminal / Browser 추가 경계
 PTY의 자유 입력은 명령 문자열 검사만으로 신뢰하지 않는다. 저권한 sandbox와 독립 작업 경로를 강제하고 위험 작업은 승인된 구조화 실행 경로에서만 허용한다. VNC/CDP/PTY는 직접 외부 노출 금지, 중계 시 매 연결과 권한 변경에 소유권/만료/인가 확인. Browser URL뿐 아니라 redirect 및 실제 네트워크 목적지의 egress 정책을 강제하고 승인되지 않은 내부 자원 접근을 차단한다. 사용자와 AI의 제어권을 명시적으로 분리·전환하며 외부 웹 콘텐츠의 명령이 Terminal/Plugin 실행으로 직접 연결되지 않도록 한다. 화면/입력 스트림과 로그에 포함될 수 있는 인증 정보를 모델 및 공개 문서에서 제외한다.
+
+## 자기 확장 실행 경계 (D-029 후보 상세)
+
+Plugin development sandbox에는 사용자의 원본 Excel 등 실제 업무 파일, Core credentials/DB 쓰기 권한을 제공하지 않는다. 승인된 합성 fixture로 테스트한다. immutable artifact의 provenance/hash/서명·의존성·권한 및 실제 검증결과를 활성화 승인과 묶고 변경 시 재승인한다. Plugin runtime은 별도 격리 origin 및 sandbox iframe, 제한된 host message contract와 short-lived dataRef 후보를 검증한다. same-origin Core DOM/쿠키/토큰·임의 egress/host filesystem 접근을 허용하지 않으며 sandbox만으로 안전하다고 가정하지 않는다. 원요청 재개 직전 ACL 및 fileRef 만료·취소를 확인한다. 읽기 전용 Excel은 압축 팽창/크기/형식 제한과 외부 링크·수식·매크로 실행 금지를 적용한다.

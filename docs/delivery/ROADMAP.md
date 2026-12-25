@@ -18,3 +18,18 @@ P1 구현 승인 전: 실제 장비/OS/JDK/Boot/Node/모델 tag와 네트워크,
 
 ## 확장 A 검증 순서 후보
 기존 P1~P6 Gate 유지. Desktop Foundation → 실제 Terminal PTY PoC → 복수 Remote Browser PoC → AI Tool/Window 연동 및 결과 문서 → 음성/Help Desk 연동 검증 순서로 세분화한다. 특히 실제 Terminal 및 Browser를 동시에 실행하는 G-TOOLS PoC에서 기능, 격리, 제어권, 화면 품질, 로컬 장비 부하를 측정한 후 기술 조합과 확장 순서를 팀장이 승인한다. 신규 단계의 구현 시작은 별도 승인 사항이다.
+
+## 확장 B 세부 PoC (D-029~D-031, 순서 후보)
+
+기존 P1~P6 및 확장 A Gate를 변경하지 않는다. 확장 B 도입 전 승인 및 선행 기반을 확보하고 아래 작은 실험을 순서대로 검증한다.
+
+| PoC | 검증 및 결과 |
+|---|---|
+| B-P1 | 5080 로컬 Hermes 실제 호출: 독립 작업 접수, job correlation, 로그/중단/완료 결과 수신 |
+| B-P2 | 독립 React Window/Terminal 상태 표시: 확장 A 및 UI 기반 재사용 |
+| B-P3 | 최소 Registry/Manifest·승인·격리 runtime: version 고정 artifact 동적 등록/로딩, Core 재배포 없음 |
+| B-P4 | Excel Viewer 부재 → Hermes 설계·실패 테스트→격리 개발·실제 build/검증 |
+| B-P5 | 팀장 승인 및 artifact 활성화 → 요청 재개 → 같은 Workspace에 실제 파일 표시, 실패 및 rollback |
+| B-P6 | 승인된 GitHub 저장소 코드/테스트/문서 이력, 경험·capability 축적 및 동일 요청 재사용 |
+
+모든 실험 NOT_RUN. 최초 목표는 Level 2이며 Level 3 개선 및 Level 4 Core 변경 제안은 별도 범위/승인. 모델 성능 및 Hermes 연동, 브라우저 runtime 위치·프로토콜 등의 선결 사항은 실제 검증 후 고정한다.

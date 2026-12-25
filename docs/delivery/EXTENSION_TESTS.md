@@ -37,3 +37,20 @@
 | G-TOOLS-LOAD | LLM+Terminal+복수 Browser 동시 실행, 단계적 Gradle/CLI 부하 | RAM/VRAM/swap/CPU·추론·FPS/지연·대역폭 기록, quota/queue 동작 확인; 수치 SLA는 실측 후 결정 |
 | G-TOOLS-REPORT | 작업 → 복수 검색 → 결과 Document | 실제 작업 상태·오류·URL·근거 및 결과를 인가된 별도 창에 표시 |
 PoC는 실제 서비스/격리 환경에서 검증한다. 테스트 외 Mock, 정적 화면 또는 UI 시뮬레이션으로 통과를 증명하지 않는다.
+
+## G-PLUGIN 세부 수용 기준 (D-029~D-031)
+
+| 테스트 ID | 실제 검증 | 통과 기준 |
+|---|---|---|
+| G-PLUGIN-HERMES | 실제 5080에서 Hermes job 호출/로그/완료/취소/timeout | correlation 일치, 실제 결과 확인, 취소 후 자원 회수, 실패를 완료로 표현하지 않음 |
+| G-PLUGIN-MISSING | 빈 Registry에서 새 Excel capability 요청 및 재요청 | 부재 감지, 개발 계획·승인 대기, 동일 요청 중복 Job 없음 |
+| G-PLUGIN-BUILD | 합성 Excel fixture로 TDD, lint, unit/integration/UI, security/dependency, build | source commit·report·artifact digest 일치, 실패 시 등록 금지 |
+| G-PLUGIN-APPROVE | 개발 승인 누락, 활성 승인 누락/반려/만료, digest/권한 변경 | 미승인 작업/활성 0, 변경 시 재승인 |
+| G-PLUGIN-RUNTIME | 독립 artifact 배포와 sandbox iframe/host 메시지 | Core 메인 bundle 재빌드/재시작 없이 새 창 로딩, 임의 origin/message/권한/코어 접근 차단 |
+| G-PLUGIN-RESUME | 최초 첨부 파일, 승인 대기, 재접속, 중복 이벤트, 다른 사용자 접근 | 동일 Workspace에 승인된 Viewer·원래 문서의 실제 표시; 중복 창/누출 0, 만료/취소 재개 차단 |
+| G-PLUGIN-EXCEL | 다중 sheet·한글·셀 값, 비정상/대용량/압축·매크로·외부 링크 | 실제 값과 대조, 지원 범위 및 오류 표시, 매크로/외부 링크/수식 실행 없음 |
+| G-PLUGIN-ROLLBACK | 신규 artifact 오류, 활성 버전 롤백/폐기 | 이전 승인 버전 혹은 미지원 상태, 실패한 코드 실행 금지 |
+| G-PLUGIN-RESOURCE | LLM 대화 + 1개 개발 작업, 다수 대기/취소 | VRAM/RAM/CPU/디스크/시간 기록, OOM·슬롯 누수/사용자 혼입 0; 목표 SLA는 실측 후 승인 |
+| G-PLUGIN-REUSE | 같은 capability의 다음 요청 | 활성 호환 Plugin 재사용, 필요 없는 빌드 0, 승인·권한 유지, code/test/사용법/검증 이력 및 경험 후보 추적 |
+
+모든 항목 NOT_RUN. test fixture는 운영 파일과 분리하며 실제 원요청 E2E는 승인된 테스트 파일로 수행한다. 자세한 동작은 [자가개발](../execution/PLUGINS.md) 참조.

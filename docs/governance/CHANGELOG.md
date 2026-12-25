@@ -18,3 +18,9 @@
 - D-002 및 D-017에 따라 SSH listener/목적지 방향, 사내 IP 비의존, P2 직접 추론 경로 제거 및 검증 기준 명시. 실제 운영 설정 변경 없음.
 - 초기 공개 기술 사례와 참고 링크를 BENCHMARKS.md로 등록(D-028, PROPOSED); 실제 검증 완료로 간주하지 않음.
 - 문서 수정만 수행. 모델 성능·네트워크·GitHub 연동 등 기능 Gate는 계속 NOT_RUN.
+
+## 2026-12-25 — 자기 확장형 기능 개발 상세 보완
+
+- 기존 D-013/D-021 및 UI-012와 이번 자기 확장 검토를 대조하고 누락된 Level 1~4, capability 축적·재사용, 5080 개발 Queue, Hermes 비동기 개발/실제 Terminal 상태, 원요청 재개, 동적 Plugin runtime/Manifest, Excel Viewer 초기 범위, 격리·rollback, 세부 PoC와 수용 검증을 보완.
+- D-029~D-030는 설계 후보, D-031은 미결. 기존 팀장 승인 필수, 공개/비공개 경계 및 P1~P6 단계 유지. 실제 개발/환경 검증 없음.
+- 영향: 실행/PLUGINS와 draw.io, Architecture, PRD, Desktop Shell, API 계약, Memory, Data, Security, INFRA, ROADMAP, EXTENSION_TESTS, frontend/backend 개발 구조 및 문서 인덱스.

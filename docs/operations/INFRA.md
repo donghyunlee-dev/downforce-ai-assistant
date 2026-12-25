@@ -87,3 +87,7 @@ RTX 5080 참조 환경에서 LLM, Hermes, Browser/Terminal, STT/TTS가 자원 �
 | Chromium 3개 | RAM 1.5~4.5GB |
 | Docker 및 기타 서비스 | RAM 1~3GB |
 Gradle/CLI Agent, 가상 Display/VNC 인코딩, 브라우저 탭 및 미디어 콘텐츠, WSL VM, 모델 저장/캐시의 추가 자원은 위 추정만으로 판단할 수 없다. 32GB RAM에서 먼저 동시 PoC를 진행하고 RSS/전체 RAM·swap·CPU/GPU·VRAM·추론 tokens/sec·응답 지연·브라우저 FPS/입력 지연·대역폭을 측정한다. 세션/worker quota와 Queue를 적용해 명령/빌드/브라우저 동시성을 제어한다. 다중 사용자 확장 시 64GB RAM 증설은 후보이며 실측과 승인 전 확정하지 않는다. Remote Browser 연결은 기존 outbound 연결 정책을 준수하고 PTY/VNC/CDP를 직접 외부에 노출하지 않는다.
+
+## 자기 확장 개발 부하 및 운용 후보 (D-030)
+
+RTX 5080급 16GB VRAM/32GB system RAM 단일 PC에서 Ollama/Qwen 추론과 Hermes 개발 loop, Git/Docker sandbox, Node test/build, Playwright가 공유하는 VRAM·RAM·CPU·디스크·네트워크를 측정한다. 초기 development worker 동시성 1과 제한된 Queue를 제안하며 대화 접수와 개발 작업은 별개이다. 빌드와 브라우저 테스트는 CPU/RAM quota·timeout·격리, LLM 추론은 슬롯·우선순위/취소 규칙을 사용한다. 장기 작업 상태/결과는 영속 Job ID로 보존하고 서비스 재시작 이후 실제 상태를 대조한다. 승인을 우회하는 자동 Package 설치/네트워크 접근/host mount 금지. 실제 Hermes 호출·completion event·취소·복구 방식과 로컬 성능은 검증 전이다.

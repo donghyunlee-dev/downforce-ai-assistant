@@ -62,3 +62,7 @@ P5에서 Dockview를 후보로 검토한다. LLM 출력은 HTML/JavaScript로 �
 | F18 | 터미널 및 브라우저 | 실제 독립 PTY, 복수 Browser 창에서 실시간 명령 출력·검색 과정과 결과 표시, 인가된 사용자 직접 조작, 결과 Document 창, 사용자별 격리·위험 작업 통제. [상세 및 PoC](../ui/TOOLS.md) |
 | F19 | 기능 자기 확장 | Excel 예시에서 미구현 기능 탐지→계획→격리 개발·테스트→팀장 승인→등록→동일 Workspace 표시, 실패 시 복구 |
 F09 및 기존 Workspace 정의는 [Desktop Shell](../ui/DESKTOP_SHELL.md)의 12개 요구로 구체화한다. 관리·승인 화면도 고정 사이드바/Dashboard 대신 독립 Tool 창으로 제공한다. F10의 승인 주체는 위험하거나 결정이 필요한 작업에서는 반드시 팀장이다. 단계 배치는 [로드맵](../delivery/ROADMAP.md) 참조.
+
+## F19 자기 확장 사례의 상세 수용 기준 (D-029, 제안)
+
+기능 부재를 감지하면 기존 요청과 권한 있는 파일 참조를 보존하고 개발 Job 상태/실제 Terminal 로그를 독립 창에서 표시한다. Hermes는 승인된 격리 Workspace로 개발하고 검증 증거를 제출한다. 팀장 활성화 승인 후 Registry를 갱신하여 기존 Core 서비스 재배포 없이 같은 사용자 Workspace에서 원래 파일의 실제 데이터를 표시한다. 재접속·취소·실패·반려·rollback을 처리하며 동일 기능 요청은 승인된 활성 Plugin을 재사용한다. 최초 PoC는 읽기 전용 Excel Viewer이며 .xlsx부터 검증, 복잡한 Excel 편집/매크로·수식 실행/완전 호환은 범위 밖이다. 구체 설계·단계는 [자가개발](../execution/PLUGINS.md) 및 [확장 검증](../delivery/EXTENSION_TESTS.md) 참조.

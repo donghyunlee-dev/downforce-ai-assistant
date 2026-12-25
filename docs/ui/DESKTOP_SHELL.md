@@ -22,3 +22,7 @@
 제안 Tool: Conversation, Document, Code Editor(read-only 기본), Project, Activity/Task Monitor, Knowledge/Experience Review, Approval, Terminal, Browser, File Viewer/Excel, Help Desk. 고정 Dashboard는 포함하지 않는다. 상태: workspaceId/windowId/toolId/instanceId, title, x/y/width/height/zIndex, minimized/maximized, focus, lifecycle, dataRef, schemaVersion. Workspace state는 사용자별 저장, 서버 인가와 version 검증. 화면에 토큰·비밀·원격 shell 인증 정보를 저장하지 않는다.
 명령은 OPEN_WINDOW, CLOSE_WINDOW, FOCUS_WINDOW, MOVE_WINDOW, RESIZE_WINDOW, MINIMIZE, MAXIMIZE, SET_CONTENT, SWITCH_DESKTOP, HIGHLIGHT, ARRANGE, RESTORE 등 allowlist 후보. 실행 privilege는 UI Command가 아닌 Execution Gateway에서 검사한다. AI가 창 내 내용을 보더라도 해당 Tool이 인가하지 않은 정보는 검색하지 못한다.
 Zustand UI local store, TanStack Query 서버 상태, React Router 인증 경계. react-rnd/Dockview 등은 기능 비교 후보이며 고정 docking이나 admin shell을 요구로 삼지 않는다. 원격 화면·PTY는 별도 Tool. 에러/대기/승인/연결 끊김/재연결/접근 거절 상태를 명시한다.
+
+## Dynamic Plugin 원요청 완료 (UI-012, D-029 상세 후보)
+
+Command Bar의 첨부 기능 요청으로 등록되지 않은 Tool이 발견되면 독립 개발 상태/Terminal Window에서 실제 단계·대기/실패를 표시한다. 사용자가 다른 업무를 수행해도 Task가 비동기로 보존된다. 격리 개발·검증·팀장 활성화 승인 이후 Registry가 Tool version을 제공하고 허용된 OPEN_WINDOW 명령으로 최초 Workspace에 새 기능 창을 실제 실행한다. 예: Excel Viewer가 없을 때 신규 개발 후 파일의 실제 sheet/셀 값을 조회하는 읽기 전용 Window. 가짜 결과/로그, 메인 서비스 재배포, 임의 UI script 실행은 목표에서 제외한다. 취소/권한 만료/반려/재연결, 창 중복 생성 및 실패 상태를 처리한다. [자가개발](../execution/PLUGINS.md) 참조.

@@ -16,3 +16,7 @@
 remember(후보 생성), recall(ACL 검색), revise(새 revision), forget(회수·삭제·tombstone), reflect(실패/성공 분석), consolidate(중복 후보 제시), promote(승인/공식 PR), verify(근거·권한 재확인). 원본을 무단 변경하거나 승격하지 않는다.
 후보 → 검토 → 승인/반려 → 대체/회수. 공식 지식 충돌 시 근거 비교 후 검토자에게 전달한다. 작업 완료, 명시적 학습 요청, 반복 오류, 문서 부재에서 후보 생성; 아무 대화나 무조건 지식화하지 않는다. Hermes 작업 로그를 정제하여 경험/절차 후보로 저장하고 재현과 테스트를 첨부한다.
 PostgreSQL 정본, Lucene 시작 후보 / pgvector 의미 검색 실험, Redis는 임시 Working/Queue 후보이며 초기 필수 아님. Graph RAG/자동 Skill 생성은 품질 검증 후 후속 후보. 상세 스키마는 [데이터](../data/DATA_KNOWLEDGE.md).
+
+## 실행 가능한 기능의 축적 (D-029, 제안)
+
+Knowledge Memory(공식 업무 지식), Experience Memory(검증·승인된 문제해결 경험), Capability Registry(실제로 실행 가능한 승인된 Tool/Plugin)를 서로 연결하되 같은 저장소 또는 동일 신뢰 상태로 취급하지 않는다. Plugin의 source commit, 테스트, artifact digest, 버전, 사용법, 제한 사항, 실패·rollback 경험을 승인된 저장소에 기록하고 경험 후보 및 capability 참조를 연결한다. 동일 기능은 활성 버전을 권한에 따라 재사용하며 기억의 경험 승인이 Plugin 실행 승인이나 배포 승인을 대체하지 않는다. 모델 가중치 학습, 임의 Core 변경, 업무 원본의 Public 게시를 의미하지 않는다.

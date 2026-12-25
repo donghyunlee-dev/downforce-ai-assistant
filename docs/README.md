@@ -7,7 +7,7 @@
 | AI | [페르소나·협업](ai/PERSONA.md), [성장·기억](ai/MEMORY.md), [추론](ai/INFERENCE.md) | 역할, 경험, 실행 정책 |
 | 데이터 | [지식·데이터](data/DATA_KNOWLEDGE.md), [GitHub](integrations/GITHUB.md) | 데이터 모델·출처·동기화 |
 | UI | [Desktop Shell](ui/DESKTOP_SHELL.md), [Terminal·Browser](ui/TOOLS.md), [음성](ui/VOICE.md) | 독립 창·자비스 상호작용 |
-| 실행 | [승인 정책](security/APPROVAL.md), [자가개발](execution/PLUGINS.md), [Help Desk](product/HELP_DESK.md), [Slack·메일](integrations/COLLABORATION.md) | 실제 업무·승인·실패 처리 |
+| 실행 | [승인 정책](security/APPROVAL.md), [자가개발](execution/PLUGINS.md) · [자가개발 구성도](execution/SELF_EVOLUTION.drawio), [Help Desk](product/HELP_DESK.md), [Slack·메일](integrations/COLLABORATION.md) | 실제 업무·승인·실패 처리 |
 | 계약 | [API](api/API.md), [추가 계약](api/EXTENSION_CONTRACTS.md) | 기존 API와 추가 API 제안 |
 | 인프라 | [배치](operations/INFRA.md), [보안](security/SECURITY.md) | 운영·접근·개인정보 |
 | 개발 | [템플릿](development/TEMPLATES.md), [초기 벤치마킹](development/BENCHMARKS.md), [frontend](../frontend/README.md), [backend](../backend/README.md) | Claude Code 개발 구조 |

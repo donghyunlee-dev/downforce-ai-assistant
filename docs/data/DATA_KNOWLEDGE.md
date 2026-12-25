@@ -66,3 +66,7 @@ GCP는 기본적으로 콘텐츠 영구 저장 금지. 로그에는 요청 ID, �
 ## 성장 데이터 및 업무 문서
 공식 문서가 부족하면 AI가 검토 가능한 문서 초안을 작성하고 비공개 업무 저장소의 PR 및 검토 흐름을 이용한다. 공식 지식 자동 승격은 금지한다. 성장 데이터는 한국어일 필요 없이 영어/JSON/Markdown/임베딩 등 효율적인 기계 형식을 사용할 수 있으나 메타데이터와 근거, 접근 범위, 버전, 검토 상태는 필수이다. [기억](../ai/MEMORY.md) 참고.
 추가 논리 엔티티 후보: task, task_dependency, execution_checkpoint, virtual_desktop, window_instance, tool_definition, plugin_version, plugin_review, helpdesk_ticket, helpdesk_event, collaboration_message. 실제 DDL은 검증 후 확정한다. 개인 기억 및 업무 원본은 Public 개발 저장소에 전송하지 않는다.
+
+## 기능 확장 논리 데이터 후보 (D-029)
+
+plugin_request: original_task_id, owner_id, workspace_id, requested_capability, plan_version, state, continuation_ref(만료/취소 가능). plugin_version: plugin_id, version, manifest, source_commit, artifact_digest, approval_ref, review/test_report_ref, status. capability_registry: capability, tool_id, active_version, permission_schema, supported_input, visibility. tool/window instance에 승인된 version과 인가된 dataRef를 연계하고 개발 Job/검증/승인/등록/rollback 이벤트를 감사 ID로 연결한다. source commit·artifact·승인 digest 불일치 시 활성 금지. 이 모델은 DDL이 아니며 기존 논리 엔티티 후보를 구체화한다. 원본 첨부와 개발용 합성 fixture를 분리한다.

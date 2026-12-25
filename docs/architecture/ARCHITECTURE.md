@@ -65,3 +65,7 @@ A01 Qwen 모델/digest/Context 및 동시 슬롯; A02 Lucene 단독으로 충분
 
 ## Terminal / Browser 확장 구성 후보
 [내부 Tool 설계](../ui/TOOLS.md) 및 [확장 구성도](WORKSPACE_TOOLS.drawio) 참조. GCP BFF는 인증·세션 연결·이벤트 중계를 담당하고 기존 사내 Knowledge Service의 Orchestrator/Policy Gateway가 실행 지시를 담당한다. Local Execution Agent(Node.js 후보)는 LLM Worker(Ollama/Qwen), Terminal Worker(PTY), Browser Worker(Playwright/Chromium + virtual display/VNC)를 연결한다. Worker는 별도 권한·격리 환경 및 자원 한도를 갖는다. 브라우저의 화면 전달 및 직접 입력 채널은 AI의 구조화 제어 채널과 분리한다. Window Manager/Session Manager/AI Orchestrator는 각각 UI, 세션 소유권·수명, 계획·정책 조율의 책임을 갖는다. 기존 SSH 및 SSE 기본 경로의 교체/신규 배치/프로세스 분리 여부는 PoC 후 승인한다.
+
+## 자기 확장 아키텍처 상세 (D-029, 제안)
+
+[Hermes 자기 확장 및 원요청 재개 구성도](../execution/SELF_EVOLUTION.drawio) 및 [Plugin 설계](../execution/PLUGINS.md) 참조. Local Execution Agent는 Hermes에 승인된 격리 작업을 위임한다. Core에는 capability lookup, Job/Approval Manager, Plugin Manager/Registry 및 UI Command 계약을 두고 Hermes와 분리한다. 독립 Plugin artifact는 검증·승인 후 격리 runtime에서 로딩하여 기존 React Core의 재배포/재시작 없이 새 Tool Window를 제공하는 목표다. 별도 core 물리 서비스나 전체 monorepo 재설계를 의미하지 않으며 기존 BFF/Knowledge Service 경계와 SSH/SSE 계약을 유지한다. 실제 배포 위치·runtime·agent adapter는 PoC 전 미확정.
