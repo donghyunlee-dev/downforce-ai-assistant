@@ -38,3 +38,7 @@
 - 기존 Core/세션/스케줄러를 유지하고 일반 업무 동적 실행, 임시 작업 코드/제품 개발 분리, Task별 Sandbox·artifact 및 결과 전달, 미등록 Viewer와 파일 생성 분리를 명시. Hermes를 일반 업무 실행 엔진 우선 검증 후보로 격상하고 자체 Runtime 대안, 공식 API/코드 실행/Windows 지원 범위와 최소 64K context·5080 실측 제약 검토.
 - 상세 [Runtime](../execution/AGENT_RUNTIME.md), [draw.io](../architecture/AGENT_RUNTIME.drawio), 사업·제품·아키텍처·세션·실행/Plugin·AI·권한·API·데이터·협업·UI·인프라·개발 구조·수용 기준과 문서 인덱스 갱신. 일반 업무 사례를 위한 신규 전용 Tool/Plugin 구현 금지, 지속 Plugin 개발 및 기존 12개 UI 목표는 유지.
 - P1~P6 순서 유지. G-AGENT PoC 및 P6 승인 메일 E2E 제안; 전부 NOT_RUN. 제품 코드·실제 파일/메일·환경 변경·배포 없음. 문서만 수정.
+
+## 2026-12-25 — 프로젝트 완료 및 인수 기준 확정
+- D-045 등록: [Definition of Done](../delivery/DEFINITION_OF_DONE.md)에 7개 필수 인수 영역, 처음 보는 업무의 범용성 검증, 실환경 증거/판정, 단계·구현·프로젝트 완료 구분 및 팀장 최종 승인 명시.
+- CLAUDE/AGENTS 시작 지침, README/문서 인덱스, Project Instructions, PRD, ROADMAP, VALIDATION에 연결. 기존 설계, 승인 범위, Gate 및 미결 기술 선택 유지. 문서 갱신만 수행; 모든 실환경 검증 NOT_RUN.

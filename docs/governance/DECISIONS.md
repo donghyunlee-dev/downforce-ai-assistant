@@ -48,6 +48,7 @@
 | D-042 | CONFIRMED | 범용 Agent 중심 제품 방향: 세션별 동적 목표 계획·범용 도구/격리 코드 실행·검증·재판단. 예시/새 업무마다 Core/API/Plugin 개발하지 않음. 일반 실행과 지속 기능 개발 분리; 사내 호스트 Windows Server 환경 | 12-25 사용자의 방향 수정 지시 및 환경 명시 / [Runtime](../execution/AGENT_RUNTIME.md) |
 | D-043 | PROPOSED | Hermes를 개발 전용이 아닌 일반 업무 Runtime 우선 PoC 후보로 비교, Core 상태·권한·승인·감사 보존, 자체 Spring AI/Worker 대안, Task별 Sandbox·Artifact 계약 및 G-AGENT/AR-P1~P5 검증 | 12-25 설계/공식 문서 검토 / [Runtime](../execution/AGENT_RUNTIME.md), Architecture, API, Roadmap, Tests |
 | D-044 | OPEN | 실제 Windows Server Edition/버전·native/WSL2/격리, Hermes 설치 버전/API 지원·세션/권한·64K context와 5080 성능, 엔진 채택, 임시 코드 승인 범위·의존성·파일 보존·외부 연결 및 Gate 구체 배치/수치 | 12-25 검증 전; D-024~027/D-031/D-041 유지 |
+| D-045 | CONFIRMED | 프로젝트 인수 조건: 실환경 인프라·범용 Agent(구현 후 선정된 독립 업무 최소 3개, 사례별 제품 변경 0)·지식과 성장·5인 격리·승인/협업·확정 UI 및 자기 확장·운영 복구. 증거 기반 Gate 및 팀장 최종 인수 승인 전 완료 선언 금지. 일반 Agent PoC를 본격 UI 구현보다 우선 검토; 기존 단계/승인/미결 사항 유지 | 12-25 완료 기준 제안 후 사용자 GitHub 지침 반영 요청 / [DoD](../delivery/DEFINITION_OF_DONE.md) |
 
 D-012 세부 목표(실제 작업과 복수 검색 창의 실시간 표시 및 결과 문서화)는 [Tool 설계](../ui/TOOLS.md)에 보완하였다. D-019 상세 후보 및 자원 추정은 실측 미완료이며 D-025/D-026의 기술·성능 결정은 OPEN을 유지한다. 기존 SSH 역방향 터널을 변경하는 결정은 없으며 Outbound WSS는 확장 후보이다.
 

@@ -48,7 +48,7 @@ P5에서 Dockview를 후보로 검토한다. LLM 출력은 HTML/JavaScript로 �
 - 외부 브라우저 표시 및 GCP 중계로 데이터가 사내망 밖으로 전송된다. 보존과 반출 정책 확정 전 테스트 데이터만 사용한다.
 
 ## 출시 기준
-각 단계는 [검증 계획](../delivery/VALIDATION.md)의 Gate를 통과해야 한다. P1 출시에는 실제 GitHub나 RAG, 음성, 자율 Tool 실행이 필요하지 않다.
+각 단계는 [검증 계획](../delivery/VALIDATION.md)의 Gate를 통과해야 한다. 전체 프로젝트는 [프로젝트 완료 및 인수 기준](../delivery/DEFINITION_OF_DONE.md)(D-045)과 확정 요구 전체의 실제 검증 및 팀장 최종 인수 승인을 충족해야 완료로 인정한다. P1 출시에는 실제 GitHub나 RAG, 음성, 자율 Tool 실행이 필요하지 않다.
 
 ## 후속 기능 수용 기준
 | ID | 요구사항 | 수용 기준 |

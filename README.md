@@ -11,6 +11,7 @@ IT팀의 업무를 이해하고 팀원처럼 협업하며, 사람의 승인 아�
 - [AGENTS.md](AGENTS.md) — 모든 에이전트 공통 개발·승인·문서 관리 규칙
 - [문서 인덱스](docs/README.md) — 분야별 설계
 - [결정 등록부](docs/governance/DECISIONS.md) — 확정/제안/미결
+- **[프로젝트 완료 및 인수 기준 (DoD)](docs/delivery/DEFINITION_OF_DONE.md)** — 모든 개발팀 필수 읽기
 - [실행 계획](docs/delivery/ROADMAP.md) · [검증 기준](docs/delivery/VALIDATION.md)
 - [프런트엔드 구조](frontend/README.md) · [백엔드 구조](backend/README.md)
 
