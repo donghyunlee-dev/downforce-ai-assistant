@@ -13,3 +13,5 @@ IT팀의 업무를 이해하고 팀원처럼 협업하며, 사람의 승인 아�
 - [프런트엔드 구조](frontend/README.md) · [백엔드 구조](backend/README.md)
 
 이 저장소는 제품 개발 문서이며 사내 운영 AI의 실제 지식 저장소가 아닙니다. 코드 구현은 별도 승인 및 단계별 Gate 검증 후 진행합니다.
+
+성장형 팀원 핵심 설계: [기억 시스템](docs/ai/MEMORY.md) · [Persona](docs/ai/PERSONA.md) · [팀장 승인](docs/security/APPROVAL.md) · [팀워크](docs/integrations/COLLABORATION.md) · [언어 정책](docs/ai/LANGUAGE_POLICY.md).

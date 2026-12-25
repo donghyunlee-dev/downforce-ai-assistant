@@ -10,3 +10,5 @@
 - 변경 계획, 테스트 목록, 위험도, 예상 산출물을 개발팀장에게 제시한 후 승인 범위 안에서 작업한다.
 - 업무 설명·보고·사용자 UI는 기본 한국어. 내부 memory schema는 영어 허용.
 - AGENTS.md와 문서 간 불일치 또는 미결 기술 선택을 발견하면 승인 전에 명확히 한다.
+
+성장형 기억·팀워크 개발 전 [Memory](docs/ai/MEMORY.md), [Persona](docs/ai/PERSONA.md), [언어 정책](docs/ai/LANGUAGE_POLICY.md), [승인 정책](docs/security/APPROVAL.md)을 읽고 요구 D-032~D-038와 수용 테스트를 대조한다. 실제 사내 데이터/기억을 공개 개발 repo에 작성하지 않는다.

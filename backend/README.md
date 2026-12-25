@@ -30,10 +30,16 @@ backend/
       inference/
       github/
       knowledge/
+      identity/
       memory/
+      organization/
+      experience/
       task/
       execution/
       approval/
+      policy/
+      reporting/
+      audit/
       workspace/
       helpdesk/
       plugin/
@@ -50,3 +56,5 @@ JDK·Boot/Spring AI 버전 및 base package는 PoC 호환성 확인 후 고정. 
 ## Hermes 개발 Agent와 Plugin 경계 (설계 후보)
 
 plugin/task/execution/approval feature의 Port로 Hermes Adapter, capability lookup, immutable artifact 검증 및 activation/rollback, 지속 가능한 원요청 continuation을 설계한다. Hermes가 직접 Core를 수정하거나 자체 승인·배포하지 않는다. 기존 Local Execution Agent 및 Job/Approval을 재사용하고 backend 서비스 모듈 확대는 별도 검토한다. [자가개발 설계](../docs/execution/PLUGINS.md) 참조.
+
+Memory Manager의 domain/application port는 LLM/embedding/검색 adapter, 원본 source, review/authority와 분리한다. Knowledge Sync와 Memory Worker는 초기 knowledge-service의 비동기 모듈 후보이며 별도 컨테이너 분리는 부하 검증 후 결정한다. Redis는 선택적 cache이며 영속 기억의 정본이 아니다. 정책과 실행 Gateway는 모델 및 Hermes의 직접 DB/운영 credential 접근을 차단한다. [기억](../docs/ai/MEMORY.md), [언어 정책](../docs/ai/LANGUAGE_POLICY.md).

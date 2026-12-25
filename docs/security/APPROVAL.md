@@ -17,3 +17,9 @@ AI는 개발팀원이며 법적·운영 책임 주체가 아니다. 위험하거
 Intent/Plan → Policy Engine(사용자/팀/대상/행위/위험도/데이터 반출) → Approval Manager → Execution Gateway → Worker → 결과 검증 → Audit/Memory Candidate. 승인에는 approvalId, requestId, requester, approver, scope, 대상, 정규화 payload hash, source/target revision, expiresAt, policyVersion, 한 번 사용 여부를 저장. 승인 요청에는 변경 전후, 이유, 위험/부작용, 검증·Rollback 방법을 제공. 승인/반려/취소/만료/변경/권한 철회/재승인 이력.
 승인 이후에도 실행 직전에 권한, 대상 버전, payload, 기한을 재검증한다. 중복 승인/요청은 멱등 처리, 상태 갱신은 optimistic lock/transaction. 원격 변경 결과 불명(UNKNOWN)은 원격 상태 대조 전 재시도 금지. 불가역 작업은 복구 가능하다고 보장하지 않는다.
 AI/Hermes/Plugin은 승인 엔진이나 감사 로그 수정 권한이 없고, 사용자 DB/API에 임의 직접 접근하지 않는다. 권한 정책을 UI로만 구현하지 않는다. 관리자 변경은 별도 승인 및 감사.
+
+## 팀장 승인 운영 원칙 보완
+
+AI의 성장은 업무 능력의 확대이지 권한 승격이 아니다. 기억의 confidence, 사용자 지시, Slack/메일 메시지, Persona, 모델 또는 Hermes의 자체 평가가 승인 토큰을 만들 수 없다. 서버가 알 수 없는 작업, 새 도구, 위험도/데이터 범위 불명은 deny-by-default. L0/L1의 자율 수행은 운영자가 사전에 정의한 allowlist 안에서만 가능하며 저위험 수행 후 보고를 정책 후보로 둔다. L2/L3의 위험·결정 업무는 팀장 사전 승인, L3는 강화된 영향/복구/검증 확인. 등급 분류 세부 항목은 여전히 후보이며 낮은 위험도로 오인되지 않게 별도 검토한다. L4(자신의 권한 변경, 승인 우회, 감사 기록 무단 삭제 등)는 AI 실행 금지다.
+승인 UI는 독립 Tool 창 또는 인증된 링크로 접근한다. 팀장 식별, 업무 목표, 상세 계획·명령/파라미터, 변경 대상 및 revision, 예상 변경 전후, 영향 범위, 위험 등급, 운영 변경 여부, 검증/롤백, 유효 기간을 한국어로 표시하고 승인/계획 수정/반려를 지원한다. 계획 수정·대상/범위 변경은 기존 결정을 무효화한다. 인증된 승인자와 결정 ID를 원자적으로 바인딩한다. Slack의 문자 승인/임의 이모지, 다른 팀원 승인, 인용 메시지, stale/replayed approval은 무효다.
+Execution Gateway는 Hermes, MCP, Terminal/Browser, GitHub/API, DB, Plugin, 이메일 전송 모든 부작용을 통제한다. 실행 adapter에 승인 범위로 제한된 단기 자격증명만 제공하고 원시 운영 credential이 Agent에 노출되지 않도록 한다. 위험한 로컬 host 명령도 예외가 아니다. 확인된 실행 결과와 실패·거절 이유를 감사하고 승인된 기억 후보에만 필요한 내용을 남긴다. 승인 서비스 장애에는 실행하지 않는다.

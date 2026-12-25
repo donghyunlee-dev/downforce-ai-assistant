@@ -24,3 +24,9 @@
 - 기존 D-013/D-021 및 UI-012와 이번 자기 확장 검토를 대조하고 누락된 Level 1~4, capability 축적·재사용, 5080 개발 Queue, Hermes 비동기 개발/실제 Terminal 상태, 원요청 재개, 동적 Plugin runtime/Manifest, Excel Viewer 초기 범위, 격리·rollback, 세부 PoC와 수용 검증을 보완.
 - D-029~D-030는 설계 후보, D-031은 미결. 기존 팀장 승인 필수, 공개/비공개 경계 및 P1~P6 단계 유지. 실제 개발/환경 검증 없음.
 - 영향: 실행/PLUGINS와 draw.io, Architecture, PRD, Desktop Shell, API 계약, Memory, Data, Security, INFRA, ROADMAP, EXTENSION_TESTS, frontend/backend 개발 구조 및 문서 인덱스.
+
+## 2026-12-25 — 성장형 AI 팀원 상세 설계 보완
+- D-032~D-038 추가; 기존 D-017/D-020의 문서 검색과 기억 검색/권한 구분 범위 명확화. 기존 P1~P6 및 제품 아키텍처 기준선 유지.
+- 기존 Persona, Memory, 승인, 협업 문서의 누락 사항을 보완: 신입→교육→실무→숙련→확장, 영속 기억/벡터 검색, 추출·검토·성찰·통합·승격 수명주기, 기억의 출처/ACL/정정/회수, 7개 책임 요소, 팀장 승인 UI 및 실행 격리, Slack/메일/조직 협업.
+- 한국어 사람 소통과 기계 최적화 내부 데이터 정책 신규 분리. Memory Inspector/감사/한국어 성장 보고 수용 기준, 논리 모델·API·로컬 Docker/메모리 예산 후보·구성도·단계별 테스트 및 인덱스 연결.
+- 확정 요구와 설계 후보/미결 사항을 분리. 실제 내부 지식·회사 주소·자격증명 미포함. 코드/운영 설정 변경 없음, 테스트 또는 실측 없음.

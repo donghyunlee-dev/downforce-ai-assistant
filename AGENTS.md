@@ -23,3 +23,6 @@
 
 ## 완료 기준
 구현 작업은 테스트 결과, 변경 범위, 검증 환경, 미검증 항목, 승인 필요 사항을 보고한다. 추정치를 실측으로 표시하지 않는다. Public 저장소에 Windsoft UI를 도입하지 않는다.
+
+## 성장형 팀원 구현 지침
+[Memory](docs/ai/MEMORY.md), [Persona](docs/ai/PERSONA.md), [언어 정책](docs/ai/LANGUAGE_POLICY.md), [승인 정책](docs/security/APPROVAL.md)을 함께 확인한다. 업무 GitHub와 비공개 모델 독립 기억을 분리하고 사용자·팀·근거 ACL을 지킨다. 실수·성장·검증을 투명하게 기록한다. 학습/기억/Persona의 변경은 권한 확대나 실행 승인으로 해석하지 않는다. 장기 기억 의미 검색은 검증해야 하는 요구이며 모델/DB/언어·튜닝 선택은 검증 전 후보이다.

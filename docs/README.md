@@ -3,8 +3,8 @@
 | 영역 | 문서 | 목적 |
 |---|---|---|
 | 제품 | [BRD](product/BRD.md), [PRD](product/PRD.md) | 제품 목표·기능·수용 기준 |
-| 아키텍처 | [시스템](architecture/ARCHITECTURE.md), [draw.io](architecture/ARCHITECTURE.drawio), [멀티 사용자](architecture/MULTI_USER.md), [Terminal·Browser 구성도](architecture/WORKSPACE_TOOLS.drawio) | 배치, 흐름, 동시성 |
-| AI | [페르소나·협업](ai/PERSONA.md), [성장·기억](ai/MEMORY.md), [추론](ai/INFERENCE.md) | 역할, 경험, 실행 정책 |
+| 아키텍처 | [시스템](architecture/ARCHITECTURE.md), [draw.io](architecture/ARCHITECTURE.drawio), [기억 구성도](architecture/GROWTH_MEMORY.drawio), [멀티 사용자](architecture/MULTI_USER.md), [Terminal·Browser 구성도](architecture/WORKSPACE_TOOLS.drawio) | 배치, 흐름, 동시성 |
+| AI | [페르소나·협업](ai/PERSONA.md), [성장·기억](ai/MEMORY.md), [언어 정책](ai/LANGUAGE_POLICY.md), [추론](ai/INFERENCE.md) | 역할, 경험, 실행 정책 |
 | 데이터 | [지식·데이터](data/DATA_KNOWLEDGE.md), [GitHub](integrations/GITHUB.md) | 데이터 모델·출처·동기화 |
 | UI | [Desktop Shell](ui/DESKTOP_SHELL.md), [Terminal·Browser](ui/TOOLS.md), [음성](ui/VOICE.md) | 독립 창·자비스 상호작용 |
 | 실행 | [승인 정책](security/APPROVAL.md), [자가개발](execution/PLUGINS.md) · [자가개발 구성도](execution/SELF_EVOLUTION.drawio), [Help Desk](product/HELP_DESK.md), [Slack·메일](integrations/COLLABORATION.md) | 실제 업무·승인·실패 처리 |

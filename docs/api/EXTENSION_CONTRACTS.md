@@ -43,3 +43,21 @@ Session 생성/종료 API, sequence/replay 범위, reconnect/timeout/최대 세�
 
 Plugin 개발 요청에는 requestId, requester/owner/team, runId, workspaceId, requestedCapability, originalTaskId, authorizedFileRef(만료 가능), idempotencyKey, requiredPermissions, planVersion을 저장한다. 원본 파일을 Hermes 개발 요청 body나 공개 GitHub에 전달하지 않는다. 접수 후 202 + taskId/pluginRequestId를 반환한다. 개발/검증/승인/등록/로드 상태 및 취소는 기존 Task/Approval 계약과 연결한다. Hermes Adapter는 correlation/jobId, progress/log sequence, terminal status, sourceCommit, testReportRef, artifactDigest, manifest 및 errorCode를 반환하도록 설계하되 실제 CLI/SDK/API 지원 검증 전 계약 후보로 둔다.
 활성화 승인에 정확한 artifact digest, source commit, manifest 권한 및 정책 버전을 결합한다. UI OPEN_WINDOW은 활성화된 toolId, version, instanceId, authorized dataRef를 포함하고 backend가 소유권·권한·등록 상태 검사 후 발행한다. 완료 이벤트 중복·재연결은 originalTaskId 기준 멱등 처리한다. 새 버전 등록/활성화나 사용자 권한이 달라질 경우 재검증하며 만료/취소는 자동 재개하지 않는다. Plugin UI host 통신은 별도 allowlist message schema·origin/source 검증 후보이며 임의 HTML/JS 실행이나 Core token 공유는 금지한다.
+
+## 장기 기억·승인 및 성장 보고 추가 계약 후보
+
+기존 P4 experience API를 유지하면서 Memory Manager용 일반화 계약을 추가 검토한다. 기존 experience는 Episodic/Procedural 후보의 한 표현이며 단일 정본/검토 흐름을 공유한다.
+| Method | Path | 목적 |
+|---|---|---|
+| POST | /api/v1/memory/candidates | 교육/문서/경험 후보 생성, 202 + memoryJobId |
+| POST | /api/v1/memory/search | 권한 내 활성 기억 검색, evidence/revision 반환 |
+| GET | /api/v1/memory/{id} | 기억 상세, 출처·상태·version(인가된 Inspector) |
+| GET | /api/v1/memory/{id}/revisions | Trace/이력 |
+| POST | /api/v1/memory/{id}/reviews | 인증된 검토자의 승인/반려, version 조건 |
+| POST | /api/v1/memory/{id}/corrections | 정정/롤백 후보 요청; 승인·최신 출처/ACL 확인 |
+| POST | /api/v1/memory/{id}/revoke | 정책에 따른 회수 요청·감사 및 색인 무효화 |
+| GET | /api/v1/memory-jobs/{id} | 추출/embedding/검토 상태 |
+| GET | /api/v1/reports/growth | 권한 내 한국어 성장/업무 보고, 기간 및 평가 근거 |
+| GET | /api/v1/approvals/{id} | 계획·영향·근거·payload hash·대상/정책 버전 등 승인 상세 |
+
+기억 생성 요청에 sourceRef, evidence, scope, idempotency key와 trace를 포함하고 AI 응답을 신뢰된 사실로 직접 활성화하지 않는다. Recall 응답은 type, active revision, evidence source/locator, 검증 시각, score(신뢰도와 구분) 등 정규화 필드를 포함한다. 보안상 원문 접근권한이 없는 요청에 기억 내용이나 존재 여부를 누출하지 않는다. 모든 관리 변경은 승인·검토 정책 및 optimistic lock, audit를 적용하고 실제 삭제는 보존 정책에 따른다. Slack/메일 payload의 평문 지시나 모델 산출물을 승인 API의 인증된 사용자 결정으로 변환하지 않는다. 응답·승인 업무 설명은 한국어 기본.

@@ -33,3 +33,6 @@ P1 구현 승인 전: 실제 장비/OS/JDK/Boot/Node/모델 tag와 네트워크,
 | B-P6 | 승인된 GitHub 저장소 코드/테스트/문서 이력, 경험·capability 축적 및 동일 요청 재사용 |
 
 모든 실험 NOT_RUN. 최초 목표는 Level 2이며 Level 3 개선 및 Level 4 Core 변경 제안은 별도 범위/승인. 모델 성능 및 Hermes 연동, 브라우저 runtime 위치·프로토콜 등의 선결 사항은 실제 검증 후 고정한다.
+
+## 기억 및 성장 세부 단계 후보
+기존 P1~P6 순서를 변경하거나 후속 기능의 구현을 선행하지 않는다. P1에서 팀원/권한 기본 원칙과 한국어 응답을 확인하되 장기 지식은 초기부터 존재한다고 가정하지 않는다. P2에서 승인된 문서·조직 정보의 정본 및 사내 영속 기반을 마련한다. P3에서 문서 BM25 기준선과 장기 기억 벡터/다국어 embedding을 비교·검증한다. P4에서 Persona 버전, Memory Manager/Recall, 대화 기반 지식 추출, 문서 증분 학습, 검토·Reflection·Consolidation, Inspector/정정/철회, 성장 보고를 검증한다. P5에서 기억/승인 관리를 독립 Tool 창으로 제공한다. P6에서 승인 기반 업무 실행·Slack/Email 협업과 경험/업무 결과 feedback loop를 검증한다. Hermes의 Skill 승격은 별도 확장 Gate 후 실시한다. Graph RAG·LoRA·continual learning은 초기 범위 밖의 검토 후보다.
