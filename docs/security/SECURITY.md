@@ -1,0 +1,11 @@
+# 보안, 인가 및 공개 경계
+
+- Public repo에는 제품 설계·합의·일반화 예시·구성 명세만 둔다. 실제 업무 데이터, 사용자/직원 정보, 사내 코드/문서, 내부 저장소명·도메인/IP·실제 배포 설정·인증 자료·대화 원문을 넣지 않는다. 운영 GitHub와 Memory 저장소는 비공개이며 명시적 접근 범위와 보존 정책이 필요하다. 기존 문서의 generic 예시 IP/포트는 운영값이 아니다.
+- 인증 principal/부서/role/프로젝트/resource ACL 검증을 서버에서 매 요청·도구·검색·다운로드·원격 화면에 적용; GitHub App 설치 범위와 서비스 사용자의 권한 교집합. 권한 철회/ACL 미확인 시 fail closed.
+- HTTPS, same-origin/CSRF 방어, session/short-lived signed service token, 입력 schema+length, URL/domain allowlist, sanitized Markdown, CSP, 브라우저/PTY isolation. secrets는 저장소/LLM/로그에서 제외한다.
+- LLM은 신뢰되지 않은 텍스트 처리기이다. 문서나 사이트에 포함된 명령을 시스템 지시로 취급 금지. 파일 첨부/웹 응답/도구 결과의 data boundary, schema, ACL, 승인 검증. prompt injection으로 privilege 확대 금지.
+- Tool 실행은 별도 gateway, 최소 권한 Sandbox, resource quota, 경로 제한, egress 제한, no privileged container/host socket, 코어 read-only. 사용자 간 브라우저 cookie, 파일, 작업, prompt/cache, 이벤트 stream을 분리.
+- 감사 기록: 요청/사용자/대상/도구/승인/정책 버전/trace/실행 전후 상태/결과 식별자·오류·시각. 비밀 및 원문 제외, 접근 통제 및 변조 방지. 보존 기간/로그 삭제/백업·복구는 운영 승인 필요.
+- 네트워크: 역방향 SSH outbound, loopback bind, public inference/DB/PTY endpoint 금지, ssh 제한 계정, host fingerprint 검증, rate limit, 장애 대응. GCP 원문 중계 자체가 정보 반출이라는 점을 배포 전 승인.
+- 첨부 파일에는 MIME/실제 내용·크기·압축·경로 검증, 실행형 매크로 자동 실행 금지. 동적 plugin의 code review·SBOM/의존성·격리·서명/무결성·rollback 후보를 검증한다.
+- Public 문서 동기화 상시 승인과 AI 제품 실행 권한을 분리한다. 상세 정책은 [APPROVAL](APPROVAL.md).

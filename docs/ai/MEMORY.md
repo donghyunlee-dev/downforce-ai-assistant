@@ -1,0 +1,18 @@
+# 성장 데이터 및 기억 관리
+
+## 저장 영역과 신뢰
+공식 업무 지식은 승인된 업무 GitHub 문서·코드가 정본이다. AI 경험은 재사용 가능한 문제, 상황, 해결책, 검증, 한계 및 근거를 저장한다. 원본 대화/작업 및 실행 이력은 감사 증거이며 기본 공유 검색 대상이 아니다. 세 영역의 ACL과 수명주기를 각각 관리한다. 모델 가중치 재학습 없이 retrieval 및 기억 관리로 성장한다.
+
+| 기억 분류(후보) | 내용 | 보존·활용 |
+|---|---|---|
+| Semantic | 검증된 개념/기술 사실 | source revision, ACL, 공식 우선 |
+| Episodic | 작업 경험·실패·결과 | 후보 검토, 원본 이력 링크 |
+| Procedural | 업무 절차, 재현 가능한 Skill/Runbook | 테스트·승인·버전 |
+| Organizational | 조직 역할, 업무 흐름, 규정 | 비공개 정본, 접근권한 상속 |
+| Working | 현재 대화/작업 Context | user/session 격리, 만료 |
+사용자에게 보여주는 대화/업무 문서는 한국어. 내부 성장 데이터는 영문 Markdown, JSON, 구조화 DB, 임베딩 등 모델 최적 표현을 허용하지만 근거, 상태, 검토자, 생성/검증 시각, 스키마 버전, ACL, 개인정보 제거를 유지한다.
+
+## Memory Manager 후보
+remember(후보 생성), recall(ACL 검색), revise(새 revision), forget(회수·삭제·tombstone), reflect(실패/성공 분석), consolidate(중복 후보 제시), promote(승인/공식 PR), verify(근거·권한 재확인). 원본을 무단 변경하거나 승격하지 않는다.
+후보 → 검토 → 승인/반려 → 대체/회수. 공식 지식 충돌 시 근거 비교 후 검토자에게 전달한다. 작업 완료, 명시적 학습 요청, 반복 오류, 문서 부재에서 후보 생성; 아무 대화나 무조건 지식화하지 않는다. Hermes 작업 로그를 정제하여 경험/절차 후보로 저장하고 재현과 테스트를 첨부한다.
+PostgreSQL 정본, Lucene 시작 후보 / pgvector 의미 검색 실험, Redis는 임시 Working/Queue 후보이며 초기 필수 아님. Graph RAG/자동 Skill 생성은 품질 검증 후 후속 후보. 상세 스키마는 [데이터](../data/DATA_KNOWLEDGE.md).

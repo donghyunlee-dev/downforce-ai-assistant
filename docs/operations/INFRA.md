@@ -1,0 +1,77 @@
+# Downforce AI Assistant — 인프라 및 연결 설계
+
+> 버전 0.1 · 설정 예시 · 실제 환경 적용하지 않음 · 모든 주소·포트·계정은 설명용 예시
+
+## 배치
+GCP Compute Engine(Linux)에서 Nginx/React/Spring Boot를 직접 실행한다. 참조 Windows 또는 Linux RTX 5080 PC에서 Ollama와 SSH Client 실행. 운영 OS 및 VM 사양은 검증 후 확정한다. GCP 고정 외부 IP와 HTTPS 도메인, 사내 PC의 외부 TCP 22 outbound 허용이 필요하다. 사내 공유기 외부 인바운드 및 Port Forwarding은 불필요하다.
+
+| 위치 | 포트 | 바인딩/정책 |
+|---|---|---|
+| GCP Nginx | 443 | 외부 HTTPS, 인증된 API; 80은 필요 시 HTTPS redirect |
+| GCP SSH | 22 | 사내 공인 IP /32로 제한한 ingress; 관리자 접근은 별도 정책(IAP 등) |
+| GCP Spring Boot | 8080 예시 | 127.0.0.1 |
+| GCP SSH Forward | 11435 | 127.0.0.1, P1 |
+| GCP SSH Forward | 11436 | 127.0.0.1, P2+ |
+| 사내 Ollama | 11434 | 127.0.0.1 |
+| 사내 Knowledge Service | 8080 | 127.0.0.1, P2+ |
+| 사내 PostgreSQL | 5432 | 127.0.0.1, P2+ |
+
+사내 공인 IP가 유동이면 SSH 방화벽 유지 방법을 검증한다. SSH를 전체 인터넷 범위에 개방하지 않고 대체 접속 구조를 재검토한다. GCP VPC firewall과 VM host firewall, Nginx 경로를 모두 검사한다. Loopback 포트에는 VM의 다른 로컬 프로세스도 접근할 수 있으므로 전용 VM·계정·권한 및 P2 서비스 인증이 필요하다.
+
+## SSH 역방향 터널
+사내 PC에서 GCP VM으로 연결을 시작한다. 예시 명령(키 경로, 호스트 확인 및 계정은 현장에 맞춤):
+```bash
+ssh -NT -o BatchMode=yes -o ExitOnForwardFailure=yes -o ServerAliveInterval=15 -o ServerAliveCountMax=3 -o StrictHostKeyChecking=yes -i <KEY_PATH> -R 127.0.0.1:11435:127.0.0.1:11434 tunnel-user@GCP_PUBLIC_IP
+```
+호스트 공개키 fingerprint를 신뢰 가능한 경로로 확인 후 known_hosts에 등록한다. P2 별도 Forward를 추가한다(11435는 테스트 종료 후 제거 검토).
+```bash
+-R 127.0.0.1:11436:127.0.0.1:8080
+```
+GCP SSH 전용 계정에 비밀번호 인증, Shell/PTY, agent/X11 forwarding, sudo를 허용하지 않는다. OpenSSH Match User 예시(P1):
+```text
+Match User tunnel-user
+    AuthenticationMethods publickey
+    PasswordAuthentication no
+    KbdInteractiveAuthentication no
+    AllowTcpForwarding remote
+    GatewayPorts no
+    PermitListen 127.0.0.1:11435
+    PermitTTY no
+    X11Forwarding no
+    AllowAgentForwarding no
+    AllowStreamLocalForwarding no
+    PermitTunnel no
+    MaxSessions 0
+```
+P2에서 PermitListen에 127.0.0.1:11436을 추가한다. 배포 전 설치 OpenSSH 버전/OS Login과의 호환성 및 제한 적용 여부를 검증하고 관리자 접속을 유지한 채 sshd -t 및 sshd -T의 Match 결과 확인 후 reload한다. 기존 공유 SSH 설정을 무단 변경하지 않는다. 전용 키는 최소 권한과 주기적 교체·폐기 절차를 갖춘다.
+
+## 검증 명령(각 장비에서 실행)
+사내: ollama ps, nvidia-smi, curl http://127.0.0.1:11434/api/tags (PowerShell에서는 curl.exe 사용).
+GCP(터널 연결 이후):
+```bash
+ss -lntp | grep 11435
+curl --fail --max-time 5 http://127.0.0.1:11435/api/tags
+```
+GCP loopback listener만 존재하는지, 외부에서 11435/11434/11436 접근 불가인지 확인. GCP Spring Boot 설정은 spring.ai.ollama.base-url=http://127.0.0.1:11435 (선택 Spring AI 버전 확인). Ollama API를 Nginx 외부 경로와 연결하지 않는다. P2에서는 BFF의 Knowledge URL만 127.0.0.1:11436으로 변경한다.
+
+ExitOnForwardFailure는 포워딩 listener 생성 실패를 감지하지만 목적지 Ollama 장애를 보장해 감지하지 않는다. HTTP Health Probe가 별도로 필요하다. SSH 재연결은 Windows Task Scheduler/서비스 감독 또는 Linux systemd의 재시작 및 backoff 후보를 사용하며 단일 프로세스 실행, 재부팅 자동 시작, 로그 회전을 검증한다. keepalive는 채널 단절 탐지 역할이다.
+
+## 컨테이너 전환
+P1은 VM host 직접 실행으로 고정. Docker Container의 127.0.0.1은 해당 Container 자신이므로 host의 tunnel loopback에 도달하지 않는다. Linux host network, 별도 host-side 인증 Proxy 등에 대해 보안성과 연결을 검증 후 적용한다. 단순 host.docker.internal이나 GatewayPorts yes로 우회한다고 가정하지 않는다.
+
+## 운영 및 장애
+- Nginx SSE proxy buffering off, 읽기 timeout과 heartbeat 일치, HTTP 응답 압축/버퍼링 검증.
+- 인증 데이터와 운영 Secrets는 코드 저장소에 기록하지 않는다. GitHub App 키는 사내 서버에서만 보관한다.
+- 추론 슬롯 수/Queue 길이, 첫 토큰 지연, tokens/sec, VRAM/CPU/RAM, SSH 재접속, GitHub rate limit, 검색 지연 수집.
+- PC 전원·절전·재부팅·GPU 장애·스토리지 부족·인터넷 장애를 테스트한다. 단일 PC는 서비스 중단점이므로 장애 안내 및 운영자 알림을 제공한다.
+- P1 원문 영속 저장 없음. P2 이후 사내 DB 백업 및 복구는 별도 파일 보안·암호화·보존 결정 후 적용한다.
+
+## 공식 참고
+- SSH client: https://man.openbsd.org/ssh_config.5
+- SSH server: https://man.openbsd.org/sshd_config.5
+- GCP firewall: https://cloud.google.com/firewall/docs/firewalls
+- Ollama: https://docs.ollama.com/faq
+- Ollama context: https://docs.ollama.com/context-length
+
+## 확장 실행 환경
+RTX 5080 참조 환경에서 LLM, Hermes, Browser/Terminal, STT/TTS가 자원 경쟁하지 않도록 추론과 실행의 자원 스케줄을 분리한다. Local Execution Agent의 원격 제어 채널은 Outbound WebSocket 후보로 검증하며 기존 SSH 연결 구조를 무단 변경하지 않는다. 실제 IP, 도메인, 포트 매핑, 계정, 키, 설치 조직은 비공개 배포 변수에 둔다. Docker는 격리 후보이지만 실제 권한·네트워크·파일 마운트 제약을 시험한다.

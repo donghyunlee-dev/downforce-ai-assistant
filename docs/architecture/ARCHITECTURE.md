@@ -1,0 +1,64 @@
+# Downforce AI Assistant — 시스템 아키텍처
+
+> 버전 0.1 · 설계 제안 · [편집 가능한 구성도](ARCHITECTURE.drawio)
+
+## 핵심 설계
+P1은 GCP의 React/Spring Boot와 사내 Ollama 사이에 SSH 역방향 포워딩만 구성한다. P2 이후에는 같은 사내 PC에 별도 Knowledge Service를 배치한다. Ollama를 호출하는 터널만으로 GitHub API와 DB에 접근할 수 없기 때문이다.
+
+| 위치 | P1 | P2 이후 |
+|---|---|---|
+| GCP VM | Nginx, React 정적 파일, Spring Boot BFF, 인증, 사용자/팀 ID, 스트림 중계, 제한 큐 | 동일 + 요청 관리 및 UI 이벤트 중계 |
+| 사내 PC | Ollama/Qwen, SSH Client | Knowledge Service(Java/Spring Boot), GitHub Adapter, Agent orchestration, PostgreSQL, Lucene(평가 후), Embedding(선택), STT/TTS(P5) |
+| GitHub | 접근 없음 | 공식 지식·Project의 원천, 권한 제한 GitHub App |
+
+GCP는 사내 콘텐츠 영구 저장을 기본값으로 삼지 않는다. P1 대화의 원문은 VM 세션 메모리에 한정하고 재시작 시 유실될 수 있음을 알린다. P2부터 사내 Knowledge Service/DB를 원문 세션의 정본으로 전환하며 P1 임시 내용은 자동 이전하지 않는다. GCP는 인증/요청 관리에 필요한 최소 메타데이터만 보존한다. 단, 질문·답변·출처가 GCP 메모리와 브라우저를 통과하므로 완전한 사내 격리는 아니다. 정보반출 정책은 배포 전 확정해야 한다.
+
+## 실행 경로
+- **P1:** 브라우저 → HTTPS GCP BFF → 127.0.0.1:11435 → SSH → 사내 Ollama 127.0.0.1:11434 → 토큰 스트림 반환.
+- **P2+:** 브라우저 → BFF → 127.0.0.1:11436 → SSH → Knowledge Service 127.0.0.1:8080 → 사용자 권한 검증 → GitHub 실시간 조회 또는 검색 → 사내 Ollama → 응답/출처/작업 이벤트 반환.
+- P2부터 일반 대화도 Knowledge Service 경유로 통합하며 P1 직접 Ollama 경로는 운영에서 비활성화한다. DB는 터널링하지 않는다.
+- Knowledge Service는 GCP가 서명한 단기 서비스 토큰의 issuer, audience, 만료, 사용자/팀 ID를 검증한 뒤 로컬 권한 매핑을 재확인한다. 브라우저가 전달한 사용자 ID를 신뢰하지 않는다. 전송 토큰에는 GitHub credential을 넣지 않는다.
+- GitHub App 토큰은 사내 서비스에서 발급·갱신한다. 설치 권한과 서비스 사용자의 읽기 범위의 교집합만 허용한다.
+
+## 논리 모듈
+| 모듈 | 책임 |
+|---|---|
+| Auth / Workspace | 사용자 인증, 팀 및 접근 범위, 화면 상태 |
+| Conversation | 세션·메시지·Run 생명주기, 스트림, 취소 및 Context 구성 |
+| Inference | LLM Provider Port, Ollama Adapter, timeout/queue/측정 |
+| GitHub | GraphQL/REST Client, 프로젝트 필드 매핑, 권한 필터 |
+| Knowledge | 원본/버전, 동기화, 검색, 출처, 경험 검토 |
+| Execution | 허용된 도구, 승인, Job Worker, 멱등·감사 |
+| Voice | STT/TTS Adapter, 오디오 처리 및 사용자 제어 |
+| Observability | trace ID, 지표, 장애 상태, 감사 로그 |
+
+물리적으로 P1에는 BFF 1개, P2+에는 BFF와 사내 서비스 2개로 제한한다. 도메인별 Modular Monolith로 구성하고, Controller → Use Case → Port → Adapter 방향 의존성을 유지한다. Spring AI는 Adapter/Orchestration 도구로 활용하되 자동 Tool 실행에 전체 권한을 위임하지 않는다. Java 21/Gradle을 기본 후보로 하며 Spring Boot/Spring AI 호환 버전은 PoC에서 고정한다.
+
+## 질문 처리 정책
+| 유형 | 처리 |
+|---|---|
+| 내 업무·일정·상태 | 정형 조회, 서버 필터·정렬, LLM은 표현 담당 |
+| 문서·설계·원인 질의 | 접근 범위에 맞는 검색 결과·원문 조각 → 근거 기반 생성 |
+| 일반 질문 | 허용 범위 내 LLM 답변, 사내 확인 사실처럼 표현 금지 |
+| 변경/실행 | 작업 계획 → 정책 검사 → 승인 → Job 실행 → 결과 확인 |
+
+명시적으로 조회가 필요한 요청에는 정형 Tool을 우선 사용한다. LLM Tool Calling에만 분류를 의존하지 않고 명시적 UI/라우팅 및 검증된 파라미터를 활용한다. 읽기 도구 호출 횟수, 최대 토큰 수, 최대 실행 시간 제한을 둔다.
+
+## 장애 및 동시성
+P1에는 단일 실행 슬롯 + 크기가 제한된 FIFO Queue(사용자별 제한 포함)를 적용한다. 실측 후 확대하며 취소/타임아웃 후 실제 추론 종료 여부를 확인해야 슬롯을 해제한다. 상태 전이는 QUEUED → RUNNING → SUCCEEDED/FAILED/CANCELLED. P6 승인 작업은 별도 DB Job/Worker를 사용한다. GPU 사용을 공유하는 embedding/STT/TTS는 CPU 실행 또는 스케줄링으로 경쟁을 제한한다.
+
+Ollama 다운, 포트 미바인딩, SSH 연결 장애를 구분한다. 실패한 스트림의 중간 답변을 완료 상태로 표시하지 않는다. 읽기 재시도는 제한적, 쓰기 작업은 결과 확인 없이 재시도하지 않는다. 장비 1대는 단일 장애점이며 HA는 범위 밖이다.
+
+## 검증 후 확정할 결정
+A01 Qwen 모델/digest/Context 및 동시 슬롯; A02 Lucene 단독으로 충분한지; A03 pgvector 추가 여부; A04 GitHub 조직 권한 매핑 및 동기화 주기; A05 사내 DB 백업·보존 정책; A06 P5 음성 CPU/GPU 배치; A07 컨테이너 도입 여부.
+모두 미검증이며 Gate별 근거를 남긴다.
+
+## 참고
+- Spring AI Ollama: https://docs.spring.io/spring-ai/reference/integrations/models/ollama/index.html
+- Spring AI Tool Loop: https://docs.spring.io/spring-ai/reference/tools/loop.html
+- Open WebUI 벤치마크: https://github.com/open-webui/open-webui
+- GitHub Projects API: https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/using-the-api-to-manage-projects
+
+## 확장 아키텍처
+초기 BFF/Knowledge Service 구조를 유지한다. Knowledge Service 내부에서 AI Orchestrator, Policy Engine, Memory Manager, Tool Registry, Job Scheduler, Approval Manager, Execution Gateway를 분리한다. 사용자 세션에서 UI Command만 발행하고 BFF는 SSE로 전달한다. Local Execution Agent는 Terminal/Browser/Hermes Plugin 개발을 격리 Workspace에서 처리하고 상태와 결과를 반환한다. 실시간 PTY/원격 화면에만 별도 WebSocket/원격 뷰 채널을 검증한다. SSH 역방향 터널은 기본 확정 방식이며 Outbound WebSocket agent 연결은 확장 통신 후보로 검증한다. 전체 GPU 자원을 공유하더라도 대화·창·작업·실행·기억은 개별 소유권을 갖는다. 로컬 코어와 승인 시스템에 플러그인의 쓰기 권한을 제공하지 않는다.
+[멀티 사용자](MULTI_USER.md), [승인](../security/APPROVAL.md), [Tool 계약](../api/EXTENSION_CONTRACTS.md) 참조.

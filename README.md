@@ -1,2 +1,15 @@
-# downforce-ai-assistant
-AI-powered enterprise assistant with autonomous task execution, knowledge management, and human approval workflows.
+# Downforce AI Assistant
+
+IT팀의 업무를 이해하고 팀원처럼 협업하며, 사람의 승인 아래 실행하고 경험으로 성장하는 자체 AI 업무 비서 프로젝트입니다.
+
+현재 상태: **기획·설계 기준선 작성 완료 / 구현 및 실제 환경 검증 전**. Public 저장소에는 일반화된 제품 설계만 보관합니다. 실제 기업의 지식, 대화, 작업 이력, 운영 설정·주소·자격증명은 별도 승인된 비공개 저장소를 사용합니다.
+
+## 개발 담당자 시작점
+- [CLAUDE.md](CLAUDE.md) — Claude Code 시작 절차
+- [AGENTS.md](AGENTS.md) — 모든 에이전트 공통 개발·승인·문서 관리 규칙
+- [문서 인덱스](docs/README.md) — 분야별 설계
+- [결정 등록부](docs/governance/DECISIONS.md) — 확정/제안/미결
+- [실행 계획](docs/delivery/ROADMAP.md) · [검증 기준](docs/delivery/VALIDATION.md)
+- [프런트엔드 구조](frontend/README.md) · [백엔드 구조](backend/README.md)
+
+이 저장소는 제품 개발 문서이며 사내 운영 AI의 실제 지식 저장소가 아닙니다. 코드 구현은 별도 승인 및 단계별 Gate 검증 후 진행합니다.
