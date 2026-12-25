@@ -62,3 +62,6 @@ A01 Qwen 모델/digest/Context 및 동시 슬롯; A02 Lucene 단독으로 충분
 ## 확장 아키텍처
 초기 BFF/Knowledge Service 구조를 유지한다. Knowledge Service 내부에서 AI Orchestrator, Policy Engine, Memory Manager, Tool Registry, Job Scheduler, Approval Manager, Execution Gateway를 분리한다. 사용자 세션에서 UI Command만 발행하고 BFF는 SSE로 전달한다. Local Execution Agent는 Terminal/Browser/Hermes Plugin 개발을 격리 Workspace에서 처리하고 상태와 결과를 반환한다. 실시간 PTY/원격 화면에만 별도 WebSocket/원격 뷰 채널을 검증한다. SSH 역방향 터널은 기본 확정 방식이며 Outbound WebSocket agent 연결은 확장 통신 후보로 검증한다. 전체 GPU 자원을 공유하더라도 대화·창·작업·실행·기억은 개별 소유권을 갖는다. 로컬 코어와 승인 시스템에 플러그인의 쓰기 권한을 제공하지 않는다.
 [멀티 사용자](MULTI_USER.md), [승인](../security/APPROVAL.md), [Tool 계약](../api/EXTENSION_CONTRACTS.md) 참조.
+
+## Help Desk 논리 모듈 — 후보
+Knowledge Service의 기존 Modular Monolith에 Help Desk Use Case를 추가하여 접수·분류·근거 조회·답변·이관·상태 조회·해결 확인을 처리한다. GitHub 및 Slack/메일 Adapter는 기존 연동을 재사용하고, 모든 쓰기 및 알림은 Policy/Approval Gateway를 통과한다. Knowledge Agent는 해결이 확인된 이력을 Memory Manager에 후보로 전달한다. 역할별 Prompt/Tool/ACL을 분리하고 별도 서비스나 모델 배치를 기본으로 요구하지 않는다. [Help Desk 흐름](HELP_DESK_FLOW.drawio), [요구사항](../product/HELP_DESK.md).

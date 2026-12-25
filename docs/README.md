@@ -3,7 +3,7 @@
 | 영역 | 문서 | 목적 |
 |---|---|---|
 | 제품 | [BRD](product/BRD.md), [PRD](product/PRD.md) | 제품 목표·기능·수용 기준 |
-| 아키텍처 | [시스템](architecture/ARCHITECTURE.md), [draw.io](architecture/ARCHITECTURE.drawio), [멀티 사용자](architecture/MULTI_USER.md) | 배치, 흐름, 동시성 |
+| 아키텍처 | [시스템](architecture/ARCHITECTURE.md), [draw.io](architecture/ARCHITECTURE.drawio), [멀티 사용자](architecture/MULTI_USER.md), [Help Desk 흐름도](architecture/HELP_DESK_FLOW.drawio) | 배치, 흐름, 동시성 |
 | AI | [페르소나·협업](ai/PERSONA.md), [성장·기억](ai/MEMORY.md), [추론](ai/INFERENCE.md) | 역할, 경험, 실행 정책 |
 | 데이터 | [지식·데이터](data/DATA_KNOWLEDGE.md), [GitHub](integrations/GITHUB.md) | 데이터 모델·출처·동기화 |
 | UI | [Desktop Shell](ui/DESKTOP_SHELL.md), [Terminal·Browser](ui/TOOLS.md), [음성](ui/VOICE.md) | 독립 창·자비스 상호작용 |
