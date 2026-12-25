@@ -54,3 +54,24 @@ PoC는 실제 서비스/격리 환경에서 검증한다. 테스트 외 Mock, �
 | G-PLUGIN-REUSE | 같은 capability의 다음 요청 | 활성 호환 Plugin 재사용, 필요 없는 빌드 0, 승인·권한 유지, code/test/사용법/검증 이력 및 경험 후보 추적 |
 
 모든 항목 NOT_RUN. test fixture는 운영 파일과 분리하며 실제 원요청 E2E는 승인된 테스트 파일로 수행한다. 자세한 동작은 [자가개발](../execution/PLUGINS.md) 참조.
+
+
+## 추가 상세 수용/검증 시나리오 — NOT_RUN
+확정 요구의 상세 수용 후보와 아직 채택되지 않은 확장 아이디어의 PoC 후보를 구분한다. 수치는 실측 후 확정하고 아래 항목은 구현 완료를 의미하지 않는다.
+
+| 검증 | 대상/통과 조건 |
+|---|---|
+| G1-USER-5 | 서로 다른 사용자 5명과 한 사용자의 여러 대화/브라우저; 사용자·Task·prompt·결과·stream 매핑 오류/접근 누출 0 |
+| G6-SCHED | 장기 Tool/승인 대기 중 다른 짧은 질의 진행, 안전한 step 경계에서 긴급 Task 전환, checkpoint 재개, starvation 방지, task/inference/execution 대기 분리; 실제 장비 실측 |
+| G6-CONFLICT | 동일 소스/파일/서비스/DB 변경 요청의 독립 작업 공간과 충돌 검증; 같은 장애 연결 시 자료·결과 ACL 유지; 중복 및 위험 무승인 변경 0 |
+| G6-RECOVERY | 화면 닫기 및 연결 끊김과 Task 취소 구별, 저장된 Task 상태/replay/재조회, lease·멱등 및 실패 시 결과 재확인; P1 임시 기록 예외 구분 |
+| G5-UI-VISUAL | Conversation이 독립 창, 문서/이미지/표/차트 등의 업무 결과 Tool이 동시 표시, 다중 인스턴스 분리, Command Bar는 Canvas Zoom 및 최대화와 독립 |
+| G5-UI-INTERACTION | 선택 행/셀/문서 영역의 Context 정확성, 권한/버전 변경 및 모호한 선택 처리, 사용자 drag/resize와 AI 명령 충돌 처리, AI Cursor 실제 대상 확인 |
+| G5-UI-STATE | world↔viewport 좌표 변환과 확대/축소 후 이동·크기 조절, 업무 전환 및 복구, 잠긴 창 Auto Layout 보호/Undo 후보 검증, 닫은 창의 업무 지속 |
+| G5-UI-COMMAND | 스키마 위반·다른 Workspace/instance·arbitrary code·이벤트 순서 중복/버전 충돌 거부, 렌더러 실패 결과 확인 |
+| G-PLUGIN-SAFE | Plugin DI/API/권한·의존성/오류 격리, 테스트 및 승인된 immutable artifact만 활성화, 복구·호환 실패 처리 |
+
+추가 아이디어 PoC 후보(제품 채택 및 구현 승인 필요):
+- G-CONTROL/ROUTER: Runtime/모델 변경 시 제품 상태·인가 유지, 외부 모델 반출 정책 미승인 시 호출 0, 모델 부하 및 fallback, 역할별 Context 격리.
+- G-GROWTH: 동일 시나리오 Regression Test, Feedback/Decision Memory 출처·충돌·검토·철회, Skill 버전 교체/인증 실패, 인간 승인 경계, 지표 산식·실제 증거 확인.
+- G-PROACTIVE: 승인된 일정·구독/위임 scope·만료·철회·중복 방지, 백그라운드 처리의 긴급/일반 업무 영향, 공식 지식 자동 수정 및 무승인 발송/변경 0.

@@ -13,3 +13,21 @@ userId → sessionId → conversationId/messageId → taskId → runId/execution
 | Execution Queue | Shell/Browser/Hermes/외부 API 작업 | 작업별 자원 lock, 의존성, timeout, 순차/제한 병렬 |
 사용자가 5명이라는 요구는 동시에 5개 모델 인스턴스 실행을 의미하지 않는다. 긴 작업을 비동기 접수하고 taskId를 반환; 대기/진행/승인/완료 이벤트, reconnect 후 상태 조회를 제공한다. Priority, Preemptive, Time Slicing은 가능한 지점과 안전한 checkpoint에서만 검토하며 외부 쓰기 실행 중 강제 선점을 하지 않는다. CPU/GPU/RAM 자원 예산·파일 lock·Git branch lock·작업별 최대시간을 적용한다.
 상태: RECEIVED → QUEUED/WAITING_DEPENDENCY → RUNNING → AWAITING_APPROVAL → QUEUED → RUNNING → SUCCEEDED/FAILED/CANCELLED/UNKNOWN. 실제 작업이 중지된 이후 자원 반환, UNKNOWN은 대조 후 수동 확인. 멱등 키+payload hash, checkpoint·retry·resume, 오류 및 이벤트 sequence 기록. 실행 중 중단된 작업은 완료라고 표시하지 않는다.
+
+## 5인 동시 사용의 실제 시나리오
+- 로그인 인증 세션과 대화방 ID를 구분한다. 한 사용자도 여러 Conversation/Task/Workspace를 보유하며 다른 브라우저 연결에도 자신의 권한 아래 이어서 확인할 수 있어야 한다.
+- A의 Excel 분석, B의 일반 문의, 팀장의 장애 분석, C의 기능 개발, D의 문서 검색 요청은 각각 고유 대화/Task를 생성한다. LLM 한 슬롯에서 먼저 A의 계획 추론을 끝내고 A의 파일 I/O를 별도 실행한다. 그동안 B 응답을 추론하고 팀장의 긴급 업무 추론을 다음 안전 지점에 배치한다. 다른 작업의 승인 대기/빌드/네트워크 I/O는 추론 슬롯을 점유하지 않는다.
+- 동일 모델 가중치를 공유하되 요청 별 Context는 Persona + 인가된 세션 이력 + 현재 Task checkpoint + 권한 내 지식/도구 결과로 조립한다. 개인 대화, 내부 작업 파일, 선택 영역, 응답 스트림과 결과가 다른 사용자에게 전달되지 않는다. 5명의 브라우저 접수/응답 처리와 5개 동시 GPU 추론을 혼동하지 않는다.
+- P1의 임시 세션은 프로세스 재시작으로 유실될 수 있음이 전제이다. 지속 업무 및 화면 복원은 영속 계층 도입 이후의 수용 요구이며 P1에 이미 제공된다고 표현하지 않는다.
+
+## 실행 충돌 및 공유 범위 — 후보
+| 대상 | 제어 |
+|---|---|
+| 동일 Git Repository/파일 | Task별 독립 worktree/branch; 병합 시 버전·변경 충돌 검증 및 승인 |
+| 서비스/외부 자원 | resource key lock, 제한된 권한 및 실행 전 최신 상태 확인 |
+| DB·공식 지식 문서 | Transaction, optimistic lock, revision/precondition, 승인 |
+| Terminal/Browser/파일 | task별 Sandbox/PTY/Browser Context, 데이터 경계 및 quota |
+| 동일 장애·중복 작업 | 인증 범위/대상/발생 구간/오류 증거가 일치할 때만 연결. 개인 정보·결과 반환 범위를 독립 관리 |
+| UI stream | principal 및 workspace별 구독; sequence/reconnect/만료 확인 |
+
+Persona/행동 원칙·승인 정책은 공통이며 공식 지식과 검증 경험은 ACL 범위에서만 공유한다. Working Memory/현재 개인 대화·업로드 파일·업무 상태를 전역 Context로 넣지 않는다. 팀장 관제는 허용된 업무·자원 메타데이터/승인·결과만 표시한다. 업무 순서의 상세 후보는 [Task Scheduler](../execution/TASK_SCHEDULER.md), 모델 및 부하 검증은 [Inference](../ai/INFERENCE.md) 참조.

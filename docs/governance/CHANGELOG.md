@@ -24,3 +24,11 @@
 - 기존 D-013/D-021 및 UI-012와 이번 자기 확장 검토를 대조하고 누락된 Level 1~4, capability 축적·재사용, 5080 개발 Queue, Hermes 비동기 개발/실제 Terminal 상태, 원요청 재개, 동적 Plugin runtime/Manifest, Excel Viewer 초기 범위, 격리·rollback, 세부 PoC와 수용 검증을 보완.
 - D-029~D-030는 설계 후보, D-031은 미결. 기존 팀장 승인 필수, 공개/비공개 경계 및 P1~P6 단계 유지. 실제 개발/환경 검증 없음.
 - 영향: 실행/PLUGINS와 draw.io, Architecture, PRD, Desktop Shell, API 계약, Memory, Data, Security, INFRA, ROADMAP, EXTENSION_TESTS, frontend/backend 개발 구조 및 문서 인덱스.
+
+
+## 2026-12-25 — 대화-문서 누락 점검 및 설계 상세 보완
+- D-011의 UI-001~012와 D-006의 5인 독립 세션은 기존 기준선에 이미 존재함을 확인. 채택된 UI의 별도 Conversation Tool, 업무별 시각화 Tool, 다중 창/Canvas/AI 화면 제어·Context·복원 및 계약을 상세화.
+- Task/Inference/Execution Queue의 step 단위 업무 처리, 긴급 전환·공정성·checkpoint 재개, 중복/충돌 방지, 독립 이벤트·관제, GPU 및 Context 병렬 검증 후보 보완.
+- 기존 미채택 아이디어인 Core/Runtime 분리, Model Router, Feedback/Decision Memory, 성장 평가·Regression Test, AI Onboarding·Skill 인증, 능동형·야간 업무, 위임 승인, 역할별 Agent 협업을 별도 PROPOSED로 기록.
+- 관련 상세 문서/PRD·BRD/API/Data/개발 구조·인덱스·로드맵·수용 테스트 및 draw.io 논리 구조도에 연결. D-032~D-041 등록. 기존 D-001~D-031 및 단계별 Gate는 유지.
+- 공개 제품 설계만 반영, 실제 회사 업무 및 민감 자료 없음. 제품 코드 및 실환경 테스트/배포 미진행; 모든 추가 Gate NOT_RUN.

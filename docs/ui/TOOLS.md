@@ -44,3 +44,31 @@ Remote Browser 예시: Browser Window(noVNC client) ↔ 인증된 WSS Gateway �
 - react-rnd: https://github.com/bokuweb/react-rnd
 
 위 기술은 대화의 제안이며 현행 버전, 라이선스, 호환성 및 실제 장비 동작은 구현 승인 전 검증한다.
+
+## 시각화 Tool 카탈로그 — 기능 범위 후보
+Tool은 독립적인 application lifecycle을 가진다. 하나의 Tool 타입으로 여러 인스턴스를 열 수 있으며 데이터와 사용자 권한은 인스턴스마다 관리한다. 아래 목록은 채택된 Tool Registry 요구에 대한 세부 후보이며 모든 개별 Tool의 구현 단계/라이선스/제품 채택은 미확정이다.
+
+| Tool | 제공 기능 | 기술 후보 |
+|---|---|---|
+| Conversation | 별도 대화 기록/답변/출처 | React |
+| Document | Markdown, PDF, 텍스트 문서 읽기 및 승인된 작성 | Tiptap, PDF.js |
+| Spreadsheet | XLSX/CSV 읽기, 비교, 셀 선택·표 분석 | Univer, SheetJS |
+| Image Viewer | 이미지 확대·비교·선택 영역 | 브라우저 이미지 렌더러 |
+| Analytics | 실제 데이터 기반 표·차트·통계 | Apache ECharts |
+| Terminal | 제한된 PTY와 실제 실행 로그 | xterm.js |
+| Browser | 웹 검색·열람/조작과 결과 표시 | Playwright/Chromium |
+| Code Editor | 코드 뷰/Diff, 승인된 편집 | Monaco Editor |
+| Presentation | 슬라이드 열람·출력 | 포맷별 Viewer 검토 |
+| Whiteboard | 구조도·업무 흐름 및 다이어그램 | tldraw, React Flow |
+| Database Explorer | 인가된 조회 및 결과 표시; 변경 승인 | SQL adapter 및 Grid 후보 |
+| Task Manager | 업무 큐/상태/승인/결과, 권한 내 관제 | 자체 Tool |
+| Project, Help Desk, Knowledge, Approval | 업무 전용 조회 및 권한 내 동작 | 기존 도메인 API |
+
+표·차트·문서의 시각화 데이터는 실제 계산/조회 결과와 일치하고 선택 범위 및 출처를 유지한다. 사용자가 이미 열어 둔 창과 AI 요청이 충돌하면 사용자 조작 우선, 필요 시 새 독립 창을 권장한다. Lazy Loading, 비활성 Tool Suspend 및 메모리/CPU quota를 검토한다. 에러 경계로 UI 오류를 격리하고 비인가 plugin은 렌더러와 서버 모두 실행 거부한다.
+
+## Browser 방식 비교 — 후보
+- iframe: 해당 사이트가 허용한 콘텐츠만 표시. CSP/X-Frame-Options 또는 인증 제약 사이트에는 적용하지 않는다.
+- Playwright + screenshot/구조화 결과: 초기 웹 검색과 관찰 작업 후보이며 모든 사이트의 실시간 대화형 화면을 약속하지 않는다.
+- Chromium + noVNC/WebRTC: 실제 원격 화면 및 사용자 입력 공유 확장 후보. 여러 브라우저를 띄워도 session/cookie, 다운로드, 권한이 격리되어야 한다.
+- Electron: 별도 데스크톱 제품 대안이며 현재 확정된 Web Desktop을 대체하지 않는다.
+브라우저 실행은 GPU/CPU/RAM 상태와 동시 인스턴스 수를 측정해 제한한다. 자동 로그인/권한 우회는 범위 밖이다.

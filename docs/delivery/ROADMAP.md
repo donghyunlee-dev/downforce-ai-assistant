@@ -33,3 +33,14 @@ P1 구현 승인 전: 실제 장비/OS/JDK/Boot/Node/모델 tag와 네트워크,
 | B-P6 | 승인된 GitHub 저장소 코드/테스트/문서 이력, 경험·capability 축적 및 동일 요청 재사용 |
 
 모든 실험 NOT_RUN. 최초 목표는 Level 2이며 Level 3 개선 및 Level 4 Core 변경 제안은 별도 범위/승인. 모델 성능 및 Hermes 연동, 브라우저 runtime 위치·프로토콜 등의 선결 사항은 실제 검증 후 고정한다.
+
+
+## 후속 상세 검토의 단계 정합성
+확정 UI 12개와 다중 사용자 지원을 최종 범위에서 누락하지 않는다. Desktop Foundation → AI Interaction → Virtual Desktop/Restore → Infinite Canvas/Auto Layout → Dynamic Plugin 순서는 UI 내부 구현 의존성 후보이며 기존 P1~P6 및 확장 Gate를 대체하지 않는다. P1에는 최소 독립 입력/대화와 인증/세션/단일 슬롯만 제공하고, Canvas 좌표 및 Window/Tool ID의 확장성을 설계한다. 장기 업무는 저장 계층이 준비된 이후에만 복구 보장 범위를 검증한다. P5에서 UI-001~011, 확장 B에서 UI-012를 검증한다. P6의 Task Scheduler는 Task/Inference/Execution 분리, 승인 대기/Resource lock/Checkpoint/Result routing을 단계적으로 검증하고 처음부터 세션/자료/실행 격리를 고려한다.
+
+다음은 별도 승인 대상인 **추가 후보 Backlog**이며 기존 계획 및 구현 승인에 포함되지 않는다.
+- Core/Model Gateway 및 교체 가능한 Agent Runtime, Model Router, 주제별 Agent 역할 분리 (아키텍처·실행 PoC).
+- Feedback/Decision Memory, 성장 지표·Regression Test, AI Onboarding/Skill 인증 (P4 이후 평가 후보).
+- 위임 승인, Morning Briefing·Watcher·정기 보고·야간 배경 작업 (정책 및 운영 검증 이후).
+- 추가 시각화 Tool, 실시간 공유 원격 브라우저 방식, Window 조작/배치 정책 상세 (P5/확장 A/B 검증).
+각 후보의 도입/순서/기술·수치와 운영 정책은 [결정 등록부](../governance/DECISIONS.md) 및 [추가 검증](EXTENSION_TESTS.md)을 근거로 팀장 결정 후 승인한다. 코드 구현은 여전히 미진행이다.

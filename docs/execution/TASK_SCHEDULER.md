@@ -1,0 +1,49 @@
+# 다중 업무 스케줄러 및 실행 제어
+
+> 설계 검토안 · D-006 확정 요구를 만족하기 위한 D-018 상세 후보. 구현/정책 수치 미확정.
+
+## 사고와 행동의 분리
+
+업무를 하나의 장기 LLM 호출로 처리하지 않는다. 여러 사용자 및 Slack/메일/자동 업무로부터 들어온 요청을 동시에 접수하고 각각 상태 및 결과를 독립 관리한다. 시스템이 업무 순서와 권한을 통제하고 LLM은 제한된 판단/계획/분석 step을 제공한다. LLM 호출을 끝내면 반환하고 다음 작업에 GPU를 사용할 수 있게 한다. Tool I/O, build, 외부 승인 대기 등은 추론 단계가 아니다.
+
+| 계층 | 책임 |
+|---|---|
+| Request Intake | 사용자/채널 인증, 지시 및 개별 Task 접수, idempotency, 상태 반환 |
+| Executive Controller | 업무 분류, 필요 Tool/단계/의존 관계 제안, 위험 판정 후보, 검증된 일정 계획 |
+| Task Scheduler | 정책에 따른 우선순위·공정성·자원 배분, runnable step 선택, checkpoint 관리 |
+| Inference Worker | 현재 step별 모델 Context/토큰/timeout, 생성 완료 또는 취소 확인 후 자원 반환 |
+| Tool Worker | 조회 API, 파일 작업, 브라우저/terminal, 비동기 Tool 결과 |
+| Agent Worker | Hermes 등 장시간 개발; 독립 실행 세션, artifact 및 heartbeat |
+| Policy / Approval / Audit | 실행 전 인가 및 승인, 결과 확인, 실패/누락 기록; Agent가 제어할 수 없는 권한 경계 |
+
+[Workspace 및 실행 구조도](../architecture/WORKSPACE_EXECUTION.drawio) 참조.
+
+## 독립적인 Queue와 상태
+
+| Queue | 단위 | 정책 후보 |
+|---|---|---|
+| Task Queue | 사용자 업무 및 다음 실행 가능한 step | priority, dependency, fairness, aging, pause/resume |
+| Inference Queue | 모델 호출 한 건 | 초기 공유 모델 단일 슬롯, bounded queue, token/output/time 제한, short interactive 응답과 긴 분석의 공정한 경쟁 |
+| Execution Queue | 실제 Tool/Agent 호출 | CPU/RAM/GPU 유형별 제한, lock, quota, timeout, 독립 process/session |
+
+우선순위는 역할만으로 자동 결정하지 않는다. 서비스 영향·긴급도·명시적 정책·대기 시간·작업 소요·자원 요구·의존 관계를 고려한다. 긴급/일반/장시간/백그라운드 업무 분류와 가중치, 사용자별 동시/대기 제한, aging으로 starvation 방지 정책을 확정한다. AI의 분류 결과는 정책의 입력이며 AI가 스스로 권한 또는 우선순위 제한을 우회할 수 없다. 기존 P1 제한 FIFO와 단일 슬롯은 초기 접수/추론 검증에 유지하고, 자원별 Queue와 정책은 후속 Gate에서 검증한다.
+
+업무를 단계별로 계획하고, 외부 실행 결과와 artifact, 완료 step, 다음 step, 입력/정책 버전 등을 checkpoint에 저장한다. 중단/업무 전환은 안전한 step 경계에서만 한다. 일반 모델 API의 생성 중 내부 상태/KV cache 복구를 보장하지 않으며 취소 후 재개할 때에는 확정된 Context/checkpoint로 새 요청을 구성한다. 외부 쓰기가 진행 중이면 강제 선점하지 않으며 결과를 대조한다. LLM/Tool/Agent가 실제로 종료되었는지 확인한 후 자원 슬롯 및 lease를 반환한다.
+
+## 지속 실행 및 복구 후보
+
+- Task는 RECEIVED → QUEUED/WAITING_DEPENDENCY → RUNNING → AWAITING_APPROVAL/PAUSED/WAITING_TOOL → QUEUED/RUNNING → SUCCEEDED/FAILED/CANCELLED/UNKNOWN. Step, Run, Job, Approval의 상태를 별도 유지한다. 실제 상태 정의와 전이는 구현 승인 전 확정한다.
+- P2+ 영속화 후보는 기존 PostgreSQL 정본과 Worker lease/heartbeat, 실행 시도 및 sequence event 기록을 활용한다. 중복 worker 처리 방지, crash 후 안전한 reclaim, bounded retry/backoff, idempotency key + payload hash, 상태 전이 transaction을 시험한다. P1의 메모리 제한과 재시작 유실을 숨기지 않는다.
+- 진행 상태/승인/결과를 인증된 Task 스트림으로 반환한다. 각 브라우저 접속이 끊기거나 사용자가 다른 업무를 열어도 서버 업무와 결과 조회 권한은 유지된다. 취소/재개/재시도는 사용자/팀장 권한을 적용하고 이미 수행한 변경을 중복 실행하지 않는다.
+- 동일 질문 문장의 유사성만으로 deduplication하지 않는다. 사용자 권한·서비스/리소스·장애 유형/시간 구간/오류 코드 및 입력 버전의 일치 여부 확인 후 공통 분석을 연결할 수 있다. 개인 정보, 구독과 반환 내용은 개별 관리한다.
+- 공용 모델에 모든 Task 대화 이력을 넣지 않는다. 각 step마다 current Task context와 최신 인가 및 지식을 조립한다. Hermes 등 외부 런타임이 자체 추론을 호출하는 경우에도 GPU 예약/모델 gateway 정책의 적용 가능성을 PoC에서 검증한다.
+
+## 예시 흐름
+
+사용자 A(Excel)의 분석 계획 추론 → 파일 읽기 Tool 실행(추론 슬롯 반환) → 사용자 B의 간단한 문의 답변 → 팀장 장애 분석 추론/로그 조회 → 사용자 C 기능 개발 계획 및 승인 대기 → 사용자 D 문서 조회/답변 → A의 분석 결과 추론 및 Spreadsheet/Chart/Document 창 생성 → C 승인 결과에 따라 다음 step. 실제 순서는 정책 및 자원 가용성에 따라 달라진다. 도구가 CPU/RAM 또는 GPU를 동시에 사용하는 작업인지 확인하며 단일 추론 슬롯이어도 전체 업무를 겹쳐 진행할 수 있다. 본 예시는 성능 보장이나 실제 측정이 아니다.
+
+## 관제 및 검증
+
+팀장 전용 Task Manager Tool에서 권한 내 접속자 수, 업무별 상태(대기/추론/도구/승인/실패), 대기 시간, 오류, 자원 사용률, 실행 결과 및 감사 기록을 확인한다. 우선순위 조정, pause/resume/cancel/승인은 별도 권한 정책이다. 직원은 자신의 업무만 확인한다. LLM·GPU 작업에 대한 예상 대기시간을 실측하기 전 정확한 완료 시각을 표시하지 않는다.
+
+초기 5명 접수, 세션·파일·stream·도구 격리, 안전한 긴급 업무 전환, 짧은 질의 대기, starvation/queue full/중복/동일 자원 충돌, 승인 대기 중 슬롯 반환, 취소 및 장애 재개, 잘못된 결과의 귀속 방지, CPU/GPU/RAM 자원 충돌 시 동작을 검증한다. 실측 지표는 queue wait, TTFT, 추론 tokens/sec, task completion time, p50/p95, 처리량, peak VRAM/RAM, 실패/재시도·취소·slot 누수. 합의된 SLA는 아직 없다. [검증](../delivery/EXTENSION_TESTS.md) 참조.

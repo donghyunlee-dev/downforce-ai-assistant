@@ -20,3 +20,15 @@ PostgreSQL 정본, Lucene 시작 후보 / pgvector 의미 검색 실험, Redis�
 ## 실행 가능한 기능의 축적 (D-029, 제안)
 
 Knowledge Memory(공식 업무 지식), Experience Memory(검증·승인된 문제해결 경험), Capability Registry(실제로 실행 가능한 승인된 Tool/Plugin)를 서로 연결하되 같은 저장소 또는 동일 신뢰 상태로 취급하지 않는다. Plugin의 source commit, 테스트, artifact digest, 버전, 사용법, 제한 사항, 실패·rollback 경험을 승인된 저장소에 기록하고 경험 후보 및 capability 참조를 연결한다. 동일 기능은 활성 버전을 권한에 따라 재사용하며 기억의 경험 승인이 Plugin 실행 승인이나 배포 승인을 대체하지 않는다. 모델 가중치 학습, 임의 Core 변경, 업무 원본의 Public 게시를 의미하지 않는다.
+
+
+## 기억 범주의 추가 검토
+기존 공식 지식/경험/원본 이력 경계 및 분류를 유지하면서 아래 유형을 논리적으로 구분한다. 별도 DB/테이블 하나씩을 강제하지 않는다.
+
+| 추가 후보 | 의미 | 사용 원칙 |
+|---|---|---|
+| Identity | 이름/역할/소속/Persona/행동 원칙 | 사람이 승인한 버전만 사용; 서버 권한 원천 아님 |
+| Feedback Memory | 팀장의 지적/수정/검토 및 반복 실수 | 대화를 무조건 규칙화하지 않고 재사용 가능한 후보로 정제·검증 |
+| Decision Memory | 승인된 의사결정, 근거, 범위, 적용일·철회 | 결정/검토안/폐기 여부 구분, 관련 source revision 및 승인 참조 |
+
+Semantic/Episodic/Procedural/Organizational/Working Memory와 결합한다. AI가 생성한 문서를 다시 인용했다고 독립 검증된 사실이 되는 것이 아니다. 출처와 테스트 증거를 확인하고 그 지식이 오래되었거나 반박되면 재검토/회수한다. 회사 공통 및 팀 기억은 해당 ACL의 사용자만 사용하며 개인 Working Memory와 원문은 공유하지 않는다. Vector DB에 모든 내용을 무분별하게 적재하지 않고 데이터 유형, 검증 상태, 출처, 보존·삭제를 기준으로 분리한다. 성장 평가와 업무 인증의 상세 후보는 [성장 평가](GROWTH_EVALUATION.md).
