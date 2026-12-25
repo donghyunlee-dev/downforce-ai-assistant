@@ -64,3 +64,21 @@ Command에는 workspaceId, commandId, runId/taskId, sequence, schemaVersion 및 
 
 ## 업무 상태 및 이벤트 보완 — 후보
 대화 Run, Task, step/실행 attempt, Workspace를 독립 식별한다. 작업 접수는 비동기 202 및 본인 Task 참조; 사용자별 status/queue 위치(공개 가능한 범위)/progress/approval/result events 전달. 완료 전 브라우저가 종료되어도 P2+ 영속 Task를 서버에서 유지한다. 단계별 persist한 상태와 sequence 기반 replay/reconnect, 상태 조회 fallback을 사용한다. 실시간 이벤트에는 다른 사용자의 대화·업무 내용·첨부 참조가 포함되지 않는다. Task 관리 요청(우선순위 변경, 승인, pause/resume/cancel)은 주체별 권한·상태 버전·멱등성을 검증할 것. 화면 닫기와 업무 취소를 별도 API로 처리할 것. 자세한 실행 설계는 [Task Scheduler](../execution/TASK_SCHEDULER.md).
+
+## 장기 기억·승인 및 성장 보고 추가 계약 후보
+
+기존 P4 experience API를 유지하면서 Memory Manager용 일반화 계약을 추가 검토한다. 기존 experience는 Episodic/Procedural 후보의 한 표현이며 단일 정본/검토 흐름을 공유한다.
+| Method | Path | 목적 |
+|---|---|---|
+| POST | /api/v1/memory/candidates | 교육/문서/경험 후보 생성, 202 + memoryJobId |
+| POST | /api/v1/memory/search | 권한 내 활성 기억 검색, evidence/revision 반환 |
+| GET | /api/v1/memory/{id} | 기억 상세, 출처·상태·version(인가된 Inspector) |
+| GET | /api/v1/memory/{id}/revisions | Trace/이력 |
+| POST | /api/v1/memory/{id}/reviews | 인증된 검토자의 승인/반려, version 조건 |
+| POST | /api/v1/memory/{id}/corrections | 정정/롤백 후보 요청; 승인·최신 출처/ACL 확인 |
+| POST | /api/v1/memory/{id}/revoke | 정책에 따른 회수 요청·감사 및 색인 무효화 |
+| GET | /api/v1/memory-jobs/{id} | 추출/embedding/검토 상태 |
+| GET | /api/v1/reports/growth | 권한 내 한국어 성장/업무 보고, 기간 및 평가 근거 |
+| GET | /api/v1/approvals/{id} | 계획·영향·근거·payload hash·대상/정책 버전 등 승인 상세 |
+
+기억 생성 요청에 sourceRef, evidence, scope, idempotency key와 trace를 포함하고 AI 응답을 신뢰된 사실로 직접 활성화하지 않는다. Recall 응답은 type, active revision, evidence source/locator, 검증 시각, score(신뢰도와 구분) 등 정규화 필드를 포함한다. 보안상 원문 접근권한이 없는 요청에 기억 내용이나 존재 여부를 누출하지 않는다. 모든 관리 변경은 승인·검토 정책 및 optimistic lock, audit를 적용하고 실제 삭제는 보존 정책에 따른다. Slack/메일 payload의 평문 지시나 모델 산출물을 승인 API의 인증된 사용자 결정으로 변환하지 않는다. 응답·승인 업무 설명은 한국어 기본.

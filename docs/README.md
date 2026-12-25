@@ -3,8 +3,8 @@
 | 영역 | 문서 | 목적 |
 |---|---|---|
 | 제품 | [BRD](product/BRD.md), [PRD](product/PRD.md) | 제품 목표·기능·수용 기준 |
-| 아키텍처 | [시스템](architecture/ARCHITECTURE.md), [draw.io](architecture/ARCHITECTURE.drawio), [멀티 사용자](architecture/MULTI_USER.md), [Workspace·실행 구성도](architecture/WORKSPACE_EXECUTION.drawio), [Terminal·Browser 구성도](architecture/WORKSPACE_TOOLS.drawio) | 배치, 흐름, 동시성 |
-| AI | [페르소나·협업](ai/PERSONA.md), [성장·기억](ai/MEMORY.md), [추론](ai/INFERENCE.md), [성장 평가·Skill](ai/GROWTH_EVALUATION.md) | 역할, 경험, 실행 정책 |
+| 아키텍처 | [시스템](architecture/ARCHITECTURE.md), [draw.io](architecture/ARCHITECTURE.drawio), [기억 구성도](architecture/GROWTH_MEMORY.drawio), [멀티 사용자](architecture/MULTI_USER.md), [Workspace·실행 구성도](architecture/WORKSPACE_EXECUTION.drawio), [Terminal·Browser 구성도](architecture/WORKSPACE_TOOLS.drawio) | 배치, 흐름, 동시성 |
+| AI | [페르소나·협업](ai/PERSONA.md), [성장·기억](ai/MEMORY.md), [언어 정책](ai/LANGUAGE_POLICY.md), [추론](ai/INFERENCE.md), [성장 평가·Skill](ai/GROWTH_EVALUATION.md) | 역할, 경험, 실행 정책 |
 | 데이터 | [지식·데이터](data/DATA_KNOWLEDGE.md), [GitHub](integrations/GITHUB.md) | 데이터 모델·출처·동기화 |
 | UI | [Desktop Shell](ui/DESKTOP_SHELL.md), [Terminal·Browser](ui/TOOLS.md), [음성](ui/VOICE.md) | 독립 창·자비스 상호작용 |
 | 실행 | [승인 정책](security/APPROVAL.md), [Task Scheduler](execution/TASK_SCHEDULER.md), [자가개발](execution/PLUGINS.md) · [자가개발 구성도](execution/SELF_EVOLUTION.drawio), [Help Desk](product/HELP_DESK.md), [Slack·메일](integrations/COLLABORATION.md) | 실제 업무·승인·실패 처리 |
@@ -15,3 +15,4 @@
 | 관리 | [결정 등록부](governance/DECISIONS.md), [변경 이력](governance/CHANGELOG.md), [프로젝트 지침](governance/PROJECT_INSTRUCTIONS.md) | 이력·승인·동기화 |
 
 확정 요구사항과 설계 후보는 [결정 등록부](governance/DECISIONS.md)를 기준으로 구분한다. 기존 v0.1 문서의 후보 설계 및 실험 기준은 유지하되 후속 확정 요구가 우선한다.
+

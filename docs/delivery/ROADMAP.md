@@ -44,3 +44,6 @@ P1 구현 승인 전: 실제 장비/OS/JDK/Boot/Node/모델 tag와 네트워크,
 - 위임 승인, Morning Briefing·Watcher·정기 보고·야간 배경 작업 (정책 및 운영 검증 이후).
 - 추가 시각화 Tool, 실시간 공유 원격 브라우저 방식, Window 조작/배치 정책 상세 (P5/확장 A/B 검증).
 각 후보의 도입/순서/기술·수치와 운영 정책은 [결정 등록부](../governance/DECISIONS.md) 및 [추가 검증](EXTENSION_TESTS.md)을 근거로 팀장 결정 후 승인한다. 코드 구현은 여전히 미진행이다.
+
+## 기억 및 성장 세부 단계 후보
+기존 P1~P6 순서를 변경하거나 후속 기능의 구현을 선행하지 않는다. P1에서 팀원/권한 기본 원칙과 한국어 응답을 확인하되 장기 지식은 초기부터 존재한다고 가정하지 않는다. P2에서 승인된 문서·조직 정보의 정본 및 사내 영속 기반을 마련한다. P3에서 문서 BM25 기준선과 장기 기억 벡터/다국어 embedding을 비교·검증한다. P4에서 Persona 버전, Memory Manager/Recall, 대화 기반 지식 추출, 문서 증분 학습, 검토·Reflection·Consolidation, Inspector/정정/철회, 성장 보고를 검증한다. P5에서 기억/승인 관리를 독립 Tool 창으로 제공한다. P6에서 승인 기반 업무 실행·Slack/Email 협업과 경험/업무 결과 feedback loop를 검증한다. Hermes의 Skill 승격은 별도 확장 Gate 후 실시한다. Graph RAG·LoRA·continual learning은 초기 범위 밖의 검토 후보다.

@@ -8,7 +8,7 @@ P1은 GCP의 React/Spring Boot와 사내 Ollama 사이에 SSH 역방향 포워�
 | 위치 | P1 | P2 이후 |
 |---|---|---|
 | GCP VM | Nginx, React 정적 파일, Spring Boot BFF, 인증, 사용자/팀 ID, 스트림 중계, 제한 큐 | 동일 + 요청 관리 및 UI 이벤트 중계 |
-| 사내 PC | Ollama/Qwen, SSH Client | Knowledge Service(Java/Spring Boot), GitHub Adapter, Agent orchestration, PostgreSQL, Lucene(평가 후), Embedding(선택), STT/TTS(P5) |
+| 사내 PC | Ollama/Qwen, SSH Client | Knowledge Service(Java/Spring Boot), GitHub Adapter, Agent orchestration, PostgreSQL, Lucene(평가 후), Embedding(장기 기억 필수 검증, 문서 선택), STT/TTS(P5) |
 | GitHub | 접근 없음 | 공식 지식·Project의 원천, 권한 제한 GitHub App |
 
 GCP는 사내 콘텐츠 영구 저장을 기본값으로 삼지 않는다. P1 대화의 원문은 VM 세션 메모리에 한정하고 재시작 시 유실될 수 있음을 알린다. P2부터 사내 Knowledge Service/DB를 원문 세션의 정본으로 전환하며 P1 임시 내용은 자동 이전하지 않는다. GCP는 인증/요청 관리에 필요한 최소 메타데이터만 보존한다. 단, 질문·답변·출처가 GCP 메모리와 브라우저를 통과하므로 완전한 사내 격리는 아니다. 정보반출 정책은 배포 전 확정해야 한다.
@@ -79,3 +79,9 @@ A01 Qwen 모델/digest/Context 및 동시 슬롯; A02 Lucene 단독으로 충분
 Main AI Assistant가 사용자 요청 접수/계획/분배/보고를 담당하고 Developer(설계/개발), Reviewer(결과 검증), Knowledge Manager(경험/지식 검토), Help Desk(직원 문의)로 논리 역할을 구분할 수 있다. Orchestrator-workers와 evaluator-optimizer 패턴의 적용을 검토한다. 팀장 최종 승인 및 서버 정책이 우선하며 Reviewer의 자체 판정이 승인 대체 수단이 아니다. 같은 16GB 참조 GPU에서는 각 역할마다 모델을 로드하는 방식을 기본값으로 하지 않고 공용 모델을 순차 호출하되 Role/Context/Task를 분리한다. 실제 병렬 처리·권한 및 비용 효과 검증 이전에는 다중 Agent 도입을 확정하지 않는다.
 
 검토 참고(이전 대화에서 제안된 기술 패턴): https://www.anthropic.com/research/building-effective-agents , https://docs.langchain.com/oss/python/langgraph/overview . 버전/호환성·실행 능력은 확인 후 선택한다.
+
+## 성장형 AI 팀원 구성
+
+[성장형 기억 구성도](GROWTH_MEMORY.drawio) 참조. 기존 BFF + 로컬 Knowledge Service의 물리 경계는 유지하고 내부 모듈을 identity/persona, memory/knowledge sync, organization, task/experience/reflection, policy/approval/execution, collaboration(Slack·Email), reporting, audit로 논리 분리한다. 별도 마이크로서비스를 기본 전제로 삼지 않는다. SOUL/BRAIN/MEMORY/ACTION/AUTHORITY/TEAMWORK/REFLECTION을 독립 책임으로 구성한다. BRAIN(LLM)은 교체 가능하고 Memory DB와 Persona 버전은 영속적·모델 독립적이다.
+업무 GitHub는 팀의 공식 문서 원천 및 산출물이며 AI 내부 기억은 별도 사내 지식 저장소다. 기억 추출/검토/embedding은 비동기 Worker 후보이며 approved memory recall → 필요 시 공식 문서 RAG → 근거 검증 → 응답의 흐름을 적용한다. 정형 최신 사실은 실제 API/DB로 확인한다. 벡터 구현 후보는 P3~P4에서 별도 평가한다([Memory](../ai/MEMORY.md)).
+모든 위험한 실제 행위는 LLM 계획 → Policy Engine → 팀장 승인 → Execution Gateway → 검증 및 감사 → 기억 후보 경로를 통과한다. Slack/메일은 같은 인증·권한·승인 정책을 적용한다. 학습이나 Reflection 자체로 권한을 변경할 수 없다. 한국어 사용자 경계와 내부 기계 표현은 [언어 정책](../ai/LANGUAGE_POLICY.md)을 따른다. 로컬 Compose 및 메모리 예산 후보는 [인프라](../operations/INFRA.md) 참조.

@@ -41,7 +41,7 @@
 - Webhook은 부하/변경 지연 문제 확인 후 추가한다. 도입 시 서명 검증, delivery 중복 제거, 누락 복구를 설계한다.
 
 ## 검색/RAG
-기본 실험: Markdown 구조 기반 섹션 분할, 경로·제목·코드 식별자·한국어 질의 검색. Lucene BM25 및 Korean Analyzer(Nori 후보)를 평가한다. 관련 문서의 실제 조각을 모델에 전달하므로 키워드 검색도 retrieval-augmented generation의 한 형태다. 의미 검색이 필요할 때만 Qwen3-Embedding 0.6B 후보와 pgvector를 도입한다.
+기본 실험: Markdown 구조 기반 섹션 분할, 경로·제목·코드 식별자·한국어 질의 검색. Lucene BM25 및 Korean Analyzer(Nori 후보)를 평가한다. 관련 문서의 실제 조각을 모델에 전달하므로 키워드 검색도 retrieval-augmented generation의 한 형태다. 문서 의미 검색은 Qwen3-Embedding 0.6B 또는 BGE-M3와 pgvector 후보의 비교 평가 후 도입 여부를 결정한다. 장기 기억의 벡터 검색은 별도 필수 검증 대상이다.
 - 초기 chunk 300~600 tokens, overlap 50~100 (제목/코드 블록 보존), top-k 4~8은 실험값이다. 전체 프롬프트 토큰 예산 내에서 자른다.
 - ACL을 검색 전에 적용하며 최종 원문 조회와 모델 주입 직전에 revision·활성·권한을 재검증한다. 제한된 데이터가 AI 경험으로 복사되어 권한을 우회하지 않도록 근거 접근 권한도 검증한다.
 - 하이브리드 도입 시 키워드/벡터 후보 합치기 및 재랭킹 평가. 임베딩 model digest/dimension 변경 시 새 색인을 재구축하고 검증 후 교체한다.
@@ -76,3 +76,25 @@ plugin_request: original_task_id, owner_id, workspace_id, requested_capability, 
 Task(소유자/대화/워크스페이스/분류/priority/상태 및 결과), task_step(순번/의존성/유형/상태/입출력 참조), execution_attempt(lease/heartbeat/시도/결과), checkpoint(완료된 step, 다음 step, artifact/revision, 인가·정책 버전), task_event(sequence, actor, scope, trace), resource_lock(resourceKey/owner/lease/version), dedup_link(인가된 공통 분석 작업 연결 및 개별 요청자 권한) 등으로 업무와 실행/모델 호출을 분리한다. P1 임시 세션과 이후 영속화의 차이를 유지한다. 실제 DDL·transaction과 lease 전략은 후속 PoC에서 확정한다.
 Workspace/Window 모델에 viewport(pan/zoom), world 좌표, z-order, lifecycle/focus, toolInstanceId, artifactId/revision, saved layout revision을 관리한다. 인증 세션과 Conversation, Task 및 Window는 동일 객체가 아니다. 복원 데이터에는 secret/키 입력/쿠키/PTY 인증을 저장하지 않는다.
 Feedback/Decision Memory, SkillVersion/Certification, EvaluationRun/Result, DelegatedPolicy, scheduled_task_definition은 아직 검토안이며 현재 테이블 추가를 요구하지 않는다. 저장소·스키마·보존은 승인 전 미확정. [성장 평가](../ai/GROWTH_EVALUATION.md), [능동 업무](../operations/PROACTIVE_OPERATIONS.md).
+
+## 성장형 기억 확장 논리 모델
+
+P3에서 문서 index와 기억 벡터 검색 기반을 실험하고 P4에서 검토된 기억을 활성화한다. 기존 `experience/experience_revision` 및 `source/source_revision/knowledge_chunk`를 재사용·확장하고 중복 정본을 만들지 않는다. 다음은 실제 DDL이 아닌 논리 모델이며 초기 PostgreSQL 단일 DB에서 schema 또는 테이블로 분리한다.
+
+| 영역 | 엔티티 후보 | 최소 필드/용도 |
+|---|---|---|
+| identity | persona, persona_version | agent_id, role, principles, language_policy_ref, version, approved_by, effective_at |
+| knowledge | source, source_revision, knowledge_chunk, embedding | 기존 원문/문서 chunk 유지; document embedding은 chunk와 연결 |
+| memory | memory_item, memory_revision | agent_id, type(SEMANTIC/EPISODIC/PROCEDURAL/ORGANIZATIONAL), subject, structured_content(JSONB), normalized_text, original_language, scope/ACL, confidence, importance, status, version, created_at, last_verified_at, last_accessed_at, access_count |
+| memory | memory_evidence, memory_embedding, memory_relation | 출처 revision/evidence/locator와 최소 권한, memory_revision_id/model_digest/dimension/vector/index_status, supersedes/conflicts/related 관계 |
+| experience | task, task_execution, task_feedback, reflection | 환경, 시도/실패/성공, 실제 검증 및 제한, 피드백, 원인, 개선 후보, evidence; 기존 experience와 매핑하여 중복 저장 방지 |
+| organization | department, member(기존 user_account/membership 활용), responsibility | 소속, 담당 서비스, 대체 담당자, 역할 유효기간; 인가 원천은 resource_grant/policy |
+| working | conversation, message, ai_run, task | 사용자/작업 Context, 만료, Queue 상태. Redis는 캐시 후보로만 사용 |
+| management | memory_job, memory_review, audit_event | 추출/embedding/통합 작업, review version/actor/decision, 실패/재시도, audit trace |
+| governance | action_policy, execution_plan, approval_decision | 정책 버전, 정규화 계획 hash, 승인자/범위/대상/만료와 기존 approval/job 연계 |
+| collaboration | communication_channel, collaboration_message, task_assignment | 공급자/remote ID/스레드, 수신·발송 상태, 대상/담당자, 정책 및 감사 참조 |
+
+원본 문서 index와 memory index의 차이는 [Memory](../ai/MEMORY.md) 참조. 승인 및 출처 검증이 완료되고 index 준비된 revision만 검색 가능하게 한다. 모델 변경 시 새 model_digest/dimension으로 재색인하고 검증 후 활성 전환한다. 벡터/캐시를 정본과 혼동하지 않는다. source 변경·철회 시 관련 기억을 stale/review/revoked로 전환하고 조회 시 즉시 차단하며 파생 index도 무효화한다. 메모리 수정/롤백은 revision 단위, 승인 상태 및 최신 원천/ACL 재검증 후 수행한다. 개인정보/비밀, 원문 및 backup은 비공개 사내 영역에만 존재해야 한다.
+
+## 검색 선택 기준 보완
+문서 RAG는 기존 Lucene 키워드 검색 기준선을 유지한다. 장기 기억의 의미 검색(벡터 기반)은 확정 목적이므로 P3~P4에서 pgvector 등 후보를 반드시 검증한다. 문서용 pgvector의 전면 도입을 강제하지 않는다. 기존 chunk 평가와 별도로 memory-level 평가를 수행한다. BGE-M3, Qwen3-Embedding 0.6B 및 reranker는 후보이며 언어·메모리·속도·정확도 실측에 따라 선택한다.

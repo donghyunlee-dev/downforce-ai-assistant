@@ -91,3 +91,14 @@ Gradle/CLI Agent, 가상 Display/VNC 인코딩, 브라우저 탭 및 미디어 �
 ## 자기 확장 개발 부하 및 운용 후보 (D-030)
 
 RTX 5080급 16GB VRAM/32GB system RAM 단일 PC에서 Ollama/Qwen 추론과 Hermes 개발 loop, Git/Docker sandbox, Node test/build, Playwright가 공유하는 VRAM·RAM·CPU·디스크·네트워크를 측정한다. 초기 development worker 동시성 1과 제한된 Queue를 제안하며 대화 접수와 개발 작업은 별개이다. 빌드와 브라우저 테스트는 CPU/RAM quota·timeout·격리, LLM 추론은 슬롯·우선순위/취소 규칙을 사용한다. 장기 작업 상태/결과는 영속 Job ID로 보존하고 서비스 재시작 이후 실제 상태를 대조한다. 승인을 우회하는 자동 Package 설치/네트워크 접근/host mount 금지. 실제 Hermes 호출·completion event·취소·복구 방식과 로컬 성능은 검증 전이다.
+
+## 성장형 기억의 로컬 배치 후보 (P2~P4)
+
+기존 P1 GCP 호스트/BFF 및 역방향 SSH 경로는 유지한다. P2 이후 사내 참조 PC에 Knowledge Service(기존 AI Core 역할)를 배치한다. 별도 플랫폼/DB 서비스를 과도하게 늘리지 않는다.
+- Ollama: 호스트 또는 검증된 GPU Runtime에서 LLM 추론, Embedding은 CPU 또는 GPU 작업 스케줄을 우선 비교한다.
+- Hermes Agent: 승인된 업무 실행과 개발 작업을 위한 별도 제한 Sandbox/서비스 계정. DB·정책·Core 파일 및 전체 host socket에 직접 접근 금지.
+- Docker Compose 후보: Knowledge Service(Java/Spring Boot), PostgreSQL + pgvector, 필요 시 Redis(Working Memory/cache). Memory Worker/Knowledge Sync는 초기 Knowledge Service 내부 모듈 및 DB Job Queue, 이후 필요 시 비동기 Worker로 분리한다.
+- PostgreSQL에 정체성/지식/기억/경험/조직/평가/승인 데이터 영속화. DB volume, 승인된 원본 자료·Skill artifact, 암호화된 백업을 별도 보호. Redis 장애나 모델 교체로 장기 기억이 유실되어서는 안 된다. DB를 외부 또는 GCP로 직접 공개하지 않는다.
+- Docker 네트워크와 host Ollama/SSH loopback의 인증된 접속 방식은 기존 컨테이너 전환 원칙에 따라 검증한다. image digest, volume 권한/복구, secret 주입, 사용자별 격리, restart/healthcheck를 검증하기 전 운영 적용 금지.
+
+참조 32GB RAM 예산(실측/예약 배분 아님): OS 5GB, Ollama/CPU 10GB, Knowledge Service/Worker 3GB, PostgreSQL 3GB, Redis 1GB(채택 시), Hermes 2GB, 여유 8GB. 참조 16GB VRAM은 LLM·Context/KV cache·embedding·reranker가 동시에 필요하므로 상시 GPU 적재를 가정하지 않는다. CPU embedding, 저우선순위 비동기 Job, GPU 순차 처리, Queue backpressure를 비교하고 사용자 대화 우선순위/Peak RAM·VRAM·지연을 측정한다. 수치는 초기 가설이며 실제 container limit과 GPU slot은 별도 승인한다.

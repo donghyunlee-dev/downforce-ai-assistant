@@ -30,10 +30,16 @@ backend/
       inference/
       github/
       knowledge/
+      identity/
       memory/
+      organization/
+      experience/
       task/
       execution/
       approval/
+      policy/
+      reporting/
+      audit/
       workspace/
       helpdesk/
       plugin/
@@ -54,3 +60,5 @@ plugin/task/execution/approval feature의 Port로 Hermes Adapter, capability loo
 
 ## 업무 동시성 및 교체 가능한 실행 엔진 — 후보
 기존 물리 배치는 유지하고 사내 서비스 내부 feature를 task, scheduler, inference, execution, approval, workspace, knowledge, observability로 분리한다. Task Scheduler의 독립 Task/Inference/Execution Queue, 정책·승인·이벤트, model/agent adapter, checkpoint와 결과 라우팅은 [Task Scheduler](../docs/execution/TASK_SCHEDULER.md)에 상세화한다. Control Plane이 상태와 인가를 소유하며 Hermes/Tool은 Runtime adapter로 한정한다. PostgreSQL 정본, 초기 단일 추론 슬롯, Spring AI/Workflow 도구 및 Model Router는 별도 검증/승인 후 확정한다. P1의 영속화 미포함 원칙 및 P1~P6 Gate를 보존한다.
+
+Memory Manager의 domain/application port는 LLM/embedding/검색 adapter, 원본 source, review/authority와 분리한다. Knowledge Sync와 Memory Worker는 초기 knowledge-service의 비동기 모듈 후보이며 별도 컨테이너 분리는 부하 검증 후 결정한다. Redis는 선택적 cache이며 영속 기억의 정본이 아니다. 정책과 실행 Gateway는 모델 및 Hermes의 직접 DB/운영 credential 접근을 차단한다. [기억](../docs/ai/MEMORY.md), [언어 정책](../docs/ai/LANGUAGE_POLICY.md).

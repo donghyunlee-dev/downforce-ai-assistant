@@ -19,3 +19,6 @@ AI의 정체성·기억·업무 상태는 모델과 분리하여 교체 가능�
 
 ## 병렬 처리 실험 후보
 사용자 수와 병렬 inference slot 수는 다르다. 기준 참고값은 OLLAMA_NUM_PARALLEL=1, OLLAMA_MAX_LOADED_MODELS=1, OLLAMA_CONTEXT_LENGTH=8192이며 실제 설치 버전과 모델 지원, 메모리 실측 후에만 운영 적용한다. OLLAMA_MAX_QUEUE 등은 실제 엔진 버전의 지원 및 App Queue와의 이중 대기 동작을 확인한다. 슬롯 당 4K/8K/16K 등 Context, KV cache의 메모리 증가를 모델 구조·정밀도와 함께 측정한다. 2개 이상 병렬 슬롯 및 긴 Context는 1 슬롯을 통과한 후 평가한다. 5명 동시 접수에서 Queue 대기와 사용자별 추론/도구 실행 시간을 분리 측정한다. 5명이 동시 추론할 수 있다고 가정하지 않는다. 공식 참고: https://docs.ollama.com/faq
+
+## 기억 검색 및 내부 언어 최적화
+고정 Persona/승인 원칙은 매 요청 시 필요한 범위에서 주입하고 장기 지식 전체를 읽지 않는다. 정형 최신 조회, ACL 기반 기억 recall, 문서 RAG, 근거 재검증을 Context Composer에서 구분한다. Embedding/Reranking은 모델 추론과 분리된 adapter 및 비동기 queue 후보이고 CPU/GPU 경합을 실측한다. 영문을 강제하지 않고 원문/영문/JSON 구조와 다국어 embedding의 토큰 비용, 한국어 응답 품질, Recall@K, 지연을 동일 평가로 비교한다. [Memory](MEMORY.md), [언어](LANGUAGE_POLICY.md).
