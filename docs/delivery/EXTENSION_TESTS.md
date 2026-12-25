@@ -25,3 +25,15 @@
 | G-PLUGIN-012 | 미구현 Excel 기능의 개발-테스트-승인-등록-표시 | 실제 artifact/테스트 증거, 승인 전 로딩 0, rollback/실패 상태 |
 | G-PUBLIC | 비밀/업무 원문/public docs 범위 | private 정보 0, Windsoft UI 0, 문서 링크/decision trace |
 성공/실패/차단/미실행, commit, 모델 digest, 환경, 입력, 기대, 결과 증거, 측정 및 위험을 기록한다. 실패 시 원인 및 대안 보고 후 승인받아 개선한다.
+
+## G-TOOLS 상세 PoC (NOT_RUN)
+| ID | 검증 | 통과 기준 |
+|---|---|---|
+| G-TOOLS-PTY | 실제 PTY 2개 이상, 대화형 CLI, ANSI, resize, exit/cancel | 입력·출력·종료 상태가 실제 프로세스와 일치하며 실패를 정상 완료로 표시하지 않음 |
+| G-TOOLS-BROWSER | Remote Chromium 2개 이상, iframe 제한 사이트, navigation/DOM, 입력/display 매핑 | 독립 화면과 session, Playwright와 사용자 조작이 지정 창에서만 작동. 차단·인증 정책 준수 |
+| G-TOOLS-CONTROL | AI/사용자 제어 전환, Cursor 및 긴급 중지 | 입력 충돌·다른 창 조작·승인 전 위험 작업 0; 정지 및 제어권 전환 확인 |
+| G-TOOLS-ISOLATION | PTY 작업 파일/Browser cookie·download/사용자별 token 경계, 악성 웹 지시, redirect/egress | 권한 우회·세션 탈취·교차 접근·secret 노출 0 |
+| G-TOOLS-RECOVERY | 연결 단절, 만료, 취소/닫기, 재접속 | 실제 상태 복구 또는 명확한 종료; process/stream/slot 누수·중복 실행 0 |
+| G-TOOLS-LOAD | LLM+Terminal+복수 Browser 동시 실행, 단계적 Gradle/CLI 부하 | RAM/VRAM/swap/CPU·추론·FPS/지연·대역폭 기록, quota/queue 동작 확인; 수치 SLA는 실측 후 결정 |
+| G-TOOLS-REPORT | 작업 → 복수 검색 → 결과 Document | 실제 작업 상태·오류·URL·근거 및 결과를 인가된 별도 창에 표시 |
+PoC는 실제 서비스/격리 환경에서 검증한다. 테스트 외 Mock, 정적 화면 또는 UI 시뮬레이션으로 통과를 증명하지 않는다.

@@ -15,3 +15,6 @@
 | 확장 C | CPU/GPU 최적화, 필요 시 Redis/Graph RAG/추가 Skill/다부서 확장 | 검증 및 별도 승인 |
 
 P1 구현 승인 전: 실제 장비/OS/JDK/Boot/Node/모델 tag와 네트워크, 인증 및 데이터 반출 정책 확인; source template dependency 검증. P2 전 업무 GitHub 비공개 접근 범위. P4 전 지식 검토자와 보존; P5 전 UI library 선정, P6 전 승인 위험도 및 채널/대상 정책. Approval 및 ACL 기본 정책은 P1부터 적용, P6에서 실제 위험 작업 자동화. 다중 사용자 격리는 처음부터 구현 범위에 반영; 처리량은 G1/G6 검증. P1 초기에 전체 기능 scaffold/가짜 동작 구현 금지.
+
+## 확장 A 검증 순서 후보
+기존 P1~P6 Gate 유지. Desktop Foundation → 실제 Terminal PTY PoC → 복수 Remote Browser PoC → AI Tool/Window 연동 및 결과 문서 → 음성/Help Desk 연동 검증 순서로 세분화한다. 특히 실제 Terminal 및 Browser를 동시에 실행하는 G-TOOLS PoC에서 기능, 격리, 제어권, 화면 품질, 로컬 장비 부하를 측정한 후 기술 조합과 확장 순서를 팀장이 승인한다. 신규 단계의 구현 시작은 별도 승인 사항이다.

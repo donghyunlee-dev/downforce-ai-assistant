@@ -22,7 +22,7 @@
 | D-016 | CONFIRMED | 새 결정 발생 시 관련 상세 GitHub 문서/등록부 자동 동기화, 공개 범위 내 문서 변경 상시 승인; 구현 승인 아님 | 12-25 최신 요청 |
 | D-017 | PROPOSED | P2 Knowledge Service 별도 배치, PostgreSQL, Lucene BM25/Nori 우선, 필요 시 pgvector/embedding | 기존 v0.1 |
 | D-018 | PROPOSED | 단일 추론 슬롯 및 제한된 Queue; Task/Inference/Execution Queue, priority/fairness/aging/checkpoint; 실측 후 확대 | 12-23·25 |
-| D-019 | PROPOSED | xterm.js·PTY·WebSocket, Chromium/Playwright/remote view, sandbox, tool schema; Dockview/react-rnd 평가 | 12-25 |
+| D-019 | PROPOSED | xterm.js·node-pty·WebSocket, Local Agent/Node.js, Playwright·Chromium·virtual display·noVNC(WebRTC 비교), 제한 iframe, AI/사용자 제어권 분리, sandbox, tool schema; react-rnd/Dockview 평가 | 12-25 기술 검토 / [Tool 설계](../ui/TOOLS.md) |
 | D-020 | PROPOSED | SOUL/BRAIN/MEMORY/ACTION, identity 파일, 분류 기억, Memory Manager, Redis·Graph RAG 후보 | 12-25 |
 | D-021 | PROPOSED | Plugin Manifest/Registry, Git worktree, CI test/build, immutable artifacts, approval/rollback | 12-25 |
 | D-022 | PROPOSED | 지식/실행/Help Desk API와 논리 모델 확장; 버전 등 구현 세부 미확정 | 본 문서화 |
@@ -31,3 +31,5 @@
 | D-025 | OPEN | 템플릿 실제 버전 호환성, base package, DB 마이그레이션, UI/원격 화면 기술, 플러그인 배포 계약, 메시지 발신 승인 정책, Slack/메일 공급자 | 구현 전 |
 | D-026 | OPEN | 기존 설계의 목표 지표 및 P5/P6 이후 확장 단계 순서/범위, 다중 사용자 실제 부하 성능 | 검증 전 |
 | D-027 | OPEN | Public이 아닌 운영 업무 저장소의 이름·ACL·보존·연동 자격증명 | 사용자 별도 승인 |
+
+D-012 세부 목표(실제 작업과 복수 검색 창의 실시간 표시 및 결과 문서화)는 [Tool 설계](../ui/TOOLS.md)에 보완하였다. D-019 상세 후보 및 자원 추정은 실측 미완료이며 D-025/D-026의 기술·성능 결정은 OPEN을 유지한다. 기존 SSH 역방향 터널을 변경하는 결정은 없으며 Outbound WSS는 확장 후보이다.

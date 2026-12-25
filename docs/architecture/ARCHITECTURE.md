@@ -62,3 +62,6 @@ A01 Qwen 모델/digest/Context 및 동시 슬롯; A02 Lucene 단독으로 충분
 ## 확장 아키텍처
 초기 BFF/Knowledge Service 구조를 유지한다. Knowledge Service 내부에서 AI Orchestrator, Policy Engine, Memory Manager, Tool Registry, Job Scheduler, Approval Manager, Execution Gateway를 분리한다. 사용자 세션에서 UI Command만 발행하고 BFF는 SSE로 전달한다. Local Execution Agent는 Terminal/Browser/Hermes Plugin 개발을 격리 Workspace에서 처리하고 상태와 결과를 반환한다. 실시간 PTY/원격 화면에만 별도 WebSocket/원격 뷰 채널을 검증한다. SSH 역방향 터널은 기본 확정 방식이며 Outbound WebSocket agent 연결은 확장 통신 후보로 검증한다. 전체 GPU 자원을 공유하더라도 대화·창·작업·실행·기억은 개별 소유권을 갖는다. 로컬 코어와 승인 시스템에 플러그인의 쓰기 권한을 제공하지 않는다.
 [멀티 사용자](MULTI_USER.md), [승인](../security/APPROVAL.md), [Tool 계약](../api/EXTENSION_CONTRACTS.md) 참조.
+
+## Terminal / Browser 확장 구성 후보
+[내부 Tool 설계](../ui/TOOLS.md) 및 [확장 구성도](WORKSPACE_TOOLS.drawio) 참조. GCP BFF는 인증·세션 연결·이벤트 중계를 담당하고 기존 사내 Knowledge Service의 Orchestrator/Policy Gateway가 실행 지시를 담당한다. Local Execution Agent(Node.js 후보)는 LLM Worker(Ollama/Qwen), Terminal Worker(PTY), Browser Worker(Playwright/Chromium + virtual display/VNC)를 연결한다. Worker는 별도 권한·격리 환경 및 자원 한도를 갖는다. 브라우저의 화면 전달 및 직접 입력 채널은 AI의 구조화 제어 채널과 분리한다. Window Manager/Session Manager/AI Orchestrator는 각각 UI, 세션 소유권·수명, 계획·정책 조율의 책임을 갖는다. 기존 SSH 및 SSE 기본 경로의 교체/신규 배치/프로세스 분리 여부는 PoC 후 승인한다.

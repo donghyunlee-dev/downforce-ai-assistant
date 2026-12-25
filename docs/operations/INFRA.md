@@ -75,3 +75,15 @@ P1은 VM host 직접 실행으로 고정. Docker Container의 127.0.0.1은 해�
 
 ## 확장 실행 환경
 RTX 5080 참조 환경에서 LLM, Hermes, Browser/Terminal, STT/TTS가 자원 경쟁하지 않도록 추론과 실행의 자원 스케줄을 분리한다. Local Execution Agent의 원격 제어 채널은 Outbound WebSocket 후보로 검증하며 기존 SSH 연결 구조를 무단 변경하지 않는다. 실제 IP, 도메인, 포트 매핑, 계정, 키, 설치 조직은 비공개 배포 변수에 둔다. Docker는 격리 후보이지만 실제 권한·네트워크·파일 마운트 제약을 시험한다.
+
+## Terminal / Browser 동시 실행 자원 검토
+아래는 대화에서 제시한 16GB VRAM/32GB RAM 참조 장비의 초기 설계용 추정 범위이며 측정 결과나 보장 수치가 아니다. 실제 운영 설정 공개 금지.
+| 구성 | 추정 사용량 |
+|---|---|
+| OS 및 기본 서비스 | RAM 4~6GB |
+| Local LLM | VRAM 10~15GB 목표 (host RAM/모델 적재 및 KV cache 별도 측정) |
+| Local Agent | RAM 0.2~0.5GB |
+| Terminal 5개 (Shell 자체 위주) | RAM 0.1~0.5GB |
+| Chromium 3개 | RAM 1.5~4.5GB |
+| Docker 및 기타 서비스 | RAM 1~3GB |
+Gradle/CLI Agent, 가상 Display/VNC 인코딩, 브라우저 탭 및 미디어 콘텐츠, WSL VM, 모델 저장/캐시의 추가 자원은 위 추정만으로 판단할 수 없다. 32GB RAM에서 먼저 동시 PoC를 진행하고 RSS/전체 RAM·swap·CPU/GPU·VRAM·추론 tokens/sec·응답 지연·브라우저 FPS/입력 지연·대역폭을 측정한다. 세션/worker quota와 Queue를 적용해 명령/빌드/브라우저 동시성을 제어한다. 다중 사용자 확장 시 64GB RAM 증설은 후보이며 실측과 승인 전 확정하지 않는다. Remote Browser 연결은 기존 outbound 연결 정책을 준수하고 PTY/VNC/CDP를 직접 외부에 노출하지 않는다.

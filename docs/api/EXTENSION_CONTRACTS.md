@@ -28,3 +28,13 @@ UI Command envelope 예시:
 ```
 UI cursor/highlight command는 target windowId + element reference/좌표, 수명으로 제한. Workspace layout에는 버전 및 소유자, viewport x/y/zoom, window instances, z-index와 허용된 dataRef만 저장한다. Backend UI Command 검증 후 front registry가 실행. 임의 shell/HTML/JS payload를 UI 이벤트로 실행하지 않는다.
 Job, task, approval 상태는 각각 분리하고 traceId, resource/version, ownerId, teamId, payload hash 및 remoteId 연계. 이벤트 종류 status, delta, citation, ui.command, task.progress, approval.required, plugin.test-result, done/error/heartbeat. 제한된 replay 및 상태 조회 fallback.
+
+## Terminal / Browser Session 계약 후보
+기존 workspace/window 및 task 계약을 재사용하고 remoteSessionId를 별도 발급한다. 서버가 owner/team/workspace/window/task/실행 환경/권한/expiry에 바인딩하며 클라이언트의 임의 sessionId를 신뢰하지 않는다.
+| 채널 | 메시지 후보 | 동작 |
+|---|---|---|
+| SSE | ui.command, task.progress, session.status | 창 생성·포커스·오류·연결 상태 및 출처 참조 |
+| PTY WSS | input, output, resize, exit, heartbeat, cancel | 인가된 양방향 PTY 입출력 및 lifecycle |
+| Browser remote view | frame/RFB 입력, resize, control transfer | noVNC 또는 WebRTC 검증, 화면/입력 전용 |
+| 실행 Tool | open_terminal, execute_command, open_browser, navigate_browser, open_document, close_window, update_task | schema 및 인가 검증, 위험 작업 별도 승인 |
+Session 생성/종료 API, sequence/replay 범위, reconnect/timeout/최대 세션 수, 사용자·AI 제어권 전환 계약은 OPEN. UI Window를 닫았다고 프로세스가 종료되었다고 가정하지 않으며 종료 확인 후 자원을 회수한다. 승인 및 권한 철회 시 해당 채널을 차단한다. 화면 스트리밍과 실행 제어는 분리한다.
