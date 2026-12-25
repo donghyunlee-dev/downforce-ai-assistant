@@ -19,11 +19,11 @@ GCP Compute Engine(Linux)에서 Nginx/React/Spring Boot를 직접 실행한다. 
 사내 공인 IP가 유동이면 SSH 방화벽 유지 방법을 검증한다. SSH를 전체 인터넷 범위에 개방하지 않고 대체 접속 구조를 재검토한다. GCP VPC firewall과 VM host firewall, Nginx 경로를 모두 검사한다. Loopback 포트에는 VM의 다른 로컬 프로세스도 접근할 수 있으므로 전용 VM·계정·권한 및 P2 서비스 인증이 필요하다.
 
 ## SSH 역방향 터널
-사내 PC에서 GCP VM으로 연결을 시작한다. 예시 명령(키 경로, 호스트 확인 및 계정은 현장에 맞춤):
+사내 PC에서 GCP VM의 공인 IP로 SSH 연결을 시작한다. -R의 첫 주소·포트는 GCP VM의 listener, 두 번째 주소·포트는 SSH Client가 실행되는 사내 PC의 목적지이다. Spring Boot는 GCP의 127.0.0.1:11435만 호출하며 사내 공인 IP나 192.168.x.x 등 내부 IP를 알 필요가 없다. SSH 채널이 트래픽을 사내 loopback으로 전달하므로 공유기에 inbound Port Forwarding이 필요하지 않다. 예시 명령(키 경로, 호스트 확인 및 계정은 현장에 맞춤):
 ```bash
 ssh -NT -o BatchMode=yes -o ExitOnForwardFailure=yes -o ServerAliveInterval=15 -o ServerAliveCountMax=3 -o StrictHostKeyChecking=yes -i <KEY_PATH> -R 127.0.0.1:11435:127.0.0.1:11434 tunnel-user@GCP_PUBLIC_IP
 ```
-호스트 공개키 fingerprint를 신뢰 가능한 경로로 확인 후 known_hosts에 등록한다. P2 별도 Forward를 추가한다(11435는 테스트 종료 후 제거 검토).
+호스트 공개키 fingerprint를 신뢰 가능한 경로로 확인 후 known_hosts에 등록한다. P2 별도 Forward를 추가한다(전환 검증 기간에는 P1과 병행할 수 있으나 운영 전환 완료 후 11435 직접 추론 경로를 제거한다).
 ```bash
 -R 127.0.0.1:11436:127.0.0.1:8080
 ```
@@ -43,7 +43,7 @@ Match User tunnel-user
     PermitTunnel no
     MaxSessions 0
 ```
-P2에서 PermitListen에 127.0.0.1:11436을 추가한다. 배포 전 설치 OpenSSH 버전/OS Login과의 호환성 및 제한 적용 여부를 검증하고 관리자 접속을 유지한 채 sshd -t 및 sshd -T의 Match 결과 확인 후 reload한다. 기존 공유 SSH 설정을 무단 변경하지 않는다. 전용 키는 최소 권한과 주기적 교체·폐기 절차를 갖춘다.
+P2 전환 검증 시 PermitListen에 127.0.0.1:11436을 추가하고, 운영 전환 완료 후 127.0.0.1:11435를 제거한다. 배포 전 설치 OpenSSH 버전/OS Login과의 호환성 및 제한 적용 여부를 검증하고 관리자 접속을 유지한 채 sshd -t 및 sshd -T의 Match 결과 확인 후 reload한다. 기존 공유 SSH 설정을 무단 변경하지 않는다. 전용 키는 최소 권한과 주기적 교체·폐기 절차를 갖춘다.
 
 ## 검증 명령(각 장비에서 실행)
 사내: ollama ps, nvidia-smi, curl http://127.0.0.1:11434/api/tags (PowerShell에서는 curl.exe 사용).

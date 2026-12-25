@@ -16,7 +16,7 @@ GCP는 사내 콘텐츠 영구 저장을 기본값으로 삼지 않는다. P1 �
 ## 실행 경로
 - **P1:** 브라우저 → HTTPS GCP BFF → 127.0.0.1:11435 → SSH → 사내 Ollama 127.0.0.1:11434 → 토큰 스트림 반환.
 - **P2+:** 브라우저 → BFF → 127.0.0.1:11436 → SSH → Knowledge Service 127.0.0.1:8080 → 사용자 권한 검증 → GitHub 실시간 조회 또는 검색 → 사내 Ollama → 응답/출처/작업 이벤트 반환.
-- P2부터 일반 대화도 Knowledge Service 경유로 통합하며 P1 직접 Ollama 경로는 운영에서 비활성화한다. DB는 터널링하지 않는다.
+- P2부터 일반 대화도 Knowledge Service 경유로 통합하며 P1 직접 Ollama 경로는 운영에서 비활성화한다. 전환 후 GCP에서 :11435 listener와 해당 PermitListen을 제거하고 :11436만 사용한다. DB는 터널링하지 않는다. 세부 절차는 [Infra](../operations/INFRA.md) 참조.
 - Knowledge Service는 GCP가 서명한 단기 서비스 토큰의 issuer, audience, 만료, 사용자/팀 ID를 검증한 뒤 로컬 권한 매핑을 재확인한다. 브라우저가 전달한 사용자 ID를 신뢰하지 않는다. 전송 토큰에는 GitHub credential을 넣지 않는다.
 - GitHub App 토큰은 사내 서비스에서 발급·갱신한다. 설치 권한과 서비스 사용자의 읽기 범위의 교집합만 허용한다.
 
@@ -45,7 +45,7 @@ GCP는 사내 콘텐츠 영구 저장을 기본값으로 삼지 않는다. P1 �
 명시적으로 조회가 필요한 요청에는 정형 Tool을 우선 사용한다. LLM Tool Calling에만 분류를 의존하지 않고 명시적 UI/라우팅 및 검증된 파라미터를 활용한다. 읽기 도구 호출 횟수, 최대 토큰 수, 최대 실행 시간 제한을 둔다.
 
 ## 장애 및 동시성
-P1에는 단일 실행 슬롯 + 크기가 제한된 FIFO Queue(사용자별 제한 포함)를 적용한다. 실측 후 확대하며 취소/타임아웃 후 실제 추론 종료 여부를 확인해야 슬롯을 해제한다. 상태 전이는 QUEUED → RUNNING → SUCCEEDED/FAILED/CANCELLED. P6 승인 작업은 별도 DB Job/Worker를 사용한다. GPU 사용을 공유하는 embedding/STT/TTS는 CPU 실행 또는 스케줄링으로 경쟁을 제한한다.
+P1에는 단일 실행 슬롯 + 크기가 제한된 FIFO Queue(사용자별 제한 포함)를 적용하는 안을 검증한다. 확정 요구인 5명의 동시 요청 접수와 각 사용자의 독립 상태를 지원하되 5개 병렬 추론으로 해석하지 않는다. 실측 후 확대하며 취소/타임아웃 후 실제 추론 종료 여부를 확인해야 슬롯을 해제한다. 상태 전이는 QUEUED → RUNNING → SUCCEEDED/FAILED/CANCELLED. P6 승인 작업은 별도 DB Job/Worker를 사용한다. GPU 사용을 공유하는 embedding/STT/TTS는 CPU 실행 또는 스케줄링으로 경쟁을 제한한다.
 
 Ollama 다운, 포트 미바인딩, SSH 연결 장애를 구분한다. 실패한 스트림의 중간 답변을 완료 상태로 표시하지 않는다. 읽기 재시도는 제한적, 쓰기 작업은 결과 확인 없이 재시도하지 않는다. 장비 1대는 단일 장애점이며 HA는 범위 밖이다.
 

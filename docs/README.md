@@ -10,7 +10,7 @@
 | 실행 | [승인 정책](security/APPROVAL.md), [자가개발](execution/PLUGINS.md), [Help Desk](product/HELP_DESK.md), [Slack·메일](integrations/COLLABORATION.md) | 실제 업무·승인·실패 처리 |
 | 계약 | [API](api/API.md), [추가 계약](api/EXTENSION_CONTRACTS.md) | 기존 API와 추가 API 제안 |
 | 인프라 | [배치](operations/INFRA.md), [보안](security/SECURITY.md) | 운영·접근·개인정보 |
-| 개발 | [템플릿](development/TEMPLATES.md), [frontend](../frontend/README.md), [backend](../backend/README.md) | Claude Code 개발 구조 |
+| 개발 | [템플릿](development/TEMPLATES.md), [초기 벤치마킹](development/BENCHMARKS.md), [frontend](../frontend/README.md), [backend](../backend/README.md) | Claude Code 개발 구조 |
 | 검증 | [로드맵](delivery/ROADMAP.md), [전 단계 검증](delivery/VALIDATION.md), [확장 검증](delivery/EXTENSION_TESTS.md) | 단계별 개발·테스트 |
 | 관리 | [결정 등록부](governance/DECISIONS.md), [변경 이력](governance/CHANGELOG.md), [프로젝트 지침](governance/PROJECT_INSTRUCTIONS.md) | 이력·승인·동기화 |
 
