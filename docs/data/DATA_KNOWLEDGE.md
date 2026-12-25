@@ -66,3 +66,6 @@ GCP는 기본적으로 콘텐츠 영구 저장 금지. 로그에는 요청 ID, �
 ## 성장 데이터 및 업무 문서
 공식 문서가 부족하면 AI가 검토 가능한 문서 초안을 작성하고 비공개 업무 저장소의 PR 및 검토 흐름을 이용한다. 공식 지식 자동 승격은 금지한다. 성장 데이터는 한국어일 필요 없이 영어/JSON/Markdown/임베딩 등 효율적인 기계 형식을 사용할 수 있으나 메타데이터와 근거, 접근 범위, 버전, 검토 상태는 필수이다. [기억](../ai/MEMORY.md) 참고.
 추가 논리 엔티티 후보: task, task_dependency, execution_checkpoint, virtual_desktop, window_instance, tool_definition, plugin_version, plugin_review, helpdesk_ticket, helpdesk_event, collaboration_message. 실제 DDL은 검증 후 확정한다. 개인 기억 및 업무 원본은 Public 개발 저장소에 전송하지 않는다.
+
+## Help Desk 논리 데이터 — 후보
+helpdesk_ticket은 요청자·부서·유형/하위 분류·대상 서비스·재현 조건·상태·확인된 답변/결과·근거·처리 시각 및 담당자를 관리한다. helpdesk_event는 접수/질문/답변/이관/상태 변화/해결 확인/재개/기록 및 통보 결과를 연결한다. Ticket별 GitHub Issue/Project ID, 동기화 상태, 중복 연결, remote ID 및 멱등 키를 유지하고 지식 후보는 검증 이력에 연결한다. 모든 티켓의 기록과 검증된 경험의 공유 승격은 별도 수명주기이다. 저장 위치·보존·ACL과 DDL은 미결이다. [Help Desk](../product/HELP_DESK.md).

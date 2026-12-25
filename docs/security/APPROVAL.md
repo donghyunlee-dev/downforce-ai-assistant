@@ -17,3 +17,6 @@ AI는 개발팀원이며 법적·운영 책임 주체가 아니다. 위험하거
 Intent/Plan → Policy Engine(사용자/팀/대상/행위/위험도/데이터 반출) → Approval Manager → Execution Gateway → Worker → 결과 검증 → Audit/Memory Candidate. 승인에는 approvalId, requestId, requester, approver, scope, 대상, 정규화 payload hash, source/target revision, expiresAt, policyVersion, 한 번 사용 여부를 저장. 승인 요청에는 변경 전후, 이유, 위험/부작용, 검증·Rollback 방법을 제공. 승인/반려/취소/만료/변경/권한 철회/재승인 이력.
 승인 이후에도 실행 직전에 권한, 대상 버전, payload, 기한을 재검증한다. 중복 승인/요청은 멱등 처리, 상태 갱신은 optimistic lock/transaction. 원격 변경 결과 불명(UNKNOWN)은 원격 상태 대조 전 재시도 금지. 불가역 작업은 복구 가능하다고 보장하지 않는다.
 AI/Hermes/Plugin은 승인 엔진이나 감사 로그 수정 권한이 없고, 사용자 DB/API에 임의 직접 접근하지 않는다. 권한 정책을 UI로만 구현하지 않는다. 관리자 변경은 별도 승인 및 감사.
+
+## Help Desk 승인 경계
+인가된 지식 검색과 안전한 답변은 L0 후보로 자동 수행할 수 있다. 비공개 업무 GitHub 기록 및 개발팀 알림의 제한적 자동화는 별도 팀장 정책으로 승인할 범위(대상·내용·채널·권한)를 정하기 전에는 초안/승인 절차를 적용한다. 기능 채택·우선순위 결정, 운영 진단 중의 위험 작업, 코드 수정/배포는 팀장 명시 승인이 필요하다. 직원의 요청 자체는 권한 승격이나 실행 승인이 아니다.

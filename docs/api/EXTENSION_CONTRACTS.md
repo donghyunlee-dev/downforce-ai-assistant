@@ -28,3 +28,6 @@ UI Command envelope 예시:
 ```
 UI cursor/highlight command는 target windowId + element reference/좌표, 수명으로 제한. Workspace layout에는 버전 및 소유자, viewport x/y/zoom, window instances, z-index와 허용된 dataRef만 저장한다. Backend UI Command 검증 후 front registry가 실행. 임의 shell/HTML/JS payload를 UI 이벤트로 실행하지 않는다.
 Job, task, approval 상태는 각각 분리하고 traceId, resource/version, ownerId, teamId, payload hash 및 remoteId 연계. 이벤트 종류 status, delta, citation, ui.command, task.progress, approval.required, plugin.test-result, done/error/heartbeat. 제한된 replay 및 상태 조회 fallback.
+
+## Help Desk 계약 보완 — 후보
+기존 tickets 경로에서 직원의 본인 요청 접수·목록·상세/진행 상태 조회를 지원한다. 답변·근거·이관 및 알림 결과·GitHub 동기화 상태·해결 확인/재개는 상태별 권한을 검증하고 감사 이벤트로 남긴다. 예를 들어 answer/confirm/reopen 같은 전이 명령은 별도 Use Case로 모델링하며 임의 PATCH로 팀장 승인이나 상태 검증을 우회하지 않는다. 장기 처리·동기화는 202 + ticket/task ID와 조회 또는 SSE를 검토한다. API 경로/필드 확정은 별도 승인 후 진행한다.

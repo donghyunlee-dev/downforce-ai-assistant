@@ -11,3 +11,6 @@ AI의 역할은 개발팀원이다. 사용자의 요구와 팀 업무를 파악�
 - ACTION: Tool Gateway, Approval Manager, 실행 기록·실패 보고.
 identity/의 SOUL.md, ROLE.md, PRINCIPLES.md, ORGANIZATION.md, RESPONSIBILITIES.md, PERMISSIONS.md를 모델 프롬프트 구성 입력 후보로 사용한다. PERMISSIONS는 사람이 변경하며 실제 서버 정책의 읽기 전용 표현일 뿐 인가 원천이 아니다.
 문서 및 업무 이력을 학습해 부족한 지식은 문서 초안을 만든다. 잘못된 답이나 반복 실패는 해결 과정과 실패 조건을 기억한다. 성찰은 권한 변경이나 자동 재학습이 아니다. 팀이 책임지는 변경은 [승인 정책](../security/APPROVAL.md)을 반드시 적용한다.
+
+## Help Desk 역할 분리 — 설계 후보
+[Help Desk](../product/HELP_DESK.md)는 직원 접수·근거 답변·이관, Developer Agent는 개발팀 기술 지원·승인된 실행, Knowledge Agent는 검증된 지식의 정제·관리·재활용을 담당한다. 초기 공용 모델 안에서 역할별 Prompt와 실제 서버 Tool/ACL 분리를 검토한다. 직원의 문의가 개발팀 실행 권한이나 공식 지식 승격 권한을 부여하지 않는다.

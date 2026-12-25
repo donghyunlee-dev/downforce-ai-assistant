@@ -16,3 +16,6 @@
 remember(후보 생성), recall(ACL 검색), revise(새 revision), forget(회수·삭제·tombstone), reflect(실패/성공 분석), consolidate(중복 후보 제시), promote(승인/공식 PR), verify(근거·권한 재확인). 원본을 무단 변경하거나 승격하지 않는다.
 후보 → 검토 → 승인/반려 → 대체/회수. 공식 지식 충돌 시 근거 비교 후 검토자에게 전달한다. 작업 완료, 명시적 학습 요청, 반복 오류, 문서 부재에서 후보 생성; 아무 대화나 무조건 지식화하지 않는다. Hermes 작업 로그를 정제하여 경험/절차 후보로 저장하고 재현과 테스트를 첨부한다.
 PostgreSQL 정본, Lucene 시작 후보 / pgvector 의미 검색 실험, Redis는 임시 Working/Queue 후보이며 초기 필수 아님. Graph RAG/자동 Skill 생성은 품질 검증 후 후속 후보. 상세 스키마는 [데이터](../data/DATA_KNOWLEDGE.md).
+
+## Help Desk 경험의 성장 연결
+자체 해결 및 개발팀 해결 이력 모두 비공개 업무 GitHub에 기록하며, 해결 확인을 근거로 문제·원인·검증된 해결법·적용 조건·한계를 경험 후보로 정제한다. 원문 접수 기록과 공유 지식을 분리하고 중복 검토, 개인정보 제거, 출처 및 검토 승인 후에만 일반 답변에 재사용한다. 공식 매뉴얼 보완은 사람 검토/승인 PR을 따른다. [Help Desk](../product/HELP_DESK.md).
