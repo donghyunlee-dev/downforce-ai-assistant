@@ -1,6 +1,6 @@
 # Downforce AI Assistant — PRD
 
-> 버전 0.1 · 검토용 · BRD 요구사항 B01~B07 대응
+> 버전 0.1 · 검토용 · BRD 요구사항 B01~B14 대응
 
 ## 제품 원칙
 화면에 사실을 표시하기 전에 근거를 확보한다. 답변의 자연스러움보다 정확성, 작업 성공보다 권한 통제를 우선한다. 사용자 간 대화·업무 상태를 공유하지 않는다.
@@ -31,7 +31,7 @@
 | 화면 | 단계 | 주요 정보 |
 |---|---|---|
 | 로그인 | P1 | 회사 인증, 접근 거절 상태 |
-| 기본 대화 | P1 | 세션 목록, 토큰 출력, 취소/재시도, 모델 연결 상태 |
+| 최소 Desktop / Conversation Tool / Floating Command Bar | P1 | 독립 입력·대화 기록, 토큰 출력, 취소/재시도, 모델 연결 상태; 고정 메뉴/Dashboard 없음 |
 | 증거/Project | P2 | 출처 목록, 링크, 현재 상태, 조회 기준 시각 |
 | 지식 관리 | P3~P4 | 동기화 상태, 검색 결과, 경험 검토, 충돌 사유 |
 | Workspace | P5 | 대화·코드·문서·프로젝트·Activity 창, 마이크 제어 |
@@ -66,6 +66,14 @@ F09 및 기존 Workspace 정의는 [Desktop Shell](../ui/DESKTOP_SHELL.md)의 12
 ## F19 자기 확장 사례의 상세 수용 기준 (D-029, 제안)
 
 기능 부재를 감지하면 기존 요청과 권한 있는 파일 참조를 보존하고 개발 Job 상태/실제 Terminal 로그를 독립 창에서 표시한다. Hermes는 승인된 격리 Workspace로 개발하고 검증 증거를 제출한다. 팀장 활성화 승인 후 Registry를 갱신하여 기존 Core 서비스 재배포 없이 같은 사용자 Workspace에서 원래 파일의 실제 데이터를 표시한다. 재접속·취소·실패·반려·rollback을 처리하며 동일 기능 요청은 승인된 활성 Plugin을 재사용한다. 최초 PoC는 읽기 전용 Excel Viewer이며 .xlsx부터 검증, 복잡한 Excel 편집/매크로·수식 실행/완전 호환은 범위 밖이다. 구체 설계·단계는 [자가개발](../execution/PLUGINS.md) 및 [확장 검증](../delivery/EXTENSION_TESTS.md) 참조.
+
+## 확정 UI의 사용자 경험
+일반 페이지나 고정된 챗봇 패널을 메인 화면으로 삼지 않는다. AI와 사용자가 빈 Desktop Canvas에서 필요한 독립 Tool 창들을 열어 작업한다. 질문/업무 지시는 최상위 Command Bar 또는 음성으로 입력하고 기록은 Conversation Tool로 본다. 사진/이미지는 Image Viewer, 문서는 Document Tool, 이외 업무 결과도 적합한 Tool을 실행해 표시한다. 여러 문서/데이터/차트/터미널/브라우저 등 다중 인스턴스를 조합할 수 있어야 한다. AI와 사용자 모두 Window Manager를 통해 조작하고 업무별 Virtual Desktop, 복원, Infinite Canvas 및 Auto Layout을 지원한다. 상세 UI-001~012와 후보 설계는 [Desktop Shell](../ui/DESKTOP_SHELL.md), [Tool 카탈로그](../ui/TOOLS.md), [UI 계약](../api/EXTENSION_CONTRACTS.md) 참조.
+
+## 동시 업무 처리 및 비기능 보완
+다른 브라우저를 사용하는 5명이 각자의 Task/대화/작업과 결과를 독립적으로 관리할 수 있어야 한다. 접수/처리량/추론 동시성은 별도 지표이다. 추론과 Tool 실행/승인 대기를 분리하고 공정성/우선순위/복구/충돌 방지의 후보 설계는 [Task Scheduler](../execution/TASK_SCHEDULER.md)에 정의한다. 업무별 영속 상태 및 복구는 단계별 저장 계층 도입 이후 검증을 요구하며 초기 P1 메모리 제한을 유지한다.
+
+미채택 기능 제안(추가 성장 측정·Skill 인증/온보딩, 능동 업무/야간 점검, Model Router/위임 승인, 역할별 Agent)은 [결정 등록부](../governance/DECISIONS.md)의 상태에 따라 별도 제품 승인 전 구현하지 않는다.
 
 ## 성장형 팀원 추가 수용 기준
 | ID | 요구 | 수용 기준 |

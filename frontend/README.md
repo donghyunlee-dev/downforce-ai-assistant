@@ -47,3 +47,6 @@ P1에는 auth/conversation/최소 DesktopShell 및 shared만 구현 후보. 이�
 ## 생성형 Plugin UI 경계 (설계 후보)
 
 modules/plugins는 Plugin Registry 조회·상태·승인 연계·버전 고정 runtime 로더와 host message 검증을 담당한다. modules/tools/excel 경로는 향후 기능 후보의 표현이며 Excel Viewer를 Core의 정적 import나 P1 선행 구현으로 강제하지 않는다. 신규 독립 artifact는 격리 iframe 후보에서 로딩하고 기존 Window Manager·UI Command 계약을 재사용한다. [자가개발 설계](../docs/execution/PLUGINS.md) 참조.
+
+
+확정 UI의 논리 구조는 DesktopShell → CommandBar Overlay 및 WorkspaceManager → Canvas/WindowManager/ToolRegistry → 개별 Tool instance. Conversation은 일반 Tool이고, 기본 화면에 고정 채팅/LNB/Dashboard를 두지 않는다. Canvas의 world 좌표와 viewport(pan/zoom)를 처음 설계부터 분리한다. 추가 후보 디렉터리 canvas/layout/dispatcher/registry/tools의 책임은 기능 경계에 따라 결정하며 실제 Scaffold는 승인 전 작성하지 않는다. UI Command를 사용자 직접 조작과 같은 Window API에 연결하고, UI 상태와 서버 Task 상태는 분리한다. [UI](../docs/ui/DESKTOP_SHELL.md), [계약](../docs/api/EXTENSION_CONTRACTS.md), [Tool 후보](../docs/ui/TOOLS.md).

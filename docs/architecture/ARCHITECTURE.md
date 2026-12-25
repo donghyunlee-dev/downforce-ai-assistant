@@ -70,6 +70,16 @@ A01 Qwen 모델/digest/Context 및 동시 슬롯; A02 Lucene 단독으로 충분
 
 [Hermes 자기 확장 및 원요청 재개 구성도](../execution/SELF_EVOLUTION.drawio) 및 [Plugin 설계](../execution/PLUGINS.md) 참조. Local Execution Agent는 Hermes에 승인된 격리 작업을 위임한다. Core에는 capability lookup, Job/Approval Manager, Plugin Manager/Registry 및 UI Command 계약을 두고 Hermes와 분리한다. 독립 Plugin artifact는 검증·승인 후 격리 runtime에서 로딩하여 기존 React Core의 재배포/재시작 없이 새 Tool Window를 제공하는 목표다. 별도 core 물리 서비스나 전체 monorepo 재설계를 의미하지 않으며 기존 BFF/Knowledge Service 경계와 SSH/SSE 계약을 유지한다. 실제 배포 위치·runtime·agent adapter는 PoC 전 미확정.
 
+## Control Plane과 교체 가능한 Agent Runtime — 상세 후보
+공용 AI Persona 및 승인된 기억, 대화/Task 생명주기, 정책·승인·감사, UI Command와 결과 전달은 Java/Spring Boot의 제품 Core에서 관리한다. Hermes를 제품 전체의 제어권자로 두지 않고 장시간 작업 등을 실행하는 Adapter/Runtime으로 연결한다. Model Gateway는 Ollama 등 모델 호출과 Context/자원 정책을 공통화하고 Model Router는 추가 검토안이다. Local Execution Agent는 Tool/Agent Sandbox, 제한된 파일·브라우저·터미널·MCP/API 실행을 위임받는다. 모델 또는 Runtime을 교체해도 업무 상태와 사용자 세션·기억·인가 정책은 유지한다. AI 생성 계획/명령을 데이터로 검증하고 실제 승인 및 위험 판정은 시스템에서 강제한다.
+
+단순한 Modular Monolith를 우선하며 별도 Workflow/Agent Engine 도입은 기존 확정 GCP BFF + 사내 Knowledge Service 배치를 바꾸는 것으로 간주하지 않는다. Spring AI, Hermes Adapter 및 장기 상태 관리 도구(LangGraph/Deep Agents 비교), PostgreSQL 기반 Queue, 필요 시 pgvector·검색 방식 비교, OpenTelemetry 등은 후보이다. PostgreSQL 중심 시작 및 Kafka/Redis/별도 Vector DB/Kubernetes는 실제 병목과 기능 요구 확인 후 검토한다. 기술 선택은 별도 PoC/승인. [Task Scheduler](../execution/TASK_SCHEDULER.md), [Inference](../ai/INFERENCE.md), [Workspace 및 실행 구조도](WORKSPACE_EXECUTION.drawio).
+
+## 역할별 Agent 협업 — 후속 후보
+Main AI Assistant가 사용자 요청 접수/계획/분배/보고를 담당하고 Developer(설계/개발), Reviewer(결과 검증), Knowledge Manager(경험/지식 검토), Help Desk(직원 문의)로 논리 역할을 구분할 수 있다. Orchestrator-workers와 evaluator-optimizer 패턴의 적용을 검토한다. 팀장 최종 승인 및 서버 정책이 우선하며 Reviewer의 자체 판정이 승인 대체 수단이 아니다. 같은 16GB 참조 GPU에서는 각 역할마다 모델을 로드하는 방식을 기본값으로 하지 않고 공용 모델을 순차 호출하되 Role/Context/Task를 분리한다. 실제 병렬 처리·권한 및 비용 효과 검증 이전에는 다중 Agent 도입을 확정하지 않는다.
+
+검토 참고(이전 대화에서 제안된 기술 패턴): https://www.anthropic.com/research/building-effective-agents , https://docs.langchain.com/oss/python/langgraph/overview . 버전/호환성·실행 능력은 확인 후 선택한다.
+
 ## 성장형 AI 팀원 구성
 
 [성장형 기억 구성도](GROWTH_MEMORY.drawio) 참조. 기존 BFF + 로컬 Knowledge Service의 물리 경계는 유지하고 내부 모듈을 identity/persona, memory/knowledge sync, organization, task/experience/reflection, policy/approval/execution, collaboration(Slack·Email), reporting, audit로 논리 분리한다. 별도 마이크로서비스를 기본 전제로 삼지 않는다. SOUL/BRAIN/MEMORY/ACTION/AUTHORITY/TEAMWORK/REFLECTION을 독립 책임으로 구성한다. BRAIN(LLM)은 교체 가능하고 Memory DB와 Persona 버전은 영속적·모델 독립적이다.

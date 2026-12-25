@@ -75,3 +75,7 @@ Core와 Plugin의 경계 및 runtime 계약이 우선이다. 초기부터 모든
 16GB VRAM/32GB system RAM급 단일 참조 PC에서는 단일 개발 작업 Queue부터 검증한다. LLM 추론과 Hermes의 반복 코드 생성/테스트, Node build, Docker/브라우저 등 CPU/RAM·스토리지 부하도 측정한다. 사용자 질문/작업 접수는 별개로 보존하며 개발 작업과 대화 추론이 GPU를 동시에 무제한 점유하지 않게 슬롯/우선순위/quota를 관리한다. 간단한 Viewer 및 기존 라이브러리 활용은 유력한 PoC 범위이나 모델의 실제 코드 품질, 도구 호출 안정성, 소요 시간/성능, Hermes 자동 호출·완료 연동 및 병렬 처리량은 아직 검증하지 않았다. 복잡한 기능의 자동 개발 및 무인 Core 수정은 초기 보장 범위가 아니다.
 
 관련: [확장 API](../api/EXTENSION_CONTRACTS.md), [확장 검증](../delivery/EXTENSION_TESTS.md), [로드맵](../delivery/ROADMAP.md), [기억](../ai/MEMORY.md).
+
+
+## 추가 구현 난점 및 보완 후보
+Core(인증·승인·업무 Scheduler·Memory Manager·Audit·Tool/UI Command 검증)는 보호 영역으로 둔다. Excel/PDF/Image/Log Viewer, API Tester, DB Explorer 등 기능별 Plugin은 검증된 SDK/Manifest/API에 의존한다. 기능 추가가 반드시 핵심 React/Spring Boot 서비스의 수정·재배포로 이어지지 않도록 Plugin 격리/등록/활성화 구조를 검토한다. AI가 새 Tool을 제안해도 등록 버전·호환 API, 의존성 충돌, CSP/iframe 등 안전한 로딩 방식, 잘못된 코드 차단, CPU/RAM quota, 권한, artifact 무결성, Rollback 및 복구를 실제 테스트한다. 화면 표시 실패 시 재활성화하거나 임의 배포하지 않고 대안/현재 상태를 보고한다. 신규 기능의 사용 방법 및 테스트 증거를 지식 후보로 정리하고 [Skill 인증](../ai/GROWTH_EVALUATION.md)과 연계할 수 있다.

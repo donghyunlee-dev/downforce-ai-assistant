@@ -3,5 +3,22 @@
 확정: RTX 5080급(16GB VRAM, 32GB RAM) 참조 환경, Ollama/Qwen, 사용자 별 세션 분리, 외부 Ollama 노출 금지. 5명 사용자 요청 접수와 GPU 실행은 별개이며 초기 단일 추론 슬롯을 제안한다. Qwen3.5 9B 및 Qwen3 8B/14B 등 기존 설계 후보는 실제 설치 가능 tag/digest, 라이선스, 한국어/도구 요청 정확성, TTFT, tokens/sec, 최대 context/VRAM/RAM 실측 필수. 4K→8K→16K 비교, KV cache, GPU offload, warm/cold, 출력 길이, 품질을 기록한다. 27B/35B 무리한 CPU offload는 실시간 기본안이 아니다. 수치는 [Validation](../delivery/VALIDATION.md) 잠정 목표.
 LLM Provider Port/Ollama Adapter, context composer, streaming, token budget, timeout, cancellation, error mapping, evidence 주입. 사용자 대화와 출처·도구 결과는 분리해 처리하고 모델 출력은 데이터로 취급한다. Keyword/정형 조회는 LLM 대신 실제 API/검색으로 계산. STT/TTS/embedding과 GPU 경합 시 CPU 후보 또는 큐로 조정한다. 대형 모델과 fallback 변경은 품질·성능·권한 검증 후 승인한다.
 
+## Model Gateway / Router — 추가 제안
+AI의 정체성·기억·업무 상태는 모델과 분리하여 교체 가능하게 유지한다. Model Gateway는 모델 공급자 차이를 감추되 권한/승인을 대체하지 않는다. Router는 업무 유형·난이도·데이터 민감도·도구 능력·자원·대기시간·비용 및 승인 정책에 따라 다음 후보 중 허용 경로를 선택한다.
+
+| 분류 | 실행 후보 |
+|---|---|
+| 일상 대화·사내 질의·문서 분류 | Local LLM + ACL 검색 |
+| 정형 수치 및 업무 상태 | 실제 DB/API 조회·계산 후 모델은 표현 |
+| 복잡한 설계/추론 | 지원되는 경우 명시적으로 승인된 외부 고성능 모델 |
+| 복잡한 코드 개발 | Hermes/Coding Agent와 검증된 모델 |
+| STT/TTS/embedding | 경량/CPU 또는 자원 스케줄 정책 |
+| Browser/Gradle/파일 처리 | 별도 CPU/RAM 작업; LLM 슬롯을 전체 업무 시간 점유하지 않음 |
+
+외부 모델로 자동 fallback하지 않는다. 회사 데이터 반출 정책, 허용 요청·자료·공급자·비용 및 팀장 승인 조건이 확인되지 않은 경우 local 경로만 사용하거나 한계를 보고한다. Router는 아직 채택/구현되지 않았다.
+
+## 병렬 처리 실험 후보
+사용자 수와 병렬 inference slot 수는 다르다. 기준 참고값은 OLLAMA_NUM_PARALLEL=1, OLLAMA_MAX_LOADED_MODELS=1, OLLAMA_CONTEXT_LENGTH=8192이며 실제 설치 버전과 모델 지원, 메모리 실측 후에만 운영 적용한다. OLLAMA_MAX_QUEUE 등은 실제 엔진 버전의 지원 및 App Queue와의 이중 대기 동작을 확인한다. 슬롯 당 4K/8K/16K 등 Context, KV cache의 메모리 증가를 모델 구조·정밀도와 함께 측정한다. 2개 이상 병렬 슬롯 및 긴 Context는 1 슬롯을 통과한 후 평가한다. 5명 동시 접수에서 Queue 대기와 사용자별 추론/도구 실행 시간을 분리 측정한다. 5명이 동시 추론할 수 있다고 가정하지 않는다. 공식 참고: https://docs.ollama.com/faq
+
 ## 기억 검색 및 내부 언어 최적화
 고정 Persona/승인 원칙은 매 요청 시 필요한 범위에서 주입하고 장기 지식 전체를 읽지 않는다. 정형 최신 조회, ACL 기반 기억 recall, 문서 RAG, 근거 재검증을 Context Composer에서 구분한다. Embedding/Reranking은 모델 추론과 분리된 adapter 및 비동기 queue 후보이고 CPU/GPU 경합을 실측한다. 영문을 강제하지 않고 원문/영문/JSON 구조와 다국어 embedding의 토큰 비용, 한국어 응답 품질, Recall@K, 지연을 동일 평가로 비교한다. [Memory](MEMORY.md), [언어](LANGUAGE_POLICY.md).

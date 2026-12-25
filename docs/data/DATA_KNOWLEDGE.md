@@ -71,6 +71,12 @@ GCP는 기본적으로 콘텐츠 영구 저장 금지. 로그에는 요청 ID, �
 
 plugin_request: original_task_id, owner_id, workspace_id, requested_capability, plan_version, state, continuation_ref(만료/취소 가능). plugin_version: plugin_id, version, manifest, source_commit, artifact_digest, approval_ref, review/test_report_ref, status. capability_registry: capability, tool_id, active_version, permission_schema, supported_input, visibility. tool/window instance에 승인된 version과 인가된 dataRef를 연계하고 개발 Job/검증/승인/등록/rollback 이벤트를 감사 ID로 연결한다. source commit·artifact·승인 digest 불일치 시 활성 금지. 이 모델은 DDL이 아니며 기존 논리 엔티티 후보를 구체화한다. 원본 첨부와 개발용 합성 fixture를 분리한다.
 
+
+## 추가 논리 참조 모델 — 설계 후보
+Task(소유자/대화/워크스페이스/분류/priority/상태 및 결과), task_step(순번/의존성/유형/상태/입출력 참조), execution_attempt(lease/heartbeat/시도/결과), checkpoint(완료된 step, 다음 step, artifact/revision, 인가·정책 버전), task_event(sequence, actor, scope, trace), resource_lock(resourceKey/owner/lease/version), dedup_link(인가된 공통 분석 작업 연결 및 개별 요청자 권한) 등으로 업무와 실행/모델 호출을 분리한다. P1 임시 세션과 이후 영속화의 차이를 유지한다. 실제 DDL·transaction과 lease 전략은 후속 PoC에서 확정한다.
+Workspace/Window 모델에 viewport(pan/zoom), world 좌표, z-order, lifecycle/focus, toolInstanceId, artifactId/revision, saved layout revision을 관리한다. 인증 세션과 Conversation, Task 및 Window는 동일 객체가 아니다. 복원 데이터에는 secret/키 입력/쿠키/PTY 인증을 저장하지 않는다.
+Feedback/Decision Memory, SkillVersion/Certification, EvaluationRun/Result, DelegatedPolicy, scheduled_task_definition은 아직 검토안이며 현재 테이블 추가를 요구하지 않는다. 저장소·스키마·보존은 승인 전 미확정. [성장 평가](../ai/GROWTH_EVALUATION.md), [능동 업무](../operations/PROACTIVE_OPERATIONS.md).
+
 ## 성장형 기억 확장 논리 모델
 
 P3에서 문서 index와 기억 벡터 검색 기반을 실험하고 P4에서 검토된 기억을 활성화한다. 기존 `experience/experience_revision` 및 `source/source_revision/knowledge_chunk`를 재사용·확장하고 중복 정본을 만들지 않는다. 다음은 실제 DDL이 아닌 논리 모델이며 초기 PostgreSQL 단일 DB에서 schema 또는 테이블로 분리한다.
