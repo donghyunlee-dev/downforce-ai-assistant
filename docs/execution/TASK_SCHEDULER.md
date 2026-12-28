@@ -56,3 +56,6 @@ Task Scheduler가 Execution Queue/자원 admission을 소유하고 [Sandbox Mana
 
 ## 다중 주제 및 background memory workload — D-050 후보
 [지속 대화](../ai/CONTINUOUS_CONVERSATION.md) Turn·Part/Thread origin을 Task/Run에 고정 연결한다. Topic 전환은 실행 취소/재시도 아님. 지연 결과는 원래 task/turn event로 반환한다. Topic routing·요약·private embedding/recall도 inference/CPU 자원 budget 또는 background queue에서 제한해 interactive 질문의 공정성/latency를 검증한다.
+
+## 처리량과 응답성 반증 (D-057 후보)
+[비판적 검토 R-02/F5](../delivery/CRITICAL_FEASIBILITY_REVIEW.md): 5명 접수는 5명 응답성 달성이 아니다. 지속 backlog 증가·starvation·장기 Agent와 interactive workload의 실제 GPU service demand/queue/대기, Core/Ollama 이중 queue, timeout 및 실제 lease/slot release 검증. 자원 부족 시 기존 수용 범위를 낮추지 않고 배치/장비 대안을 승인받는다.

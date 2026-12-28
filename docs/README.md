@@ -18,3 +18,6 @@
 
 ## 대화 기반 Mini App (후보)
 - [Mini App 상세 설계](execution/MINI_APPS.md) · [구성도](architecture/MINI_APPS.drawio) · [개발·검증](delivery/MINI_APP_DELIVERY.md)
+
+## 비판적 기술·운영 검증
+- [실패 우선 위험 검토](delivery/CRITICAL_FEASIBILITY_REVIEW.md) · [Go/No-Go 실증 Gate](delivery/FEASIBILITY_GATES.md) · [검증 흐름](architecture/FEASIBILITY_GATES.drawio)

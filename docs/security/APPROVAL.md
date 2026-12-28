@@ -23,3 +23,6 @@ AI/Hermes/Plugin은 승인 엔진이나 감사 로그 수정 권한이 없고, �
 
 ## 일반 작업 코드와 제품 변경의 분리 — 후보
 일반 업무용 임시 코드 생성·실행은 업무 경로에서 허용된 읽기/작업 출력 전용 Sandbox 권한을 팀장이 명시적으로 사전 승인한 경우에만 실행한다. 이 범위와 승인 모델은 미확정(D-044). 승인 전 실행 금지, 생성된 임시 스크립트가 host/다른 Task/공용 저장소/운영 코드·credential·네트워크에 접근하는 것은 금지한다. 신규 의존성·권한·외부 발송·운영/제품 변경은 별도 승인. Hermes 내장 승인이 Core의 승인 대체 수단이 아니며 bypass/자동 승인 설정을 금지한다.
+
+## 조기 Agent PoC 보안 의존성 (D-057 후보)
+[F3](../delivery/FEASIBILITY_GATES.md) 최소 enforceable policy/approval/egress·file·credential·audit 경계의 합성 fixture 검증을 실제 일반 Agent 실행보다 선행하도록 제안한다. P6 외부 쓰기/협업 승인 조건 유지. 단순 persona prompt/LLM 평가/UI confirm은 승인 강제 수단이 아니다. 구현 및 실행 승인 별도.

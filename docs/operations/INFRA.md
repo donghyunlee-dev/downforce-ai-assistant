@@ -77,7 +77,7 @@ P1은 VM host 직접 실행으로 고정. Docker Container의 127.0.0.1은 해�
 RTX 5080 참조 환경에서 LLM, Hermes, Browser/Terminal, STT/TTS가 자원 경쟁하지 않도록 추론과 실행의 자원 스케줄을 분리한다. Local Execution Agent의 원격 제어 채널은 Outbound WebSocket 후보로 검증하며 기존 SSH 연결 구조를 무단 변경하지 않는다. 실제 IP, 도메인, 포트 매핑, 계정, 키, 설치 조직은 비공개 배포 변수에 둔다. Docker는 격리 후보이지만 실제 권한·네트워크·파일 마운트 제약을 시험한다.
 
 ## Terminal / Browser 동시 실행 자원 검토
-아래는 대화에서 제시한 16GB VRAM/32GB RAM 참조 장비의 초기 설계용 추정 범위이며 측정 결과나 보장 수치가 아니다. 실제 운영 설정 공개 금지.
+아래는 이전 대화의 16GB VRAM/32GB RAM 장비에 대한 역사적 초기 설계용 추정 범위이며 측정 결과나 보장 수치가 아니다. 실제 운영 설정 공개 금지.
 | 구성 | 추정 사용량 |
 |---|---|
 | OS 및 기본 서비스 | RAM 4~6GB |
@@ -86,14 +86,14 @@ RTX 5080 참조 환경에서 LLM, Hermes, Browser/Terminal, STT/TTS가 자원 �
 | Terminal 5개 (Shell 자체 위주) | RAM 0.1~0.5GB |
 | Chromium 3개 | RAM 1.5~4.5GB |
 | Docker 및 기타 서비스 | RAM 1~3GB |
-Gradle/CLI Agent, 가상 Display/VNC 인코딩, 브라우저 탭 및 미디어 콘텐츠, WSL VM, 모델 저장/캐시의 추가 자원은 위 추정만으로 판단할 수 없다. 32GB RAM에서 먼저 동시 PoC를 진행하고 RSS/전체 RAM·swap·CPU/GPU·VRAM·추론 tokens/sec·응답 지연·브라우저 FPS/입력 지연·대역폭을 측정한다. 세션/worker quota와 Queue를 적용해 명령/빌드/브라우저 동시성을 제어한다. 다중 사용자 확장 시 64GB RAM 증설은 후보이며 실측과 승인 전 확정하지 않는다. Remote Browser 연결은 기존 outbound 연결 정책을 준수하고 PTY/VNC/CDP를 직접 외부에 노출하지 않는다.
+Gradle/CLI Agent, 가상 Display/VNC 인코딩, 브라우저 탭 및 미디어 콘텐츠, WSL VM, 모델 저장/캐시의 추가 자원은 위 추정만으로 판단할 수 없다. 현재 참조 사양 64GB RAM에서 동시 PoC를 검토하고 RSS/전체 RAM·swap·CPU/GPU·VRAM·추론 tokens/sec·응답 지연·브라우저 FPS/입력 지연·대역폭을 측정한다. 세션/worker quota와 Queue를 적용해 명령/빌드/브라우저 동시성을 제어한다. 64GB 시스템 RAM은 사용자가 갱신한 참조 사양이며 실제 장비 및 확장 필요성은 실측한다. Remote Browser 연결은 기존 outbound 연결 정책을 준수하고 PTY/VNC/CDP를 직접 외부에 노출하지 않는다.
 
 ## 자기 확장 개발 부하 및 운용 후보 (D-030)
 
-RTX 5080급 16GB VRAM/32GB system RAM 단일 PC에서 Ollama/Qwen 추론과 Hermes 개발 loop, Git/Docker sandbox, Node test/build, Playwright가 공유하는 VRAM·RAM·CPU·디스크·네트워크를 측정한다. 초기 development worker 동시성 1과 제한된 Queue를 제안하며 대화 접수와 개발 작업은 별개이다. 빌드와 브라우저 테스트는 CPU/RAM quota·timeout·격리, LLM 추론은 슬롯·우선순위/취소 규칙을 사용한다. 장기 작업 상태/결과는 영속 Job ID로 보존하고 서비스 재시작 이후 실제 상태를 대조한다. 승인을 우회하는 자동 Package 설치/네트워크 접근/host mount 금지. 실제 Hermes 호출·completion event·취소·복구 방식과 로컬 성능은 검증 전이다.
+RTX 5080급 16GB VRAM/64GB system RAM 단일 참조 PC에서 Ollama/Qwen 추론과 Hermes 개발 loop, Git/Docker sandbox, Node test/build, Playwright가 공유하는 VRAM·RAM·CPU·디스크·네트워크를 측정한다. 초기 development worker 동시성 1과 제한된 Queue를 제안하며 대화 접수와 개발 작업은 별개이다. 빌드와 브라우저 테스트는 CPU/RAM quota·timeout·격리, LLM 추론은 슬롯·우선순위/취소 규칙을 사용한다. 장기 작업 상태/결과는 영속 Job ID로 보존하고 서비스 재시작 이후 실제 상태를 대조한다. 승인을 우회하는 자동 Package 설치/네트워크 접근/host mount 금지. 실제 Hermes 호출·completion event·취소·복구 방식과 로컬 성능은 검증 전이다.
 
 ## Windows Server 기반 범용 Agent 운영
-사내 호스트는 Windows Server 환경이며 정확한 버전/Edition·드라이버와 WSL2/격리 기능 지원은 OPEN이다. Hermes native 가이드는 Windows 10/11을 명시하므로 현장 호환성을 별도 확인하고 WSL2 가능 시 대안 비교(PTY 등). host Ollama와 cross-boundary 네트워크/권한을 검증하며 외부 포트 공개 금지. 로컬 Hermes API 및 Core adapter만 내부 인증 접근, CPU/RAM/disk quota·task별 권한/파일·프로세스 종료 검증. 공식 문서의 Hermes 64K context 요건은 P1 일반 추론과 별도 실측해야 한다; 5080 16GB VRAM/32GB RAM에서 안정성·성능 미충족 시 엔진 대안 비교. [Runtime 및 공식 출처](../execution/AGENT_RUNTIME.md).
+사내 호스트는 Windows Server 환경이며 정확한 버전/Edition·드라이버와 WSL2/격리 기능 지원은 OPEN이다. Hermes native 가이드는 Windows 10/11을 명시하므로 현장 호환성을 별도 확인하고 WSL2 가능 시 대안 비교(PTY 등). host Ollama와 cross-boundary 네트워크/권한을 검증하며 외부 포트 공개 금지. 로컬 Hermes API 및 Core adapter만 내부 인증 접근, CPU/RAM/disk quota·task별 권한/파일·프로세스 종료 검증. 공식 문서의 Hermes 64K context 요건은 P1 일반 추론과 별도 실측해야 한다; 5080 16GB VRAM/64GB system RAM에서 안정성·성능 미충족 시 엔진 대안 비교. [Runtime 및 공식 출처](../execution/AGENT_RUNTIME.md).
 
 ## 64GB RAM 참조 환경의 Task Sandbox — D-046 후보
 위 32GB RAM 산정은 기존 참조 추정이다. 64GB RAM/16GB VRAM 참조 환경의 12GB Host/Core, 12GB 모델 host 여유, 24GB Linux VM 전체, 16GB 예비 RAM 예산 및 초기 2~3개 활성 실행 슬롯 가설은 [Sandbox Manager](../execution/SANDBOX_MANAGER.md)에서 별도로 검증한다. 운영 설정·성능 보장이 아니다. VM은 장기 실행, Container는 Task 단위. 기존 SSH 경로, GPU 단일 공유, 5명 접수와 추론/실행 동시성 분리 유지. Windows Server/Hyper-V 호환, CPU/SSD/메모리/네트워크 격리 및 재부팅 복구 확인 후 채택.
@@ -106,3 +106,6 @@ D-053 [Tool SDK](../ui/MULTI_WINDOW_TOOLS.md) 및 [실측 Gate](../delivery/MULT
 
 ## Mini App 보관·실행 (D-055 후보)
 사내 private source/artifact storage 및 PostgreSQL metadata, 해당 앱의 version/hash/인가된 asset grant. GCP BFF의 인증 중계 및 기존 데이터 경계를 유지하면서 별도 untrusted-content origin/캐시/asset 회수 설계는 PoC. Static runtime은 브라우저에 위치하고 앱별 상시 Container/LLM 불필요. on-demand extension은 추가 승인/리소스 검증. [Mini App](../execution/MINI_APPS.md).
+
+## 단일 서버 및 외부 중계 Go/No-Go
+[위험 검토 R-06/R-11](../delivery/CRITICAL_FEASIBILITY_REVIEW.md), F0/F3/F5의 실제 Windows Server/Hyper-V 환경과 GCP BFF/TLS 종료/로그·trace·cache/remote frame·첨부/음성 데이터 이동 승인 및 부정 시험, 장애/restart·backup/restore와 RTO/RPO 합의가 필요하다. 단일 PC/회선은 SPOF이며 자동 failover를 보장하지 않는다.

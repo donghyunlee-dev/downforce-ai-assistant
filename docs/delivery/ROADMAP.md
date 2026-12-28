@@ -70,3 +70,6 @@ P1 구현 승인 전: 실제 장비/OS/JDK/Boot/Node/모델 tag와 네트워크,
 
 ## Mini App 개발 후보 (D-055/D-056)
 기존 G1/G-AGENT/Sandbox와 Window Tool/승인 기반 검증 이후 Static App 경로의 실제 생성→test/build→private preview→승인→영속 version→재접속 실행 PoC 검토. Dedicated renderer 및 업무별 Core 구현 없이 generic Host 검증. 단계 내 확정 위치/추가 runtime/권한 정책은 별도 승인. [G-APP](MINI_APP_DELIVERY.md).
+
+## 실패 우선 검증 의존성 (D-057 제안)
+[비판적 검토](CRITICAL_FEASIBILITY_REVIEW.md)와 [F0~F6](FEASIBILITY_GATES.md) 후보를 기존 P1~P6 선행/연계 위험 제거 Gate로 비교한다. 정확한 지식 품질 및 blind 범용 업무 검증을 본격 UI/자기 확장보다 먼저 검토하고 F3 최소 정책·실행 gateway/격리 부정 시험을 실제 Agent 수행보다 앞에 둔다. P6 외부 side effect의 전체 승인/협업 인수는 유지. 하드웨어/엔진 대안·새 의존성/수치·PoC 실행은 팀장 승인 전 OPEN.

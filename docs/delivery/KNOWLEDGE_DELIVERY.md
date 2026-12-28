@@ -50,3 +50,6 @@ Gold 평가세트는 팀장/업무 지식 책임자 승인 아래 질문, user/r
 
 ## 운영 인수 증거
 요구 ID/도메인 → schema/migration/adapter/commit → test case/version → actual DB/query/index trace/evidence & metric → PASS/FAIL/BLOCKED/NOT_RUN → 팀장 승인. 실제 첫 적용 IT팀 corpus와 후속 합성 부서 onboarding 결과, db/schema 변경 없이 taxonomy/type/space 추가 증명, 보안 부정 테스트, gold 표본·점수·오류, 출처 provenance, recovery 및 자원 리포트를 제출. 승인된 수치를 미달하면 범위 축소나 키워드 검색으로 대체 완료하지 않고 재설계·재검증한다. 업무 실행 Gate PASS만으로 지식 품질 Gate를 우회하지 않는다.
+
+## 실패 원인 분리 보강 (D-057 후보)
+[반증 검토 R-03/F2](CRITICAL_FEASIBILITY_REVIEW.md)에서 실제 source coverage/책임자, 동일 gold 근거를 직접 주입하는 oracle-context 테스트 및 no-context/lexical/vector exact/filtered ANN/hybrid 비교를 제안한다. 원천 부재·retrieval miss·generation error를 분리하고 실제 부서별/위험도·ACL selection별 실패를 보고한다. 기존 K1~K8 및 목표치를 축소하지 않음.

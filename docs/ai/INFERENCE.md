@@ -28,3 +28,6 @@ Hermes 공식 [Quickstart](https://hermesagent.com/docs/getting-started/quicksta
 
 ## 소형 앱 개발 모델 검증 — D-055 후보
 RTX 5080의 현재 참조 사양은 16GB VRAM/64GB system RAM(D-046)이며 기존 32GB RAM 문구는 이전 사양이다. [Mini App](../execution/MINI_APPS.md) 세부 비교: Qwen3.5 9B 일반/Agent 후보, Qwen2.5-Coder 14B(공시 약 9GB/32K; Hermes 64K 요구와 불일치), Qwen3-Coder 30B(공시 약 19GB; VRAM 초과 및 offload 실측). 모델 파일 크기와 총 VRAM 요구는 다르다. 동일한 새 앱 요구/실제 검증을 통해 코드 생성·수정·tool-call·개발 완료율, 전체 시간 및 자원 측정. 자체 제한 Coding Worker는 Hermes 불충족 시 비교. 정적 앱 재실행 자체는 LLM 호출 불필요.
+
+## 동시성 반증 기준
+[비판적 용량 분석](../delivery/CRITICAL_FEASIBILITY_REVIEW.md) 및 [F1/F5](../delivery/FEASIBILITY_GATES.md)에서 실제 64K, tool call 및 대화/Agent/embedding/개발 혼합 workload를 분리·통합 실측한다. GPU service time과 대기·prefill·decode, 모델 unload/load, 컨텍스트, 실제 사용자 완료를 분리 보고한다. 단순 tokens/sec 또는 모델 적재 성공은 서비스 인수의 충분조건이 아니다.

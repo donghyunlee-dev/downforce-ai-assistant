@@ -46,7 +46,7 @@ Hermes 채택은 필수가 아니다. 우선 최소 PoC로 실제 일반 업무,
 ## Windows Server, Ollama, RTX 5080
 사내 실행 장비 OS는 Windows Server 환경으로 전제한다. 정확한 Windows Server 버전·Edition·GPU driver, WSL2/가상화/컨테이너 지원·서비스 계정은 확인 전이다. 공식 Hermes native 가이드는 Windows 10/11을 명시하며 Windows Server 호환성을 확인한 것이 아니다. Windows native 우선 호환 시험, WSL2 가능 시 별도 격리/PTY 대안 비교. Windows host의 Ollama에 WSL에서 접근하는 경우 localhost 동일성을 가정하지 말고 실제 NAT/mirrored 지원 및 최소 바인딩 경계 시험; 임의 전체 인터페이스 공개 금지. Ollama는 기존처럼 공유 모델 제공자이다.
 
-Hermes 공식 quickstart/provider 문서는 tool agent에 최소 64,000 context tokens를 요구한다. 기존 P1 4K/8K/16K 대화 추론 실험은 유지하되 Hermes 검증의 성공 요건과 구분한다. 16GB VRAM/32GB RAM에서 모델 가중치뿐 아니라 실제 64K KV cache 및 runtime 메모리를 측정해야 한다. 모델 태그·양자화· effective context ·KV cache·GPU offload·TTFT·tokens/sec·agent task wall time·RAM/VRAM/swap·OOM·완료율을 기록. 단일 슬롯/하나의 활성 모델부터 시험하고 5개 병렬 GPU 인스턴스를 기본으로 하지 않는다. Hermes가 64K에서 불안정하거나 필요한 정책 경계를 강제할 수 없다면 Hermes를 일반 업무 기본 엔진으로 확정하지 않고 제한된 자체 Agent Runtime을 평가한다. 외부 모델 사용은 별도 승인 없이는 금지.
+Hermes 공식 quickstart/provider 문서는 tool agent에 최소 64,000 context tokens를 요구한다. 기존 P1 4K/8K/16K 대화 추론 실험은 유지하되 Hermes 검증의 성공 요건과 구분한다. 16GB VRAM/64GB system RAM 참조 환경에서 모델 가중치뿐 아니라 실제 64K KV cache 및 runtime 메모리를 측정해야 한다. 모델 태그·양자화· effective context ·KV cache·GPU offload·TTFT·tokens/sec·agent task wall time·RAM/VRAM/swap·OOM·완료율을 기록. 단일 슬롯/하나의 활성 모델부터 시험하고 5개 병렬 GPU 인스턴스를 기본으로 하지 않는다. Hermes가 64K에서 불안정하거나 필요한 정책 경계를 강제할 수 없다면 Hermes를 일반 업무 기본 엔진으로 확정하지 않고 제한된 자체 Agent Runtime을 평가한다. 외부 모델 사용은 별도 승인 없이는 금지.
 
 ## 범용 실행과 Artifact 후보 계약
 기본 실행 도구 범위는 제한된 파일 읽기·쓰기, 파일 목록/메타데이터, Python/script 실행, 승인된 라이브러리, 실제 결과 검증, artifact publish/read; 승인된 MCP/API 및 제한 브라우저를 필요시 활용한다. 도구 명칭·구현 언어·라이브러리 및 설치/버전은 PoC 후보이며 신규 업무마다 신규 API/전용 Tool을 요구하지 않는다. 작업용 코드와 입력/출력은 task별 분리, read-only input + writable temp/output. CPU/RAM/disk/time/process quota, egress deny-by-default, OS 계정/container/VM isolation, path traversal/symlink 검사, secret 제외, host/Core/운영 DB/다른 Task 접근 금지. Windows/WSL 경계와 임시 파일 청소도 시험한다. 새 dependency 및 범위 확대는 승인 요청. 사용자가 지시한 저위험 임시 코드 실행 범위는 팀장이 사전 정책으로 승인하기 전 실행하지 않으며 제품 변경 승인 규칙과 분리한다.
@@ -80,3 +80,6 @@ default Assistant Channel과 Topic/Conversation/Turn·Part는 제품 Core 정본
 
 ## 대화 기반 Mini App (D-055 후보)
 단순 일회성 계산과 영속 업무 앱 요청을 구분한다. [Mini App](MINI_APPS.md)의 범용 source/test/build/preview/version workflow를 Dev Task로 실행, 모델의 임의 배포 금지. 검증된 Static 앱은 이후 LLM 없이 동작하고, 활성 및 재실행은 Core가 권한·version을 정본으로 처리한다. Hermes와 제한 Coding Worker의 실제 결과 비교.
+
+## 실패 우선 엔진 검증 (D-057 후보)
+[F1/F3/F4](../delivery/FEASIBILITY_GATES.md)에 따라 Hermes 64K 실제 effective context·tool admission·취소/격리·독립 oracle 및 blind 업무의 반복성/사람 개입을 검증한다. F3 최소 강제 정책·승인 및 Sandbox 부정 시험은 실제 Agent 코드 실행 선행 후보. 불충족 시 제한 Core Agent 또는 장비 재설계안을 제출하며 기존 D-042 범용성은 유지한다.

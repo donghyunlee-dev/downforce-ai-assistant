@@ -61,6 +61,9 @@
 | D-055 | PROPOSED | 대화 기반 재사용 Mini App: 독립 Sandbox 개발·실제 테스트/preview·사내 immutable version 저장·개인 기본 ACL/승인 공유·범용 Host Tool로 재실행 및 rollback. Static/Capability-backed/Managed runtime 분리, 일반 업무·제품 Plugin·Core 변경 경계. RTX 5080 모델/Agent 후보 실측 | 12-29 사용자 가능성 질문 / [Mini App](../execution/MINI_APPS.md), [검증](../delivery/MINI_APP_DELIVERY.md) |
 | D-056 | OPEN | 모델/quant/Hermes 또는 제한 Coding Worker·실장비 품질/시간, 앱 분류별 SDK/저장·origin/승인/공유·보존·quota, 구현·최종 범위 승인 및 실증 | 12-29 미검증 |
 
+| D-057 | PROPOSED | 비판적 실패 우선 기술·운영 검토: 위험 R-01~12, 사전 F0~F6 증거 기반 Go/No-Go, 최소 정책/격리 실행 경계를 일반 Agent PoC보다 선행하도록 의존성 검토, 지식과 범용 실행 실패 시 본격 확장 보류. 기존 확정 범위 유지, 64GB RAM 기준 정리 | 12-29 사용자 비판적 분석 요청 / [위험 검토](../delivery/CRITICAL_FEASIBILITY_REVIEW.md), [Gate](../delivery/FEASIBILITY_GATES.md) |
+| D-058 | OPEN | PoC 개발·실행 승인, 실제 환경/데이터/사람 benchmark·허용 위험·SLO/RTO/RPO·업무 시간/운영 비용 기준, 모델/엔진 및 자원 증설·배치 판단, 실패 대안과 도입 결정 | 12-29 모든 실증 NOT_RUN |
+
 
 D-012 세부 목표(실제 작업과 복수 검색 창의 실시간 표시 및 결과 문서화)는 [Tool 설계](../ui/TOOLS.md)에 보완하였다. D-019 상세 후보 및 자원 추정은 실측 미완료이며 D-025/D-026의 기술·성능 결정은 OPEN을 유지한다. 기존 SSH 역방향 터널을 변경하는 결정은 없으며 Outbound WSS는 확장 후보이다.
 

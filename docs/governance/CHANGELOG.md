@@ -66,3 +66,8 @@
 ## 2026-12-29 — 대화 기반 업무 Mini App 검토
 - D-055 PROPOSED/D-056 OPEN. 일반 일회성 업무, 개인/공유 재사용 앱, 제품 Dynamic Plugin 및 Core 변경의 수명주기 분리.
 - Mini App Registry, source/build/version/ACL, 실제 Sandbox 개발·테스트·미리보기/승인·활성화·재실행/rollback 및 Window Host 공통 계약, 모델 후보와 G-APP 검증을 문서화. 구현・실장비 테스트 없음.
+
+## 2026-12-29 — 실패 우선 구현 가능성 검토
+- D-057 PROPOSED/D-058 OPEN: 설계 위험 12개(모델/64K·용량/5명·지식/Agent·안전·격리·대화/기억·UI/앱·SPOF/정보 중계·운영/호환)와 F0~F6 사전 검증/중단 조건, 모델 및 Queue 반증 계산, 검증 책임자/측정·비용·SLO 의제 추가.
+- 64GB 참조 사양으로 BRD/Runtime/Infra의 현재 검증 기준 정합성을 보강하고 32GB 과거 추정은 역사적 값으로 명시. Dockview 고정 docking이 확정 Free-floating 조건을 대체하지 않음을 재확인.
+- 기존 요구/Gate를 축소하거나 기술 채택/구현 승인하지 않음. 실제 PoC 및 성능/보안 결과 없음.

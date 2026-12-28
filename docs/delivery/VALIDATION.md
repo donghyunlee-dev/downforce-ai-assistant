@@ -52,7 +52,7 @@ GPU driver, Ollama version, 모델 tag/digest, Context, 양자화, GPU offload, 
 
 ## P5 — 음성·UI
 한국어 명령 20건(영문 기술 명칭 포함), 소음 조건, 인식 수정, 입력 취소, 청취 중 표시, TTS 재생 중지. Whisper CPU INT8 및 MeloTTS CPU 후보, LLM 단독/동시 부하 비교. 음성 종료→최초 음성 출력 p95 목표 8초 제안; 컨텍스트/도구 호출 유형별 별도 기록. 텍스트 fallback 필수.
-Dockview 후보로 창 열기·이동·리사이즈·사용자별 복원, 창 데이터 ACL 및 임의 HTML/URL/명령 거부 확인.
+Free-floating 조건에 부합하는 Window Manager 후보로 창 열기·이동·리사이즈·사용자별 복원(Dockview는 비교 후보이며 고정 docking은 불합격), 창 데이터 ACL 및 임의 HTML/URL/명령 거부 확인.
 **G5:** 권한 위반·자동 음성 녹음 0, UI/음성 기능 성공, 응답성 검증. 자연스러운 full-duplex/Wake Word는 이후 평가.
 
 ## P6 — 승인 업무 및 동시 사용자
@@ -86,3 +86,6 @@ D-052 [멀티 윈도우 필수 인수 조건](MULTI_WINDOW_DELIVERY.md)을 기�
 
 ## Mini App 검증 후보
 [Mini App Delivery](MINI_APP_DELIVERY.md)의 G-APP를 별도 실증한다. 실제 모델/Sandbox/브라우저/저장소에서 승인 후 재부팅/재접속에도 기존 앱 version이 실행되고 사례별 Core 변경과 모델 재생성이 없는지 확인. 후보 상태이며 모든 Gate NOT_RUN.
+
+## 반증 시험 및 기준 사전합의
+[위험 검토](CRITICAL_FEASIBILITY_REVIEW.md)와 [Gate](FEASIBILITY_GATES.md)의 구체 반증 시나리오, 독립 oracle, Queue 혼합 부하와 비용/SLO·보안 부정 시험을 제안한다. 실제 장비 및 허용 데이터·PoC 구현/실행 승인 미확보. 모든 실증 NOT_RUN.
