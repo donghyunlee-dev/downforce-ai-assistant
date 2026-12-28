@@ -50,3 +50,6 @@
 
 ## 동적 Agent 실행 — D-042 기준선
 업무별 static DAG 또는 Agent 역할을 미리 구현하지 않는다. Agent가 다음 행동을 정하고 결과에 따라 계획을 수정할 수 있으며 Core가 실행 범위·의존성·정책·예산을 검증하고 체크포인트를 보존한다. Runtime 내부 agent loop가 장시간 추론을 점유할 때 실제 inference admission 제어 가능성·취소·중복 방지를 검증한다. Hermes의 webhook/API run completion, SSE 및 승인/stop/cancel 지원을 설치 버전에서 확인하며 Core 작업 상태를 대체하지 않는다. [Runtime](AGENT_RUNTIME.md).
+
+## Sandbox 실행 환경 할당 — D-046 후보
+Task Scheduler가 Execution Queue/자원 admission을 소유하고 [Sandbox Manager](SANDBOX_MANAGER.md)는 lease 기반 환경 생성·준비·할당·회수만 담당한다. 사용자 로그인마다 생성하지 않고 실제 실행 Task에만 할당한다. cached image / pre-created / pre-started Warm Pool의 준비 지연과 자원비용을 비교한다. 5인 접수와 활성 Sandbox/추론 슬롯 수는 독립이며 Pool 고갈 시 bounded queue, 공정성/aging/timeout을 적용한다. 기존 Task 상태 및 실제 종료 확인 규칙 유지.

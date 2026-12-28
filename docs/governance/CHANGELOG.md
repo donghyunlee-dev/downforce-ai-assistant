@@ -42,3 +42,8 @@
 ## 2026-12-25 — 프로젝트 완료 및 인수 기준 확정
 - D-045 등록: [Definition of Done](../delivery/DEFINITION_OF_DONE.md)에 7개 필수 인수 영역, 처음 보는 업무의 범용성 검증, 실환경 증거/판정, 단계·구현·프로젝트 완료 구분 및 팀장 최종 승인 명시.
 - CLAUDE/AGENTS 시작 지침, README/문서 인덱스, Project Instructions, PRD, ROADMAP, VALIDATION에 연결. 기존 설계, 승인 범위, Gate 및 미결 기술 선택 유지. 문서 갱신만 수행; 모든 실환경 검증 NOT_RUN.
+
+## 2026-12-28 — 독립 Agent Sandbox 실행 환경 검토
+- D-046 PROPOSED 등록. [Sandbox Manager](../execution/SANDBOX_MANAGER.md), [draw.io](../architecture/SANDBOX_MANAGER.drawio) 및 Task Scheduler/Runtime/Architecture/Infra/Security/Roadmap/Tests/문서 인덱스 연결.
+- 단일 서버 공유 모델, 지속 Linux VM + Container, 작업별 lease/cached image/Warm Pool·cleanup/Artifact, 64GB RAM 참조 자원 예산 및 시작 시간 가설, 실제 격리·동시성 검증 계획. 기존 32GB 수치는 과거 설계 추정이며 확장 예산안이 실측 또는 운영값을 의미하지 않는다.
+- 기존 D-006/D-042/D-045 및 P1~P6, 승인 정책 유지. 구현·설치·기술 채택 및 실제 테스트 미승인/NOT_RUN.

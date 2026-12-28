@@ -91,3 +91,14 @@ PoC는 실제 서비스/격리 환경에서 검증한다. 테스트 외 Mock, �
 | G6-AGENT-E2E | 문서 내용→새 XLSX 실제 생성/값·출처 확인→mail draft→팀장 승인→테스트 수신자에 파일 전송, 수신함 또는 공급자 증거 확인; 승인 누락/만료/수신자·본문·첨부 변조 차단, 발송 결과 불명 재시도/중복 0 |
 | G-AGENT-NOPLUGIN | Excel Workbook 생성·다운로드는 신규 Viewer 등록 없이 가능, 실제로 새 화면 기능이 요구될 때만 기존 G-PLUGIN 개발/활성 승인을 적용 |
 제품 코드와 작업용 임시 script를 명확히 분리하고 테스트 이전 엔진/권한/OS 확정 및 사용자 승인 범위를 명시한다. Hermes를 우선 비교하되 특정 엔진의 제품 채택을 승인으로 간주하지 않는다. [Runtime](../execution/AGENT_RUNTIME.md).
+
+## Sandbox Manager 검증 — D-046 후보 (NOT_RUN)
+| ID | 수용 조건 후보 |
+|---|---|
+| G-SANDBOX-READY | cached-image create/start 및 tool ready, pre-created/pre-started lease 비교; cold/ready/queue 시간을 분리한 p50/p95 기록, 합의 SLA 없음 |
+| G-SANDBOX-ISOLATION | 5인 접수 및 동일 사용자 복수 Task에서 입력·출력·cookie·PTY·lease 교차 접근 0; host/DB/credential/Docker socket/임의 egress 접근 차단, 승인 우회 0 |
+| G-SANDBOX-CAPACITY | 초기 2~3 실행 슬롯 후보 + 단일 추론 슬롯, 장기 업무/짧은 질의/승인 대기 혼합, Pool 고갈·보충·fairness·한도 및 CPU/RAM/VRAM/disk 실측, 무제한 인스턴스 생성 0 |
+| G-SANDBOX-RECOVERY | 실제 종료 확인, TTL/cleanup, orphan·stale lease·중복 요청·host 재부팅·재개, READY 인스턴스에 이전 사용자 데이터 0, 슬롯 누수 0 |
+| G-SANDBOX-ARTIFACT | 임시 코드 실행 결과의 실제 형식·내용·hash 및 새 Task 참조 인가 검사; Sandbox 제거 후 다운로드 가능, 임의 파일/경로/악성 파일 공개 0 |
+| G-SANDBOX-SECURITY | 제한 quota·비신뢰 코드, network allowlist/broker 및 정책 철회·승인 대기·고위험 격리 검증, 실패 시 실행 차단 |
+기존 [DoD](DEFINITION_OF_DONE.md) 및 G-AGENT과 통합하고 성능 수치 및 기술 채택은 별도 승인한다.

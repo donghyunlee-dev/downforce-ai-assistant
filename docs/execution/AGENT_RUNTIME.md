@@ -68,3 +68,6 @@ P1~P6 기존 순서를 유지하며 P1 추론 G1 통과 및 승인 후, P2의 �
 - https://hermesagent.com/docs/getting-started/quickstart
 - https://hermesagent.com/docs/integrations/providers
 - https://docs.spring.io/spring-ai/reference/tools/loop.html
+
+## 독립 실행 환경 — D-046 후보
+[Sandbox Manager](SANDBOX_MANAGER.md)의 전용 Linux VM + Task별 Container, 공유 모델 및 Warm Pool 방안을 검토한다. Core/Task Scheduler의 책임과 Hermes 비교 방식은 유지한다. Runtime 전체 또는 코드 실행 Worker의 실제 격리와 모델 gateway 통제 가능성을 검증한다. 32GB RAM 기술 검토는 이전 참조 사양이며 D-046의 64GB RAM 참조 자원 예산안을 별도 실측한다. GPU VRAM 제약 및 64K context 검증은 변하지 않는다.

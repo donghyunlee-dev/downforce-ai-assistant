@@ -55,3 +55,6 @@ P1 구현 승인 전: 실제 장비/OS/JDK/Boot/Node/모델 tag와 네트워크,
 | AR-P4 | 복수 세션, agent loop 추론 슬롯·tool/승인 대기, 중단/reconnect/재개 및 실패·권한·공정성 |
 | AR-P5 (P6) | 통합 문서→XLSX→승인→테스트 메일 및 변조/중복/UNKNOWN 부정 테스트 |
 전부 NOT_RUN. Hermes가 주요 요건을 충족하면 우선 활용하고 실패/제약 시 자체 Spring AI/격리 Worker를 비교한다. 기술 채택·구현 착수·운영 정책은 별도 승인. [Runtime](../execution/AGENT_RUNTIME.md), [수용 기준](EXTENSION_TESTS.md).
+
+## 독립 Sandbox PoC — D-046 후보
+기존 P1~P6 Gate 유지. P2 기반 AR-P2~4/G-AGENT와 연계하여 (1) Linux VM 및 단일 Container/Model Gateway 호환·격리, (2) cached image/pre-created/pre-started ready 및 혼합 실행 부하 비교, (3) lease·artifact·cleanup·복구/부정 테스트 순으로 검증한다. G-SANDBOX 후보는 [확장 검증](EXTENSION_TESTS.md)에 연결하며 승인 전 설치/구현하지 않는다. 전부 NOT_RUN.

@@ -94,3 +94,6 @@ RTX 5080급 16GB VRAM/32GB system RAM 단일 PC에서 Ollama/Qwen 추론과 Herm
 
 ## Windows Server 기반 범용 Agent 운영
 사내 호스트는 Windows Server 환경이며 정확한 버전/Edition·드라이버와 WSL2/격리 기능 지원은 OPEN이다. Hermes native 가이드는 Windows 10/11을 명시하므로 현장 호환성을 별도 확인하고 WSL2 가능 시 대안 비교(PTY 등). host Ollama와 cross-boundary 네트워크/권한을 검증하며 외부 포트 공개 금지. 로컬 Hermes API 및 Core adapter만 내부 인증 접근, CPU/RAM/disk quota·task별 권한/파일·프로세스 종료 검증. 공식 문서의 Hermes 64K context 요건은 P1 일반 추론과 별도 실측해야 한다; 5080 16GB VRAM/32GB RAM에서 안정성·성능 미충족 시 엔진 대안 비교. [Runtime 및 공식 출처](../execution/AGENT_RUNTIME.md).
+
+## 64GB RAM 참조 환경의 Task Sandbox — D-046 후보
+위 32GB RAM 산정은 기존 참조 추정이다. 64GB RAM/16GB VRAM 참조 환경의 12GB Host/Core, 12GB 모델 host 여유, 24GB Linux VM 전체, 16GB 예비 RAM 예산 및 초기 2~3개 활성 실행 슬롯 가설은 [Sandbox Manager](../execution/SANDBOX_MANAGER.md)에서 별도로 검증한다. 운영 설정·성능 보장이 아니다. VM은 장기 실행, Container는 Task 단위. 기존 SSH 경로, GPU 단일 공유, 5명 접수와 추론/실행 동시성 분리 유지. Windows Server/Hyper-V 호환, CPU/SSD/메모리/네트워크 격리 및 재부팅 복구 확인 후 채택.

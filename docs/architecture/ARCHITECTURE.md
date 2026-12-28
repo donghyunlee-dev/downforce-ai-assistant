@@ -83,3 +83,6 @@ A01 Qwen 모델/digest/Context 및 동시 슬롯; A02 Lucene 단독으로 충분
 Main AI Assistant가 사용자 요청 접수/계획/분배/보고를 담당하고 Developer(설계/개발), Reviewer(결과 검증), Knowledge Manager(경험/지식 검토), Help Desk(직원 문의)로 논리 역할을 구분할 수 있다. Orchestrator-workers와 evaluator-optimizer 패턴의 적용을 검토한다. 팀장 최종 승인 및 서버 정책이 우선하며 Reviewer의 자체 판정이 승인 대체 수단이 아니다. 같은 16GB 참조 GPU에서는 각 역할마다 모델을 로드하는 방식을 기본값으로 하지 않고 공용 모델을 순차 호출하되 Role/Context/Task를 분리한다. 실제 병렬 처리·권한 및 비용 효과 검증 이전에는 다중 Agent 도입을 확정하지 않는다.
 
 검토 참고(이전 대화에서 제안된 기술 패턴): https://www.anthropic.com/research/building-effective-agents , https://docs.langchain.com/oss/python/langgraph/overview . 버전/호환성·실행 능력은 확인 후 선택한다.
+
+## 독립 Agent Sandbox 배치 — D-046 후보
+기존 GCP/SSH/Core 배치를 유지하고 로컬 실행 계층에 Sandbox Manager + 지속 Hyper-V Linux VM/Docker Worker를 검토한다. Core와 shared Ollama를 Container와 분리하고 Task별 lease·workspace·artifact 경계를 강제한다. UI의 Virtual Desktop과 OS 실행 경계를 구분한다. [상세](../execution/SANDBOX_MANAGER.md), [편집 가능한 구성도](SANDBOX_MANAGER.drawio).
