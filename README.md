@@ -16,3 +16,6 @@ IT팀의 업무를 이해하고 팀원처럼 협업하며, 사람의 승인 아�
 - [프런트엔드 구조](frontend/README.md) · [백엔드 구조](backend/README.md)
 
 이 저장소는 제품 개발 문서이며 사내 운영 AI의 실제 지식 저장소가 아닙니다. 코드 구현은 별도 승인 및 단계별 Gate 검증 후 진행합니다.
+
+## 전사 지식 플랫폼
+질문에 대한 근거 있는 정확한 답변은 필수 성공 조건이다. IT팀에서 시작하더라도 전사·다부서 지식 공간/분류/벡터 확장을 초기 논리 설계에 반영한다. [Knowledge Architecture](docs/data/KNOWLEDGE_ARCHITECTURE.md) · [개발/품질 인수](docs/delivery/KNOWLEDGE_DELIVERY.md).

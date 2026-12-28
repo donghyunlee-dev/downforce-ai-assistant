@@ -15,7 +15,7 @@
 ## Memory Manager 후보
 remember(후보 생성), recall(ACL 검색), revise(새 revision), forget(회수·삭제·tombstone), reflect(실패/성공 분석), consolidate(중복 후보 제시), promote(승인/공식 PR), verify(근거·권한 재확인). 원본을 무단 변경하거나 승격하지 않는다.
 후보 → 검토 → 승인/반려 → 대체/회수. 공식 지식 충돌 시 근거 비교 후 검토자에게 전달한다. 작업 완료, 명시적 학습 요청, 반복 오류, 문서 부재에서 후보 생성; 아무 대화나 무조건 지식화하지 않는다. Hermes 작업 로그를 정제하여 경험/절차 후보로 저장하고 재현과 테스트를 첨부한다.
-PostgreSQL 정본, Lucene 시작 후보 / pgvector 의미 검색 실험, Redis는 임시 Working/Queue 후보이며 초기 필수 아님. Graph RAG/자동 Skill 생성은 품질 검증 후 후속 후보. 상세 스키마는 [데이터](../data/DATA_KNOWLEDGE.md).
+PostgreSQL 정본, D-047 의미 Vector 검색 필수 / Lucene 및 pgvector 우선 비교 후보, Redis는 임시 Working/Queue 후보이며 초기 필수 아님. Graph RAG/자동 Skill 생성은 품질 검증 후 후속 후보. 상세 스키마는 [데이터](../data/DATA_KNOWLEDGE.md).
 
 ## 실행 가능한 기능의 축적 (D-029, 제안)
 
@@ -35,3 +35,6 @@ Semantic/Episodic/Procedural/Organizational/Working Memory와 결합한다. AI�
 
 ## 범용 실행의 경험과 Skill
 세션별 임시 스크립트, 도구와 실제 결과·실패를 검증 근거로 연결하며 그대로 공용 Skill/Memory에 자동 등록하지 않는다. 반복 가능하고 검증된 절차는 ACL·버전·테스트·승인에 따라 재사용 후보화한다. Hermes 내부 session history와 자동 학습/Skill은 제품 정본과 분리하고 cross-user recall 및 전역 쓰기를 금지/검증한다. [Runtime](../execution/AGENT_RUNTIME.md).
+
+## 부서별 성장 지식
+[전사 분류/Space](../data/KNOWLEDGE_TAXONOMY.md)와 [DB](../data/KNOWLEDGE_DATABASE.md)의 동일 권한·type·revision·evidence 모델에 공식 지식 및 승인된 경험을 연계한다. 원본 대화/실행 history를 그대로 조직 벡터 색인에 적재하지 않는다. 경험 승격의 scope/근거·검증 리뷰와 검색 품질 평가 [K7](../delivery/KNOWLEDGE_DELIVERY.md) 적용.

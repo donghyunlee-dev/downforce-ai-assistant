@@ -47,3 +47,8 @@
 - D-046 PROPOSED 등록. [Sandbox Manager](../execution/SANDBOX_MANAGER.md), [draw.io](../architecture/SANDBOX_MANAGER.drawio) 및 Task Scheduler/Runtime/Architecture/Infra/Security/Roadmap/Tests/문서 인덱스 연결.
 - 단일 서버 공유 모델, 지속 Linux VM + Container, 작업별 lease/cached image/Warm Pool·cleanup/Artifact, 64GB RAM 참조 자원 예산 및 시작 시간 가설, 실제 격리·동시성 검증 계획. 기존 32GB 수치는 과거 설계 추정이며 확장 예산안이 실측 또는 운영값을 의미하지 않는다.
 - 기존 D-006/D-042/D-045 및 P1~P6, 승인 정책 유지. 구현·설치·기술 채택 및 실제 테스트 미승인/NOT_RUN.
+
+## 2026-12-28 — 전사 지식 플랫폼 및 답변 품질 핵심 기준
+- D-047 확정 요구, D-048 설계 후보, D-049 미결 등록. D-017의 벡터 검색 선택 사항을 대체하고 기존 Knowledge Service/정형 API·공식 지식/경험/원본 분리·P1~P6 승인 경계를 유지한다.
+- [아키텍처](../data/KNOWLEDGE_ARCHITECTURE.md), [카탈로그](../data/KNOWLEDGE_TAXONOMY.md), [DB](../data/KNOWLEDGE_DATABASE.md), [수집](../data/KNOWLEDGE_INGESTION.md), [검색](../data/KNOWLEDGE_RETRIEVAL.md), [개발·품질](../delivery/KNOWLEDGE_DELIVERY.md) 및 2개 draw.io. IT 상세 도메인과 추가 부서 설정 예시, 조직/Space/ACL/버전/분류·typed facts/relations·Chunk/Embedding 및 인덱스, 실제 답변 평가/성장/확장 인수 기준을 보강.
+- 기존 BRD/PRD/DoD/검증·로드맵/데이터·Memory/Architecture/보안·API/Backend/Infra·GitHub 계약과 문서 인덱스 정합성 갱신. 구현/설치/실데이터 변경 없음. 모든 K-Gate NOT_RUN.

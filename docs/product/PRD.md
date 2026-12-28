@@ -79,3 +79,12 @@ F09 및 기존 Workspace 정의는 [Desktop Shell](../ui/DESKTOP_SHELL.md)의 12
 
 ## 범용 Agent 실행의 핵심 수용 기준 (D-042)
 동일 실행 기반에서 문서 분석·새 Excel 파일 생성·메일 초안/승인 발송, 추가로 처음 보는 파일 분석·보고서·차트 등의 업무를 처리한다. Excel 생성과 Viewer(화면 표시)는 서로 별개이다. 업무마다 API/Plugin/화면·제품 코드 변경을 요구하지 않으며 임시 작업 스크립트는 인가된 Sandbox 안에서만 실행한다. 성공은 실제 파일과 정확한 내용, 출처, 승인된 외부 결과로 판단한다. 개별 공급자 및 미지원 자료는 제한을 설명한다. [Runtime](../execution/AGENT_RUNTIME.md), [Gate](../delivery/EXTENSION_TESTS.md).
+
+## 전사 지식 필수 수용 요구 — D-047
+| ID | 요구 | 인수 |
+|---|---|---|
+| K-F01 | 조직/Space/공통·부서별 taxonomy, type/profile 확장, 부서 온보딩 | K1/K2 |
+| K-F02 | 문서 원본·revision·유형별 parsing/chunking·실제 embedding/vector 색인 및 정형 fact/relation | K3/K4 |
+| K-F03 | 질의 라우팅, 정확/의미/정형 retrieval, ACL, 근거 검증·정확한 답변 또는 명시적 부족 | K5/K6 |
+| K-F04 | 검증된 경험 성장·권한 회수, 평가·관제/복구, 부서 추가 실증 | K7/K8 |
+모든 필수 요구는 [지식 개발·인수 기준](../delivery/KNOWLEDGE_DELIVERY.md)에 연결되며 기존 제품 기능을 축소하지 않는다. 기술 구현체와 수치는 검증/승인 대상.

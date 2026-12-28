@@ -11,7 +11,7 @@ P1은 GCP의 React/Spring Boot와 사내 Ollama 사이에 SSH 역방향 포워�
 | 위치 | P1 | P2 이후 |
 |---|---|---|
 | GCP VM | Nginx, React 정적 파일, Spring Boot BFF, 인증, 사용자/팀 ID, 스트림 중계, 제한 큐 | 동일 + 요청 관리 및 UI 이벤트 중계 |
-| 사내 PC | Ollama/Qwen, SSH Client | Knowledge Service(Java/Spring Boot), GitHub Adapter, Agent orchestration, PostgreSQL, Lucene(평가 후), Embedding(선택), STT/TTS(P5) |
+| 사내 PC | Ollama/Qwen, SSH Client | Knowledge Service(Java/Spring Boot), GitHub Adapter, Agent orchestration, PostgreSQL, Keyword/Vector Retrieval(필수 범위, 엔진 평가), Embedding(필수 범위, 모델 평가), STT/TTS(P5) |
 | GitHub | 접근 없음 | 공식 지식·Project의 원천, 권한 제한 GitHub App |
 
 GCP는 사내 콘텐츠 영구 저장을 기본값으로 삼지 않는다. P1 대화의 원문은 VM 세션 메모리에 한정하고 재시작 시 유실될 수 있음을 알린다. P2부터 사내 Knowledge Service/DB를 원문 세션의 정본으로 전환하며 P1 임시 내용은 자동 이전하지 않는다. GCP는 인증/요청 관리에 필요한 최소 메타데이터만 보존한다. 단, 질문·답변·출처가 GCP 메모리와 브라우저를 통과하므로 완전한 사내 격리는 아니다. 정보반출 정책은 배포 전 확정해야 한다.
@@ -54,7 +54,7 @@ P1에는 단일 실행 슬롯 + 크기가 제한된 FIFO Queue(사용자별 제�
 Ollama 다운, 포트 미바인딩, SSH 연결 장애를 구분한다. 실패한 스트림의 중간 답변을 완료 상태로 표시하지 않는다. 읽기 재시도는 제한적, 쓰기 작업은 결과 확인 없이 재시도하지 않는다. 장비 1대는 단일 장애점이며 HA는 범위 밖이다.
 
 ## 검증 후 확정할 결정
-A01 Qwen 모델/digest/Context 및 동시 슬롯; A02 Lucene 단독으로 충분한지; A03 pgvector 추가 여부; A04 GitHub 조직 권한 매핑 및 동기화 주기; A05 사내 DB 백업·보존 정책; A06 P5 음성 CPU/GPU 배치; A07 컨테이너 도입 여부.
+A01 Qwen 모델/digest/Context 및 동시 슬롯; A02 lexical/vector hybrid의 품질 및 엔진 선택; A03 필수 Vector 검색 구현체 및 embedding 모델 선택; A04 GitHub 조직 권한 매핑 및 동기화 주기; A05 사내 DB 백업·보존 정책; A06 P5 음성 CPU/GPU 배치; A07 컨테이너 도입 여부.
 모두 미검증이며 Gate별 근거를 남긴다.
 
 ## 참고
@@ -77,7 +77,7 @@ A01 Qwen 모델/digest/Context 및 동시 슬롯; A02 Lucene 단독으로 충분
 ## Control Plane과 교체 가능한 Agent Runtime — 상세 후보
 공용 AI Persona 및 승인된 기억, 대화/Task 생명주기, 정책·승인·감사, UI Command와 결과 전달은 Java/Spring Boot의 제품 Core에서 관리한다. Hermes를 제품 전체의 제어권자로 두지 않고 일반 Agent 업무 및 별도 승인된 개발 업무를 실행하는 교체 가능한 Adapter/Runtime 후보로 연결한다. Hermes가 agent loop를 소유하면 Spring AI에서 동일 loop를 중복하지 않는다. Model Gateway는 Ollama 등 모델 호출과 Context/자원 정책을 공통화하고 Model Router는 추가 검토안이다. Local Execution Agent는 Tool/Agent Sandbox, 제한된 파일·브라우저·터미널·MCP/API 실행을 위임받는다. 모델 또는 Runtime을 교체해도 업무 상태와 사용자 세션·기억·인가 정책은 유지한다. AI 생성 계획/명령을 데이터로 검증하고 실제 승인 및 위험 판정은 시스템에서 강제한다.
 
-단순한 Modular Monolith를 우선하며 별도 Workflow/Agent Engine 도입은 기존 확정 GCP BFF + 사내 Knowledge Service 배치를 바꾸는 것으로 간주하지 않는다. Spring AI, Hermes Adapter 및 장기 상태 관리 도구(LangGraph/Deep Agents 비교), PostgreSQL 기반 Queue, 필요 시 pgvector·검색 방식 비교, OpenTelemetry 등은 후보이다. PostgreSQL 중심 시작 및 Kafka/Redis/별도 Vector DB/Kubernetes는 실제 병목과 기능 요구 확인 후 검토한다. 기술 선택은 별도 PoC/승인. [Task Scheduler](../execution/TASK_SCHEDULER.md), [Inference](../ai/INFERENCE.md), [Workspace 및 실행 구조도](WORKSPACE_EXECUTION.drawio).
+단순한 Modular Monolith를 우선하며 별도 Workflow/Agent Engine 도입은 기존 확정 GCP BFF + 사내 Knowledge Service 배치를 바꾸는 것으로 간주하지 않는다. Spring AI, Hermes Adapter 및 장기 상태 관리 도구(LangGraph/Deep Agents 비교), PostgreSQL 기반 Queue, pgvector 등 필수 Vector 검색 구현체·hybrid 검색 방식 비교, OpenTelemetry 등은 후보이다. PostgreSQL 중심 시작 및 Kafka/Redis/별도 Vector DB/Kubernetes는 실제 병목과 기능 요구 확인 후 검토한다. 기술 선택은 별도 PoC/승인. [Task Scheduler](../execution/TASK_SCHEDULER.md), [Inference](../ai/INFERENCE.md), [Workspace 및 실행 구조도](WORKSPACE_EXECUTION.drawio).
 
 ## 역할별 Agent 협업 — 후속 후보
 Main AI Assistant가 사용자 요청 접수/계획/분배/보고를 담당하고 Developer(설계/개발), Reviewer(결과 검증), Knowledge Manager(경험/지식 검토), Help Desk(직원 문의)로 논리 역할을 구분할 수 있다. Orchestrator-workers와 evaluator-optimizer 패턴의 적용을 검토한다. 팀장 최종 승인 및 서버 정책이 우선하며 Reviewer의 자체 판정이 승인 대체 수단이 아니다. 같은 16GB 참조 GPU에서는 각 역할마다 모델을 로드하는 방식을 기본값으로 하지 않고 공용 모델을 순차 호출하되 Role/Context/Task를 분리한다. 실제 병렬 처리·권한 및 비용 효과 검증 이전에는 다중 Agent 도입을 확정하지 않는다.
@@ -86,3 +86,6 @@ Main AI Assistant가 사용자 요청 접수/계획/분배/보고를 담당하�
 
 ## 독립 Agent Sandbox 배치 — D-046 후보
 기존 GCP/SSH/Core 배치를 유지하고 로컬 실행 계층에 Sandbox Manager + 지속 Hyper-V Linux VM/Docker Worker를 검토한다. Core와 shared Ollama를 Container와 분리하고 Task별 lease·workspace·artifact 경계를 강제한다. UI의 Virtual Desktop과 OS 실행 경계를 구분한다. [상세](../execution/SANDBOX_MANAGER.md), [편집 가능한 구성도](SANDBOX_MANAGER.drawio).
+
+## 전사 지식 플랫폼 — D-047 필수 요구
+질문에 정확한 근거를 제공하는 검색 기반을 업무 실행의 핵심 선행 품질로 둔다. [Knowledge Platform](../data/KNOWLEDGE_ARCHITECTURE.md) · [구성도](KNOWLEDGE_PLATFORM.drawio) · [논리 ERD](KNOWLEDGE_ERD.drawio). 기존 Core 내부의 Knowledge Service, 다부서/공통 Space·taxonomy·DB/Vector/keyword/정형 API 및 Query Orchestrator를 공통 Port로 연계한다. IT-only schema나 Agent별 Vector DB를 기본값으로 하지 않는다.

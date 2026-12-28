@@ -22,3 +22,6 @@ Agent가 생성한 모든 코드를 비신뢰 실행으로 분류한다. 단순 
 
 ## Sandbox Pool 및 실행 권한 — D-046 후보
 [Sandbox Manager](../execution/SANDBOX_MANAGER.md)만 제한된 신뢰 경로로 Container를 관리한다. Agent에 Docker socket, host mount, 운영 DB 및 직접 임의 외부 접근 권한을 부여하지 않는다. Warm Pool 준비 환경에는 사용자 데이터·credential 없이 readiness 확인; 소유 lease를 단일 Task에 묶고 다른 Task에는 재사용하지 않고 폐기/재생성한다. 전용 실행 VM은 host와 분리하나 내부 Container 간 공유 커널 위험은 남으므로 강제 정책/격리·부정 시험을 수행한다.
+
+## 전사 지식 검색 보안 (D-047/D-048)
+[DB 설계](../data/KNOWLEDGE_DATABASE.md) org-composite FK, space grants/deny·source ACL 교집합, tenant/space/RLS 후보, vector·keyword·정형 조회 전 filter 및 context/evidence 전달 전 재인가를 준수한다. 부서 분류/metadata 태그는 권한 경계가 아니다. RLS가 외부 Lucene/캐시를 보호하지 않는 점 및 필터 후 score/count/snippet 누출·stale generation, revoke/cache/파생 경험 무효화를 K2/K4/K5에서 검증한다. 임의 DB 직접 query/Agent 권한 상승 금지.

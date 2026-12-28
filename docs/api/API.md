@@ -91,3 +91,6 @@ Job 상태: PROPOSED → AWAITING_APPROVAL → QUEUED → RUNNING → SUCCEEDED/
 기존 계약은 초안이다. 작업 승인 권한, UI Command 12개, Workspace 다중 인스턴스, Plugin/Help Desk/협업의 후보 계약은 [확장 계약](EXTENSION_CONTRACTS.md)에서 관리한다. 모든 실행 요청은 서버-side 권한·정책 재검증을 거친다.
 
 범용 Agent 실행은 기존 Task/Run 및 확장 계약을 재사용한다. 업무별 전용 생성 API 없이 권한이 있는 입력 참조 및 artifact 결과, 독립 agentRun/Runtime mapping, 진행 및 승인 이벤트를 제공하는 후보는 [확장 계약](EXTENSION_CONTRACTS.md) 및 [Agent Runtime](../execution/AGENT_RUNTIME.md)에 정의한다.
+
+## Knowledge API 연계
+기존 대화 API가 [지식 검색 파이프라인](../data/KNOWLEDGE_RETRIEVAL.md)을 이용한다. 독립 검색/카탈로그/수집/평가 API 후보는 [확장 계약](EXTENSION_CONTRACTS.md) 참조. 사용자 및 Agent는 동일 ACL/근거 반환 계약을 사용한다.

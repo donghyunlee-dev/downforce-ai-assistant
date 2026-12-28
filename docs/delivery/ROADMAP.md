@@ -6,7 +6,7 @@
 |---|---|---|
 | P1 | 공개 template 기반 독립 frontend/BFF, 인증, 최소 자체 Command Bar, 실제 로컬 Ollama, SSH reverse tunnel, SSE, 취소, Queue | G1 |
 | P2 | 사내 Knowledge Service, GitHub read-only, 정형 Project/Issue/문서 조회, 출처·세션·권한 | G2 |
-| P3 | snapshot/revision, RAG/Lucene 평가, sync/삭제/ACL/복구 | G3 |
+| P3 | 전사 taxonomy/DB, snapshot/revision, Vector RAG/lexical/정형 검색, sync/삭제/ACL/복구 및 답변 평가 | G3 |
 | P4 | persona, 경험/Memory Manager 후보, 검토 및 문서 초안, 허용된 경험 재사용 | G4 |
 | P5 | STT/TTS, UI-001~011, Desktop Foundation, AI Context/Cursor, Virtual Desktop·restore·Canvas·Auto Layout | G5 및 G5-UI |
 | P6 | Job/Approval/Policy Gateway, 승인된 GitHub 변경, 5명 다중 사용자 검증, Slack/메일, Help Desk | G6, G6-COLLAB/HELP |
@@ -58,3 +58,6 @@ P1 구현 승인 전: 실제 장비/OS/JDK/Boot/Node/모델 tag와 네트워크,
 
 ## 독립 Sandbox PoC — D-046 후보
 기존 P1~P6 Gate 유지. P2 기반 AR-P2~4/G-AGENT와 연계하여 (1) Linux VM 및 단일 Container/Model Gateway 호환·격리, (2) cached image/pre-created/pre-started ready 및 혼합 실행 부하 비교, (3) lease·artifact·cleanup·복구/부정 테스트 순으로 검증한다. G-SANDBOX 후보는 [확장 검증](EXTENSION_TESTS.md)에 연결하며 승인 전 설치/구현하지 않는다. 전부 NOT_RUN.
+
+## 지식 플랫폼 우선 작업 — D-047
+[지식 작업 분해 및 K1~K8 Gate](KNOWLEDGE_DELIVERY.md)를 기존 P2~P4/G2~G4에 연결한다. P1 인프라 뒤 P2 Catalog/DB/Source, P3 Pipeline/Index/Retrieval/품질 검증, P4 승인 경험/성장, 운영 및 통합을 순차 진행한다. 전체 제품의 확정 요구를 축소하지 않고 정확한 지식 응답 품질을 본격 업무 실행/최종 인수의 필수 근거로 삼는다.

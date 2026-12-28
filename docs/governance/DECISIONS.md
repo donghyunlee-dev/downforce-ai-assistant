@@ -20,7 +20,7 @@
 | D-014 | CONFIRMED | Public 제품 개발 repo, main/README, License 미설정; 회사 데이터 분리 | 12-25 |
 | D-015 | CONFIRMED | 개인 공개 React/Spring Boot template 구조 참고, Windsoft UI 완전 제외; Claude Code 중심 문서 분할 | 12-25 최신 요청 |
 | D-016 | CONFIRMED | 새 결정 발생 시 관련 상세 GitHub 문서/등록부 자동 동기화, 공개 범위 내 문서 변경 상시 승인; 구현 승인 아님 | 12-25 최신 요청 |
-| D-017 | PROPOSED | P2 Knowledge Service 별도 배치, PostgreSQL, Lucene BM25/Nori 우선, 필요 시 pgvector/embedding | 기존 v0.1 |
+| D-017 | SUPERSEDED | P2 Knowledge Service 별도 배치·PostgreSQL 후보는 유지. 기존 키워드 우선/벡터 선택 사항 해석은 D-047/D-048로 대체 | 기존 v0.1 → 12-28 |
 | D-018 | PROPOSED | 단일 추론 슬롯 및 제한된 Queue; Task/Inference/Execution Queue, priority/fairness/aging/checkpoint; 실측 후 확대 | 12-23·25 |
 | D-019 | PROPOSED | xterm.js·node-pty·WebSocket, Local Agent/Node.js, Playwright·Chromium·virtual display·noVNC(WebRTC 비교), 제한 iframe, AI/사용자 제어권 분리, sandbox, tool schema; react-rnd/Dockview 평가 | 12-25 기술 검토 / [Tool 설계](../ui/TOOLS.md) |
 | D-020 | PROPOSED | SOUL/BRAIN/MEMORY/ACTION, identity 파일, 분류 기억, Memory Manager, Redis·Graph RAG 후보 | 12-25 |
@@ -50,6 +50,9 @@
 | D-044 | OPEN | 실제 Windows Server Edition/버전·native/WSL2/격리, Hermes 설치 버전/API 지원·세션/권한·64K context와 5080 성능, 엔진 채택, 임시 코드 승인 범위·의존성·파일 보존·외부 연결 및 Gate 구체 배치/수치 | 12-25 검증 전; D-024~027/D-031/D-041 유지 |
 | D-045 | CONFIRMED | 프로젝트 인수 조건: 실환경 인프라·범용 Agent(구현 후 선정된 독립 업무 최소 3개, 사례별 제품 변경 0)·지식과 성장·5인 격리·승인/협업·확정 UI 및 자기 확장·운영 복구. 증거 기반 Gate 및 팀장 최종 인수 승인 전 완료 선언 금지. 일반 Agent PoC를 본격 UI 구현보다 우선 검토; 기존 단계/승인/미결 사항 유지 | 12-25 완료 기준 제안 후 사용자 GitHub 지침 반영 요청 / [DoD](../delivery/DEFINITION_OF_DONE.md) |
 | D-046 | PROPOSED | 단일 서버의 Task별 독립 Sandbox Manager, 지속 Hyper-V Linux VM + Docker 우선 비교, 공유 모델·Queue·Warm Pool 후보·Artifact 및 격리/수명주기, 64GB 시스템 RAM 참조 예산과 시작시간 실측 계획. 문서화 승인만 수행 | 12-28 사용자 기술 검토 및 문서 요청 / [Sandbox](../execution/SANDBOX_MANAGER.md) |
+| D-047 | CONFIRMED | 지식 기반 정확한 답변을 제품 핵심 성공·실패 기준으로 설정. 벡터 검색 기반, 전사 확장형 공통 조직/부서/Space·부서별 분류 및 데이터 유형 확장, IT팀 우선 적용은 범위 축소 아님, 신규 부서 온보딩에 IT 하드코딩 금지. 전문 DB 설계 및 품질 인수 필수 | 12-28 사용자 요구 및 문서 보강 요청 / [Knowledge](../data/KNOWLEDGE_ARCHITECTURE.md) |
+| D-048 | PROPOSED | 전사 taxonomy/type/schema/profile, 3NF 정본·tenant 복합 FK·revision/chunk/embedding·entity/fact/relation·ACL 및 hybrid retrieval, PostgreSQL+pgvector 우선 후보, pipeline/quality gates K1~K8·IT 및 후속 부서 실증 | 12-28 상세 설계 후보 / [DB](../data/KNOWLEDGE_DATABASE.md), [Delivery](../delivery/KNOWLEDGE_DELIVERY.md) |
+| D-049 | OPEN | DB/Vector/Lexical 엔진 버전·Embedding 모델/dimension/metric·RLS/partition/ANN·검색 프로필 및 실측 SLA, 실제 분류/원천·개별 권한/보존·2차 적용 부서·평가 데이터, 관리 UI·기술 채택/구현 승인 | 12-28 검증 전 |
 
 D-012 세부 목표(실제 작업과 복수 검색 창의 실시간 표시 및 결과 문서화)는 [Tool 설계](../ui/TOOLS.md)에 보완하였다. D-019 상세 후보 및 자원 추정은 실측 미완료이며 D-025/D-026의 기술·성능 결정은 OPEN을 유지한다. 기존 SSH 역방향 터널을 변경하는 결정은 없으며 Outbound WSS는 확장 후보이다.
 

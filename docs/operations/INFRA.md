@@ -97,3 +97,6 @@ RTX 5080급 16GB VRAM/32GB system RAM 단일 PC에서 Ollama/Qwen 추론과 Herm
 
 ## 64GB RAM 참조 환경의 Task Sandbox — D-046 후보
 위 32GB RAM 산정은 기존 참조 추정이다. 64GB RAM/16GB VRAM 참조 환경의 12GB Host/Core, 12GB 모델 host 여유, 24GB Linux VM 전체, 16GB 예비 RAM 예산 및 초기 2~3개 활성 실행 슬롯 가설은 [Sandbox Manager](../execution/SANDBOX_MANAGER.md)에서 별도로 검증한다. 운영 설정·성능 보장이 아니다. VM은 장기 실행, Container는 Task 단위. 기존 SSH 경로, GPU 단일 공유, 5명 접수와 추론/실행 동시성 분리 유지. Windows Server/Hyper-V 호환, CPU/SSD/메모리/네트워크 격리 및 재부팅 복구 확인 후 채택.
+
+## 전사 검색 부하 및 저장소
+[DB 물리 설계](../data/KNOWLEDGE_DATABASE.md)의 model-specific vector index, 원본/dual generation/backup 용량 산정 및 로컬 embedding batch와 LLM query의 CPU/GPU/RAM/IO 경쟁을 실측한다. 64GB RAM 참조 예산을 활용하되 품질/용량은 실측 후 필요 자원 분리/확장; 지식 플랫폼 필수 범위를 단일 서버 한계로 축소하지 않는다.

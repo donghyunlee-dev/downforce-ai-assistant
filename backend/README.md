@@ -57,3 +57,6 @@ plugin/task/execution/approval feature의 Port로 Hermes Adapter, capability loo
 
 ## 범용 Agent Runtime 기준선
 기존 task/execution/approval에 AgentRuntimePort 및 Hermes Adapter 우선 PoC, 필요 시 자체 Spring AI + 격리 Worker Adapter를 비교한다. 하나의 runtime이 agent loop를 수행할 때 Core가 같은 loop를 중복하지 않는다. Artifact feature 후보는 파일 저장/검증/hash/ref/다운로드·ACL을 관리; 작업 임시 코드와 제품 개발용 Plugin Job은 구분한다. Core가 인증·대화·Task/상태·승인·감사를 소유하고 runtime ID와 실제 결과를 매핑한다. P1 단순 모델 연결은 유지하며 범용 실행 PoC를 P2 기반 이후 우선 검증. [Runtime](../docs/execution/AGENT_RUNTIME.md).
+
+## 전사 Knowledge 개발 경계 — D-048 후보
+Knowledge Service 내부 catalog, source, ingestion, knowledge, retrieval, evaluation, memory, authorization feature로 논리 분리; 기존 feature 구조를 활용하며 Core를 부서별 복제하지 않는다. SourceConnectorPort/ParserPort/EmbeddingPort/VectorSearchPort/LexicalSearchPort/StructuredSourcePort/KnowledgeQueryPort 및 versioned schema/profile, PostgreSQL migration/RLS 및 outbox 후보. 상세 [전사 데이터 설계](../docs/data/KNOWLEDGE_DATABASE.md) 및 [작업 분해](../docs/delivery/KNOWLEDGE_DELIVERY.md). 실제 코드/DDL 구현은 승인·TDD 후.

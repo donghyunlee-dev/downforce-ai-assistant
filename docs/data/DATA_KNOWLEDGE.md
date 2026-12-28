@@ -10,7 +10,7 @@
 | 공식 지식 | GitHub + 사내 버전 스냅샷 | 우선 | 권한 있는 현재 활성 revision |
 | AI 경험 | 사내 PostgreSQL | 검증 상태에 따름 | APPROVED만 기본 반영 |
 | 원본 이력 | 사내 PostgreSQL/향후 파일 저장 | 증거 | 기본 공유 검색 제외, 개인/관리 권한 한정 |
-| 검색 색인 | Lucene 또는 PostgreSQL+pgvector | 파생 | 원본 ID 및 revision 연결 |
+| 검색 색인 | 의미 Vector 검색 필수 + keyword/정형 경로 후보; PostgreSQL+pgvector 및 Lucene 비교 | 파생 | 원본 ID 및 revision 연결 |
 
 ## 논리 테이블
 | 엔티티 | 핵심 필드 | 단계 |
@@ -41,7 +41,7 @@
 - Webhook은 부하/변경 지연 문제 확인 후 추가한다. 도입 시 서명 검증, delivery 중복 제거, 누락 복구를 설계한다.
 
 ## 검색/RAG
-기본 실험: Markdown 구조 기반 섹션 분할, 경로·제목·코드 식별자·한국어 질의 검색. Lucene BM25 및 Korean Analyzer(Nori 후보)를 평가한다. 관련 문서의 실제 조각을 모델에 전달하므로 키워드 검색도 retrieval-augmented generation의 한 형태다. 의미 검색이 필요할 때만 Qwen3-Embedding 0.6B 후보와 pgvector를 도입한다.
+기본 실험: Markdown 구조 기반 섹션 분할, 경로·제목·코드 식별자·한국어 질의 검색. Lucene BM25 및 Korean Analyzer(Nori 후보)를 평가한다. 관련 문서의 실제 조각을 모델에 전달하므로 키워드 검색도 retrieval-augmented generation의 한 형태다. D-047에 따라 의미 Vector 검색은 필수이며 Qwen3-Embedding 0.6B 및 pgvector는 비교 후보이다. 키워드 단독 결과로 지식 설계 완료를 판단하지 않는다.
 - 초기 chunk 300~600 tokens, overlap 50~100 (제목/코드 블록 보존), top-k 4~8은 실험값이다. 전체 프롬프트 토큰 예산 내에서 자른다.
 - ACL을 검색 전에 적용하며 최종 원문 조회와 모델 주입 직전에 revision·활성·권한을 재검증한다. 제한된 데이터가 AI 경험으로 복사되어 권한을 우회하지 않도록 근거 접근 권한도 검증한다.
 - 하이브리드 도입 시 키워드/벡터 후보 합치기 및 재랭킹 평가. 임베딩 model digest/dimension 변경 시 새 색인을 재구축하고 검증 후 교체한다.
@@ -79,3 +79,6 @@ Feedback/Decision Memory, SkillVersion/Certification, EvaluationRun/Result, Dele
 
 ## 범용 Agent 실행 및 Artifact 논리 모델 — 후보
 기존 Task/step/attempt/checkpoint 정본에 agent_run(task_id, runtime_type, runtime_version, opaque_session_ref, remote_run_ref, context_ref, budget, state, trace), artifact(id, owner/team/task, storage_ref, revision, media_type, bytes, sha256, source_refs, validation_ref, sensitivity, retention, state), artifact_access/transfer 또는 기존 ACL·Audit의 연계 후보를 정의한다. 물리 테이블 추가는 구현 전 검토; 모델의 결과 텍스트를 실제 파일/원격 성공으로 취급하지 않는다. 제품 Plugin artifact의 승인·활성화 계약과 일반 결과 파일을 구분한다. 생성 경로는 task별 격리하고 실제 파일·hash·해당 권한을 검증 후 publish, 후속 작업 및 다운로드/전송은 인가된 참조만 사용한다. 사내 정본, GCP 영구 저장 금지 및 기존 정책 유지.
+
+## 전사 지식 DB 기준선 (D-047/D-048)
+[전사 지식 아키텍처](KNOWLEDGE_ARCHITECTURE.md), [분류 체계](KNOWLEDGE_TAXONOMY.md), [상세 관계형/벡터 DB](KNOWLEDGE_DATABASE.md), [Ingestion](KNOWLEDGE_INGESTION.md), [Retrieval](KNOWLEDGE_RETRIEVAL.md)가 위 초기 논리 모델을 확장한다. 조직/부서/Space/권한과 taxonomy/문서 type/profile을 분리하고 정형 entity/fact/관계/temporal 및 source→revision→chunk→embedding lineage를 보존한다. IT 도메인은 최초 seed에 불과하며 부서 추가 시 Core schema 복제 금지. 구현 상세·실측은 미확정.

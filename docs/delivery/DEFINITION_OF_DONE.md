@@ -57,3 +57,6 @@ Downforce AI Assistant는 챗봇에 기능 목록을 추가하는 프로젝트�
 - 다음 Gate 또는 최종 인수 승인 요청:
 
 현재 **문서 작성 완료, 제품 구현/PoC/실제 인수 미진행**이다. DOD의 등록 자체를 테스트 통과 또는 코드 개발 착수로 해석하지 않는다.
+
+## 지식 응답 필수 인수 강화 — D-047
+DOD-KNOWLEDGE는 [전사 Knowledge Delivery](KNOWLEDGE_DELIVERY.md) K1~K8의 실증, 두 번째 상이한 부서의 설정 기반 온보딩(Core schema/code 변경 0), 실제 Vector 검색·권한·정형 정확성·근거 있는 답변 및 불확실성 판정, 교차 부서/공통 지식 평가를 포함한다. 업무 실행/UI가 PASS여도 지식 품질이 실패하면 프로젝트 완료가 아니다. 단계별 목표 수치는 검증 후 팀장 승인하며 미승인/NOT_RUN을 인수 PASS로 변경하지 않는다.

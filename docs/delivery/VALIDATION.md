@@ -42,8 +42,8 @@ GPU driver, Ollama version, 모델 tag/digest, Context, 양자화, GPU offload, 
 **G2:** 접근 권한 위반 0, 정형 결과 및 출처 정확성 통과.
 
 ## P3 — 검색 및 RAG
-동일 문서 스냅샷/질의로 BM25 기반 Lucene, 필요 시 hybrid 비교. 대표 검색 질의 50개, 각 정답 source/revision/구절을 사전 라벨링(코드 식별자, 한국어 의미, 오류 원인, 문서 없음, 상충). Recall@5 ≥ 0.85, 인용 근거 일치율 ≥ 0.95, 접근 위반 0, 검색 지연 p95 ≤ 1초 제안. 지식 반영 지연은 Poll 15분 주기 후보에서 변경 후 다음 성공 동기화 + 5분 이내 목표; 권한 철회는 온라인 재검증 또는 fail-closed.
-최초/증분/삭제/권한 철회, 중복 재실행, 부분 실패 후 cursor 재개, stale revision 노출, 백업 복구 및 인덱스 재생성 확인. 유사도 검색 개선 효과가 부족하면 pgvector를 도입하지 않는다.
+동일 문서 스냅샷/질의로 BM25 기반 lexical, 필수 Vector 의미 검색 및 hybrid 검색 후보를 비교한다. 대표 검색 질의 50개, 각 정답 source/revision/구절을 사전 라벨링(코드 식별자, 한국어 의미, 오류 원인, 문서 없음, 상충). Recall@5 ≥ 0.85, 인용 근거 일치율 ≥ 0.95, 접근 위반 0, 검색 지연 p95 ≤ 1초 제안. 지식 반영 지연은 Poll 15분 주기 후보에서 변경 후 다음 성공 동기화 + 5분 이내 목표; 권한 철회는 온라인 재검증 또는 fail-closed.
+최초/증분/삭제/권한 철회, 중복 재실행, 부분 실패 후 cursor 재개, stale revision 노출, 백업 복구 및 인덱스 재생성 확인. pgvector 성능/품질이 부족하면 다른 Vector 구현체 및 embedding/chunk/search profile을 비교·개선한다. D-047 벡터 검색 요구를 제외하지 않는다.
 **G3:** 검색 품질과 최신성/권한/복구 목표 충족. 지표가 기준 미만이면 chunk, analyzer, 검색 방식 수정 후 동일 평가 세트 재검증.
 
 ## P4 — 경험 축적
@@ -74,3 +74,6 @@ G1 시작 전: GCP VM 및 사내 PC OS/드라이버, 회사 외부 접속 도메
 
 ## 범용 Agent 기준선 보완
 P1은 단순 추론·접수만 검증하며 기존 Gate 순서를 유지한다. P2 읽기/영속화 기반 확보 이후 범용 Agent Runtime을 실제 Windows Server/Ollama에서 비교하는 G-AGENT 후보, P6에서 범용 실행·파일→승인된 메일을 통합 검증하는 수용 조건은 [확장 검증](EXTENSION_TESTS.md)에 정의한다. 사례별 API/Plugin/Workflow 구현으로 범용성을 통과할 수 없다. 실장비/업무/승인 PoC는 NOT_RUN.
+
+## 전사 지식 품질 확장
+[Knowledge Delivery](KNOWLEDGE_DELIVERY.md)의 K1~K8 (NOT_RUN)은 G2/G3/G4 및 DOD-KNOWLEDGE를 구체화한다. 기존 G3 표본/지표는 축소하지 않으며 IT 및 상이 부서·공통/교차 권한 질의, 검색/답변 품질, 실제 벡터 index와 데이터 lifecycle을 실증한다. 근거 없는 확정 응답/권한 누출 등 치명적 실패는 전체 평균으로 상쇄하지 않는다.

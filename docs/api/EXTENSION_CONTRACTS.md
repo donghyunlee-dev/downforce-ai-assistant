@@ -74,3 +74,17 @@ Command에는 workspaceId, commandId, runId/taskId, sequence, schemaVersion 및 
 | GET /api/v1/artifacts/{id} | 검증된 메타데이터 및 revision |
 | GET /api/v1/artifacts/{id}/content | 인가된 파일 다운로드/미리보기; 불가 파일명·MIME 검사 |
 파일을 직접 만들어야 하는 업무마다 전용 API 생성 금지. 파생 artifact를 다른 단계에 전달할 때 task owner, revision, hash와 목적 권한 검증. 외부 전송 draft는 artifactId/hash, 수신자, 본문·정책 버전을 승인과 결합; 재검증 후 발송하고 원격 결과 불명은 UNKNOWN. [Runtime](../execution/AGENT_RUNTIME.md).
+
+## 전사 Knowledge API 후보 (D-048)
+| Method | Path | 목적 |
+|---|---|---|
+| GET/POST | /api/v1/knowledge/spaces | 인가 범위 지식 공간 조회/승인된 관리 등록 |
+| GET/POST | /api/v1/knowledge/taxonomies | 소유 scope 분류/버전 등록 |
+| GET/POST | /api/v1/knowledge/document-types | 문서 유형/schema/profile version 관리 |
+| GET/POST | /api/v1/knowledge/sources | 인가된 원천 등록·상태 조회 |
+| POST | /api/v1/knowledge/sources/{sourceId}/sync-jobs | 승인된 수집 요청(202+jobId) |
+| GET | /api/v1/knowledge/ingestion-jobs/{jobId} | 수집·검토·색인 상태 |
+| POST | /api/v1/knowledge/revisions/{revisionId}/review | 권한 내 승인/반려/회수 |
+| POST | /api/v1/knowledge/search | 인가된 질의·필터·asOf, evidence refs/trace 반환 |
+| POST | /api/v1/knowledge/evaluations | 승인된 평가 실행(202+runId) |
+경로는 논의용이며 기존 Conversation 질문/응답 API는 유지하고 내부 공통 KnowledgeQueryPort를 사용한다. token/owner/org/space/ACL은 서버 확정. scope/filter는 권한을 좁힐 수만 있다. 검색/응답에는 인가된 citation/상태/기준 시점, 관리자 API에는 review/권한 version·멱등성·감사를 적용한다. [Retrieval](../data/KNOWLEDGE_RETRIEVAL.md).
