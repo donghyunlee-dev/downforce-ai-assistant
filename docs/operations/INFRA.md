@@ -109,3 +109,6 @@ D-053 [Tool SDK](../ui/MULTI_WINDOW_TOOLS.md) 및 [실측 Gate](../delivery/MULT
 
 ## 단일 서버 및 외부 중계 Go/No-Go
 [위험 검토 R-06/R-11](../delivery/CRITICAL_FEASIBILITY_REVIEW.md), F0/F3/F5의 실제 Windows Server/Hyper-V 환경과 GCP BFF/TLS 종료/로그·trace·cache/remote frame·첨부/음성 데이터 이동 승인 및 부정 시험, 장애/restart·backup/restore와 RTO/RPO 합의가 필요하다. 단일 PC/회선은 SPOF이며 자동 failover를 보장하지 않는다.
+
+## D-059 적용 — 운영 용량 검토 분리
+D-059(확정): 기능 구현 가능성은 한 명의 실제 사용자가 구상된 업무를 완수할 수 있는지로 판단한다. 동시 접속 인원, GPU/CPU/RAM/스토리지 용량, 처리량, 응답/작업 속도, SLO 및 서버 확장비는 별도 운영 용량 검토로 이관하며 기능 Go/No-Go·개발 성공/실패 판정에서 제외한다. 기존 5인 운영 목표(D-006) 및 구성·측정 계획의 이력은 보존하되 현 기능 Gate의 통과 조건으로 사용하지 않는다. 모델 및 Runtime의 기능적 판단·도구 실행·결과 정확성, 호환 가능한 환경에서의 실제 동작, 권한/부서별 격리(순차 테스트 계정으로도 검증), 오류/복구/승인, 전사 확장 가능한 데이터 구조와 전체 확정 UI 등은 유지한다. 본 문서의 GPU/서버/VM 및 다중 접속 성능 가설·측정은 후속 운영 환경 결정용이며 능력 평가의 실패 근거로 사용하지 않는다.

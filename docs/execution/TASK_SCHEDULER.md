@@ -59,3 +59,6 @@ Task Scheduler가 Execution Queue/자원 admission을 소유하고 [Sandbox Mana
 
 ## 처리량과 응답성 반증 (D-057 후보)
 [비판적 검토 R-02/F5](../delivery/CRITICAL_FEASIBILITY_REVIEW.md): 5명 접수는 5명 응답성 달성이 아니다. 지속 backlog 증가·starvation·장기 Agent와 interactive workload의 실제 GPU service demand/queue/대기, Core/Ollama 이중 queue, timeout 및 실제 lease/slot release 검증. 자원 부족 시 기존 수용 범위를 낮추지 않고 배치/장비 대안을 승인받는다.
+
+## D-059 적용 — 1인 작업 제어 기능
+D-059(확정): 기능 구현 가능성은 한 명의 실제 사용자가 구상된 업무를 완수할 수 있는지로 판단한다. 동시 접속 인원, GPU/CPU/RAM/스토리지 용량, 처리량, 응답/작업 속도, SLO 및 서버 확장비는 별도 운영 용량 검토로 이관하며 기능 Go/No-Go·개발 성공/실패 판정에서 제외한다. 기존 5인 운영 목표(D-006) 및 구성·측정 계획의 이력은 보존하되 현 기능 Gate의 통과 조건으로 사용하지 않는다. 모델 및 Runtime의 기능적 판단·도구 실행·결과 정확성, 호환 가능한 환경에서의 실제 동작, 권한/부서별 격리(순차 테스트 계정으로도 검증), 오류/복구/승인, 전사 확장 가능한 데이터 구조와 전체 확정 UI 등은 유지한다. 사용자 한 명의 복수 업무·창과 Task 상태/안전한 취소·복귀·멱등 및 독립 결과를 우선 검증한다. 동시에 처리할 필요는 없으며 용량/스케줄 성능은 후속 운영 검토.

@@ -21,3 +21,7 @@
 
 ## 비판적 기술·운영 검증
 - [실패 우선 위험 검토](delivery/CRITICAL_FEASIBILITY_REVIEW.md) · [Go/No-Go 실증 Gate](delivery/FEASIBILITY_GATES.md) · [검증 흐름](architecture/FEASIBILITY_GATES.drawio)
+
+## 기능 개발 성공 기준 (D-059)
+D-059(확정): 기능 구현 가능성은 한 명의 실제 사용자가 구상된 업무를 완수할 수 있는지로 판단한다. 동시 접속 인원, GPU/CPU/RAM/스토리지 용량, 처리량, 응답/작업 속도, SLO 및 서버 확장비는 별도 운영 용량 검토로 이관하며 기능 Go/No-Go·개발 성공/실패 판정에서 제외한다. 기존 5인 운영 목표(D-006) 및 구성·측정 계획의 이력은 보존하되 현 기능 Gate의 통과 조건으로 사용하지 않는다. 모델 및 Runtime의 기능적 판단·도구 실행·결과 정확성, 호환 가능한 환경에서의 실제 동작, 권한/부서별 격리(순차 테스트 계정으로도 검증), 오류/복구/승인, 전사 확장 가능한 데이터 구조와 전체 확정 UI 등은 유지한다.
+[현재 위험 검토](delivery/CRITICAL_FEASIBILITY_REVIEW.md) · [1인 기능 Gate](delivery/FEASIBILITY_GATES.md)
