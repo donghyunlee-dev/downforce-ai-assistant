@@ -94,3 +94,6 @@ Job 상태: PROPOSED → AWAITING_APPROVAL → QUEUED → RUNNING → SUCCEEDED/
 
 ## Knowledge API 연계
 기존 대화 API가 [지식 검색 파이프라인](../data/KNOWLEDGE_RETRIEVAL.md)을 이용한다. 독립 검색/카탈로그/수집/평가 API 후보는 [확장 계약](EXTENSION_CONTRACTS.md) 참조. 사용자 및 Agent는 동일 ACL/근거 반환 계약을 사용한다.
+
+## 지속형 대화 API 후보 (D-050)
+기존 conversation/run 및 SSE API 호환을 검토하면서 사용자는 default Assistant Channel에 Turn을 접수하고 내부 Conversation Manager가 분류·생성한다. 새 API는 채팅방 생성 강제를 제거하되 기존 다중 Conversation 접근을 보존한다. [확장 계약](EXTENSION_CONTRACTS.md), [대화 구조](../ai/CONTINUOUS_CONVERSATION.md).

@@ -48,3 +48,6 @@ UI Command의 의미·전달·결과 계약은 [UI Command 계약](../api/EXTENS
 
 ## 범용 업무 결과 창
 UI Tool Registry는 화면 표시와 상호작용용이며 범용 Agent가 파일을 생성할 수 있는지와 독립적이다. 승인된 실제 artifact가 있으면 기존 파일/Document/Spreadsheet 등 Viewer를 사용하고 미지원 Viewer는 인가된 다운로드와 제한 안내를 제공한다. 사용자 요구가 새로운 지속 UI 기능이면 UI-012를 적용. 임시 script 실행 자체를 브라우저 JS/HTML 또는 Plugin 활성화로 처리하지 않는다.
+
+## 지속형 대화 UX — D-050 후보
+[Continuous Conversation](../ai/CONTINUOUS_CONVERSATION.md)에 따라 기본 Command Bar/음성으로 사용자가 새 대화방을 직접 만들지 않고 질문을 계속하는 경험을 검토한다. 내부 Conversation Manager가 Topic/Thread를 자동 선택·생성한다. Conversation Tool은 전체 timeline/주제 검색·선택·정정·명시 신규/재개, 출처 및 origin Task의 상태 표시를 지원하는 후보. 독립 Window/Virtual Desktop과 기존 12개 UI 요구 그대로 유지. 늦은 백그라운드 결과는 원래 Topic/Task에 표시하고 사용자의 화면 포커스를 탈취하지 않는다.

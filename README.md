@@ -19,3 +19,6 @@ IT팀의 업무를 이해하고 팀원처럼 협업하며, 사람의 승인 아�
 
 ## 전사 지식 플랫폼
 질문에 대한 근거 있는 정확한 답변은 필수 성공 조건이다. IT팀에서 시작하더라도 전사·다부서 지식 공간/분류/벡터 확장을 초기 논리 설계에 반영한다. [Knowledge Architecture](docs/data/KNOWLEDGE_ARCHITECTURE.md) · [개발/품질 인수](docs/delivery/KNOWLEDGE_DELIVERY.md).
+
+## 지속형 대화 설계 후보
+한 명의 AI 비서와 계속 대화하는 경험을 위해 내부 Topic/Conversation/Task 분리와 Context·Memory를 검토한다. [Continuous Conversation](docs/ai/CONTINUOUS_CONVERSATION.md).

@@ -60,3 +60,6 @@ plugin/task/execution/approval feature의 Port로 Hermes Adapter, capability loo
 
 ## 전사 Knowledge 개발 경계 — D-048 후보
 Knowledge Service 내부 catalog, source, ingestion, knowledge, retrieval, evaluation, memory, authorization feature로 논리 분리; 기존 feature 구조를 활용하며 Core를 부서별 복제하지 않는다. SourceConnectorPort/ParserPort/EmbeddingPort/VectorSearchPort/LexicalSearchPort/StructuredSourcePort/KnowledgeQueryPort 및 versioned schema/profile, PostgreSQL migration/RLS 및 outbox 후보. 상세 [전사 데이터 설계](../docs/data/KNOWLEDGE_DATABASE.md) 및 [작업 분해](../docs/delivery/KNOWLEDGE_DELIVERY.md). 실제 코드/DDL 구현은 승인·TDD 후.
+
+## Continuous Conversation feature — D-050 후보
+기존 conversation/task/knowledge/memory feature를 확장하고 Channel/Topic/Thread/Turn/Part·ordered events, TopicRoutingPort/ContextComposer/PrivateRecallPort/SummaryJob, task origin mapping과 ACL repository로 분리한다. PostgreSQL DDL/이벤트 idempotency/summary CAS 및 test-first 구현은 승인 후. [DB](../docs/data/CONVERSATION_DATA_MODEL.md) 및 [개발 작업](../docs/delivery/CONVERSATION_DELIVERY.md).

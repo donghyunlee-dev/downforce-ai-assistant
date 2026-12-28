@@ -53,6 +53,8 @@
 | D-047 | CONFIRMED | 지식 기반 정확한 답변을 제품 핵심 성공·실패 기준으로 설정. 벡터 검색 기반, 전사 확장형 공통 조직/부서/Space·부서별 분류 및 데이터 유형 확장, IT팀 우선 적용은 범위 축소 아님, 신규 부서 온보딩에 IT 하드코딩 금지. 전문 DB 설계 및 품질 인수 필수 | 12-28 사용자 요구 및 문서 보강 요청 / [Knowledge](../data/KNOWLEDGE_ARCHITECTURE.md) |
 | D-048 | PROPOSED | 전사 taxonomy/type/schema/profile, 3NF 정본·tenant 복합 FK·revision/chunk/embedding·entity/fact/relation·ACL 및 hybrid retrieval, PostgreSQL+pgvector 우선 후보, pipeline/quality gates K1~K8·IT 및 후속 부서 실증 | 12-28 상세 설계 후보 / [DB](../data/KNOWLEDGE_DATABASE.md), [Delivery](../delivery/KNOWLEDGE_DELIVERY.md) |
 | D-049 | OPEN | DB/Vector/Lexical 엔진 버전·Embedding 모델/dimension/metric·RLS/partition/ANN·검색 프로필 및 실측 SLA, 실제 분류/원천·개별 권한/보존·2차 적용 부서·평가 데이터, 관리 UI·기술 채택/구현 승인 | 12-28 검증 전 |
+| D-050 | PROPOSED | 사용자별 단일 지속 AI 비서 Channel/Command Bar, 내부 Topic·Conversation·Turn/Part 자동 라우팅/복원/정정, 독립 Task 및 비동기 결과 귀속, Context budget·summary·private memory lineage 및 DB·API·품질 시험. 문서화만 승인, 기존 다중 대화·UI/업무/지식·승인 유지 | 12-28 사용자 기술 검토 및 설계 보강 요청 / [Conversation](../ai/CONTINUOUS_CONVERSATION.md) |
+| D-051 | OPEN | 자동 분류 threshold/모델/profile, Context·summary 예산, 개인 기억 허용 scope/동의/보존·삭제, voice/multi-device 세부 UX 및 성능 수치, PostgreSQL 구현·실장비 평가 및 기술 채택 | 12-28 미검증; D-050 및 기존 후보와 연계 |
 
 D-012 세부 목표(실제 작업과 복수 검색 창의 실시간 표시 및 결과 문서화)는 [Tool 설계](../ui/TOOLS.md)에 보완하였다. D-019 상세 후보 및 자원 추정은 실측 미완료이며 D-025/D-026의 기술·성능 결정은 OPEN을 유지한다. 기존 SSH 역방향 터널을 변경하는 결정은 없으며 Outbound WSS는 확장 후보이다.
 

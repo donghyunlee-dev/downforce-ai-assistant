@@ -89,3 +89,6 @@ Main AI Assistant가 사용자 요청 접수/계획/분배/보고를 담당하�
 
 ## 전사 지식 플랫폼 — D-047 필수 요구
 질문에 정확한 근거를 제공하는 검색 기반을 업무 실행의 핵심 선행 품질로 둔다. [Knowledge Platform](../data/KNOWLEDGE_ARCHITECTURE.md) · [구성도](KNOWLEDGE_PLATFORM.drawio) · [논리 ERD](KNOWLEDGE_ERD.drawio). 기존 Core 내부의 Knowledge Service, 다부서/공통 Space·taxonomy·DB/Vector/keyword/정형 API 및 Query Orchestrator를 공통 Port로 연계한다. IT-only schema나 Agent별 Vector DB를 기본값으로 하지 않는다.
+
+## 지속형 대화 관리 (D-050 후보)
+Conversation Manager 내 Topic Router/Context Composer/Summarizer 및 Timeline Projection 경계, 단일 사용자 Channel과 여러 독립 Thread/Task를 연결한다. 제품 Core의 대화/권한/스케줄러/Knowledge Port 정본 유지. [상세](../ai/CONTINUOUS_CONVERSATION.md), [구성도](CONTINUOUS_CONVERSATION.drawio), [ERD](CONVERSATION_ERD.drawio).

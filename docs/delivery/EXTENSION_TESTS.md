@@ -102,3 +102,6 @@ PoC는 실제 서비스/격리 환경에서 검증한다. 테스트 외 Mock, �
 | G-SANDBOX-ARTIFACT | 임시 코드 실행 결과의 실제 형식·내용·hash 및 새 Task 참조 인가 검사; Sandbox 제거 후 다운로드 가능, 임의 파일/경로/악성 파일 공개 0 |
 | G-SANDBOX-SECURITY | 제한 quota·비신뢰 코드, network allowlist/broker 및 정책 철회·승인 대기·고위험 격리 검증, 실패 시 실행 차단 |
 기존 [DoD](DEFINITION_OF_DONE.md) 및 G-AGENT과 통합하고 성능 수치 및 기술 채택은 별도 승인한다.
+
+## 지속형 대화 확장 검증 — D-050 후보
+[Conversation Delivery](CONVERSATION_DELIVERY.md) G-CONV-CHANNEL/ROUTE/CONTEXT/MEMORY/ASYNC/RECONNECT/SECURITY/UX/PERF로 자동 분리/복원/정정, Context budget, private memory, 비동기 결과·다기기, 권한 및 품질 실증을 수행한다. 기존 G-AGENT/G5-UI/G6/K-Gate 유지. 전부 NOT_RUN, 후보 채택·구현 별도 승인.

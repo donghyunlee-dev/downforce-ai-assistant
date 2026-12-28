@@ -88,3 +88,17 @@ Command에는 workspaceId, commandId, runId/taskId, sequence, schemaVersion 및 
 | POST | /api/v1/knowledge/search | 인가된 질의·필터·asOf, evidence refs/trace 반환 |
 | POST | /api/v1/knowledge/evaluations | 승인된 평가 실행(202+runId) |
 경로는 논의용이며 기존 Conversation 질문/응답 API는 유지하고 내부 공통 KnowledgeQueryPort를 사용한다. token/owner/org/space/ACL은 서버 확정. scope/filter는 권한을 좁힐 수만 있다. 검색/응답에는 인가된 citation/상태/기준 시점, 관리자 API에는 review/권한 version·멱등성·감사를 적용한다. [Retrieval](../data/KNOWLEDGE_RETRIEVAL.md).
+
+## 지속형 Conversation API 및 event 후보 — D-050
+| Method | Path | 의미 |
+|---|---|---|
+| GET | /api/v1/assistant/channel | 동일 사용자 default channel, 권한 내 상태/커서 |
+| POST | /api/v1/assistant/channel/turns | 입력/선택 context/reply-to 및 idempotency, 202+turnId·acceptedSequence; 기존 대화방 생성 없이 접수 |
+| GET | /api/v1/assistant/channel/events | 인가된 timeline paging/reconnect cursor |
+| GET | /api/v1/assistant/channel/topics | 자신의 topic 목록/검색, 필터 scope |
+| GET | /api/v1/assistant/channel/topics/{topicId}/conversations | 선택 topic 이력/Thread 상태 |
+| POST | /api/v1/assistant/channel/turns/{turnId}/routing-corrections | 명시 Part/Thread 정정 및 expected version; 실행·승인 변경 금지 |
+| GET | /api/v1/assistant/memories | 자신에게 허용된 개인 기억 목록/근거/관리 상태 |
+| PATCH | /api/v1/assistant/memory-preferences | 승인된 정책 범위의 자동 기억 일시정지/재개 후보 |
+| GET/PATCH/DELETE | /api/v1/assistant/memories/{memoryId} | 사용자 권한 내 조회/정정/회수, 보존 사유·비동기 purge 상태 별도 |
+입력 후보: clientRequestId/confirmedText/inputMode/replyToMessageId/explicitThreadRef/taskRef/workspaceRef/allowed selection refs. org/owner/scope는 서버 인증, 요청 ID가 권한 증표 아님. 기존 Idempotency-Key 및 Problem Detail를 유지하고 재시도 payload 불일치는 conflict. 응답 상태 ROUTING/CLARIFICATION_REQUIRED/ROUTED/WAITING_TASK/ANSWERED/PARTIAL/...; G-CONV tests에 연결한다. Events TURN_ACCEPTED/TOPIC_ROUTED/ROUTING_CLARIFICATION/MESSAGE_DELTA/MESSAGE_FINAL/TASK_PROGRESS/APPROVAL_REQUIRED/TASK_RESULT/ERROR/ROUTING_CORRECTED 후보. 공통 payload: channelId/sequence/eventId/turnId/partId/conversationId/topicId/taskId/runId 중 해당 ref, causal origin/revision/occurredAt/state. partial token은 final commit과 구분. 사용자 timeline에 복합 요청 원문 1회·비동기 결과는 원래 업무 귀속, SSE replay/epoch gap snapshot 복원 및 인가 검증. [DB/event](../data/CONVERSATION_DATA_MODEL.md).

@@ -25,3 +25,6 @@ Agent가 생성한 모든 코드를 비신뢰 실행으로 분류한다. 단순 
 
 ## 전사 지식 검색 보안 (D-047/D-048)
 [DB 설계](../data/KNOWLEDGE_DATABASE.md) org-composite FK, space grants/deny·source ACL 교집합, tenant/space/RLS 후보, vector·keyword·정형 조회 전 filter 및 context/evidence 전달 전 재인가를 준수한다. 부서 분류/metadata 태그는 권한 경계가 아니다. RLS가 외부 Lucene/캐시를 보호하지 않는 점 및 필터 후 score/count/snippet 누출·stale generation, revoke/cache/파생 경험 무효화를 K2/K4/K5에서 검증한다. 임의 DB 직접 query/Agent 권한 상승 금지.
+
+## 지속형 대화·개인 기억 경계 — D-050 후보
+[대화 DB](../data/CONVERSATION_DATA_MODEL.md) 및 [Memory](../ai/CONVERSATION_CONTEXT.md)의 private owner/org/channel/scope 및 원천 ACL 교집합, same-channel FK, 인가된 private search/projection/summary·context 및 event subscribe를 검사한다. 명시 ref·topic route·사용자 정정으로 scope 확대 금지, 권한 회수·삭제의 모든 derived summary/vector/cache/manifest/experience recall 차단·정리, 발송/실행 승인 재검증. 개인/공용 memory 자동화·보존/동의는 D-051 검토 전 활성화 금지. 실제 출처·사용자 원문/비밀을 일반 로그 또는 공용 index에 노출하지 않는다.

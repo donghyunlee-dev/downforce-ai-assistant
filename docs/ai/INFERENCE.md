@@ -22,3 +22,6 @@ AI의 정체성·기억·업무 상태는 모델과 분리하여 교체 가능�
 
 ## Hermes 일반 업무 호환성 검증
 Hermes 공식 [Quickstart](https://hermesagent.com/docs/getting-started/quickstart) 및 [Provider](https://hermesagent.com/docs/integrations/providers) 문서는 Tool 사용 시 최소 64,000 context tokens를 요구한다. P1 일반 대화의 4K/8K/16K 실험과 다르며 Ollama의 실제 context를 검증한다. 5080 16GB에서 64K KV cache/weight/runtime 메모리 및 throughput을 기록해 실제 업무 완료률과 함께 엔진 채택 여부를 판단한다. 무리하게 context 제한을 우회하거나 외부 모델로 fallback하지 않는다. Hermes 불충족 시 동일 Core의 자체 Agent Runtime 후보를 비교. [Runtime](../execution/AGENT_RUNTIME.md).
+
+## 주제별 Context 구성 — D-050 후보
+[Context Composer](CONVERSATION_CONTEXT.md)의 per-turn context manifest/cutoff 및 관련 thread/summary/memory/evidence만 선택하고 output/system/tool token reserve를 보존한다. 단일 지속 화면을 무한 context/LLM 세션과 동일시하지 않는다. Topic routing과 background summary/embedding job도 자원 Queue/예산을 사용하고 사용자 응답 지연·성능·16GB VRAM 검증. 실제 effective context 및 64GB RAM 참조 환경은 D-046/기존 실측 기준 유지.

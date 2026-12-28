@@ -38,3 +38,6 @@ Semantic/Episodic/Procedural/Organizational/Working Memory와 결합한다. AI�
 
 ## 부서별 성장 지식
 [전사 분류/Space](../data/KNOWLEDGE_TAXONOMY.md)와 [DB](../data/KNOWLEDGE_DATABASE.md)의 동일 권한·type·revision·evidence 모델에 공식 지식 및 승인된 경험을 연계한다. 원본 대화/실행 history를 그대로 조직 벡터 색인에 적재하지 않는다. 경험 승격의 scope/근거·검증 리뷰와 검색 품질 평가 [K7](../delivery/KNOWLEDGE_DELIVERY.md) 적용.
+
+## 지속 대화 기억 — D-050 후보
+[Conversation Context](CONVERSATION_CONTEXT.md)의 raw/segment/rolling summary·working context·personal/decision memory·검증 경험 구분 및 watermark/원문 provenance·retention/회수·token 예산을 적용한다. 사용자 개인 원문·요약 및 private recall index를 공용 지식 색인으로 자동 승격 금지. 개인 기억 자동화 정책·동의/제어는 미결, 기존 승인·K7 유지.

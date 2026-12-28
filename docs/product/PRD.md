@@ -88,3 +88,11 @@ F09 및 기존 Workspace 정의는 [Desktop Shell](../ui/DESKTOP_SHELL.md)의 12
 | K-F03 | 질의 라우팅, 정확/의미/정형 retrieval, ACL, 근거 검증·정확한 답변 또는 명시적 부족 | K5/K6 |
 | K-F04 | 검증된 경험 성장·권한 회수, 평가·관제/복구, 부서 추가 실증 | K7/K8 |
 모든 필수 요구는 [지식 개발·인수 기준](../delivery/KNOWLEDGE_DELIVERY.md)에 연결되며 기존 제품 기능을 축소하지 않는다. 기술 구현체와 수치는 검증/승인 대상.
+
+## 지속형 대화 상세 후보 — D-050
+| ID | 기능 후보 | 수용 검증 |
+|---|---|---|
+| C-F01 | 단일 사용자 대화 입력/기본 timeline과 내부 자동 Topic/Conversation, 새 주제·이전 주제 복원 및 사용자 정정 | G-CONV-CHANNEL/ROUTE/UX |
+| C-F02 | context budget, summary/개인 기억, 공식 지식 근거 및 권한 분리 | G-CONV-CONTEXT/MEMORY/SECURITY |
+| C-F03 | 복합 입력 분해, 독립 Task 및 늦은 결과 귀속, 재접속/복수 기기/복구 | G-CONV-ASYNC/RECONNECT/PERF |
+[상세](../ai/CONTINUOUS_CONVERSATION.md) 및 [검증](../delivery/CONVERSATION_DELIVERY.md). 기존 UI-001~012·D-006/D-042/D-047 유지. 제품 채택/구현 승인 전 설계 후보.

@@ -53,3 +53,6 @@ modules/plugins는 Plugin Registry 조회·상태·승인 연계·버전 고정 
 
 ## 범용 업무 결과 표현
 tasks/approvals/workspace/tools를 재사용하고 authorized artifact 참조를 통해 결과·검증 상태·다운로드를 제공한다. 각 업무마다 전용 UI/Plugin을 생성하도록 강제하지 않는다. Viewer는 선택적 결과 표현이며 UI-012의 지속 기능 확장 요구는 유지한다. Hermes 내부 API에 브라우저가 직접 접근하지 않는다.
+
+## 지속 대화 UI — D-050 후보
+Command Bar의 기본 Channel 접수, Conversation Tool의 전체 timeline·topic 검색/선택/정정 및 reply-to, SSE ordered event/reconnect와 late task 결과 origin 표시. 화면 focus/Workspace 상태는 thread routing과 독립. TanStack Query 서버 상태와 Zustand UI 상태 경계 유지. [대화 설계](../docs/ai/CONTINUOUS_CONVERSATION.md).

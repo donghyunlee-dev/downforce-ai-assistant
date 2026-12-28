@@ -60,3 +60,6 @@ Downforce AI Assistant는 챗봇에 기능 목록을 추가하는 프로젝트�
 
 ## 지식 응답 필수 인수 강화 — D-047
 DOD-KNOWLEDGE는 [전사 Knowledge Delivery](KNOWLEDGE_DELIVERY.md) K1~K8의 실증, 두 번째 상이한 부서의 설정 기반 온보딩(Core schema/code 변경 0), 실제 Vector 검색·권한·정형 정확성·근거 있는 답변 및 불확실성 판정, 교차 부서/공통 지식 평가를 포함한다. 업무 실행/UI가 PASS여도 지식 품질이 실패하면 프로젝트 완료가 아니다. 단계별 목표 수치는 검증 후 팀장 승인하며 미승인/NOT_RUN을 인수 PASS로 변경하지 않는다.
+
+## 지속형 대화 인수 연계 후보 — D-050
+채택 시 [G-CONV 계열](CONVERSATION_DELIVERY.md)을 DOD-MULTI/DOD-KNOWLEDGE/DOD-UX에 추가 추적하여 단일 입력 화면뿐 아니라 실제 Topic/Thread 분리·복원·정정, memory provenance/권한, 원래 Task 결과 귀속 및 재접속 증거를 확인한다. 현재 PROPOSED이므로 기존 확정 범위는 그대로 유지하며 후보를 PASS로 간주하지 않는다.

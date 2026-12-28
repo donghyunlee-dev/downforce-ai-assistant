@@ -47,3 +47,6 @@ PostgreSQL 관계 모델 + pgvector 우선 후보, Lucene BM25/Nori와 PostgreSQ
 - [기존 Data 모델](DATA_KNOWLEDGE.md), [Memory](../ai/MEMORY.md), [승인](../security/APPROVAL.md)
 
 공통 schema 및 정책 계약이 여러 팀에서 재사용되는지 두 번째 합성 부서 온보딩 시험으로 입증할 때까지 완료 처리 금지. 부서별 운영 데이터·접근권한·분류 정책은 해당 책임자의 승인을 받아 비공개 환경에 등록한다. 분류·검색이 실패해도 임의 접근, 정확한 숫자의 추측, 출처 없는 답변, 근거 없는 경험 승격을 하지 않는다.
+
+## 대화 Recall과 전사 Knowledge 경계
+D-050 후보인 [지속 대화](../ai/CONTINUOUS_CONVERSATION.md)는 동일 Knowledge Query Port를 사용한다. 개인 대화/요약/기억과 공식 문서·검증 경험 corpus를 별도 ACL/lineage/검색 경계에서 재구성한다. Topic은 전사 taxonomy 및 Space와 동일하지 않으며 질의 routing의 보조 신호이다. 공식/실시간 근거 우선 및 D-047/K1~K8 유지.

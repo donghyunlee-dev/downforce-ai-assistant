@@ -37,3 +37,6 @@ Persona/행동 원칙·승인 정책은 공통이며 공식 지식과 검증 경
 
 ## 멀티 부서 지식 격리
 [전사 Knowledge Space](../data/KNOWLEDGE_ARCHITECTURE.md)의 org/department/space/grant/source ACL을 사용자 접근과 분리하고 검색 시 함께 검증한다. 부서 단위 카테고리 및 공유 공통 공간, project grant를 설정으로 확장하되 다른 팀의 지식 또는 존재 정보가 노출되지 않도록 K2/G3 부정 테스트를 실시한다.
+
+## 기본 Assistant Channel과 독립 Thread — D-050 후보
+기존 user/session/conversation 관계를 [대화 데이터 모델](../data/CONVERSATION_DATA_MODEL.md)의 organization+owner+assistant Channel과 로그인 Session의 독립 수명으로 구체화한다. 하나의 Channel에 Topic/Conversation/Turn/Part 및 복수 Task를 연결하며 same-channel FK/ACL·기기별 선택과 ordered event/idempotency를 검증한다. 다기기 또는 로그아웃 후 P2+ 복원, 타 사용자 완전 분리, 주제 전환·결과의 원래 Task 귀속을 유지한다.

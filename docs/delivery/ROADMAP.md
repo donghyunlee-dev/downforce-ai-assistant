@@ -61,3 +61,6 @@ P1 구현 승인 전: 실제 장비/OS/JDK/Boot/Node/모델 tag와 네트워크,
 
 ## 지식 플랫폼 우선 작업 — D-047
 [지식 작업 분해 및 K1~K8 Gate](KNOWLEDGE_DELIVERY.md)를 기존 P2~P4/G2~G4에 연결한다. P1 인프라 뒤 P2 Catalog/DB/Source, P3 Pipeline/Index/Retrieval/품질 검증, P4 승인 경험/성장, 운영 및 통합을 순차 진행한다. 전체 제품의 확정 요구를 축소하지 않고 정확한 지식 응답 품질을 본격 업무 실행/최종 인수의 필수 근거로 삼는다.
+
+## 지속 대화 개발 작업 — D-050 후보
+[Conversation Delivery](CONVERSATION_DELIVERY.md)의 C-CHANNEL/ROUTE/CONTEXT/RECALL/SUMMARY/MEMORY/ASYNC/UX/QUALITY 및 G-CONV 계열을 P1 최소 접수, P2 지속 저장/라우팅, P3 인가 검색/복원, P4 메모리, P5 UI/음성, P6 업무·승인 연동에 조율한다. 기존 P1~P6 및 K1~K8·G-AGENT 유지, 전부 NOT_RUN.

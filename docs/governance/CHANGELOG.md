@@ -52,3 +52,8 @@
 - D-047 확정 요구, D-048 설계 후보, D-049 미결 등록. D-017의 벡터 검색 선택 사항을 대체하고 기존 Knowledge Service/정형 API·공식 지식/경험/원본 분리·P1~P6 승인 경계를 유지한다.
 - [아키텍처](../data/KNOWLEDGE_ARCHITECTURE.md), [카탈로그](../data/KNOWLEDGE_TAXONOMY.md), [DB](../data/KNOWLEDGE_DATABASE.md), [수집](../data/KNOWLEDGE_INGESTION.md), [검색](../data/KNOWLEDGE_RETRIEVAL.md), [개발·품질](../delivery/KNOWLEDGE_DELIVERY.md) 및 2개 draw.io. IT 상세 도메인과 추가 부서 설정 예시, 조직/Space/ACL/버전/분류·typed facts/relations·Chunk/Embedding 및 인덱스, 실제 답변 평가/성장/확장 인수 기준을 보강.
 - 기존 BRD/PRD/DoD/검증·로드맵/데이터·Memory/Architecture/보안·API/Backend/Infra·GitHub 계약과 문서 인덱스 정합성 갱신. 구현/설치/실데이터 변경 없음. 모든 K-Gate NOT_RUN.
+
+## 2026-12-28 — 지속형 AI 비서 대화 상세 설계
+- D-050 PROPOSED 및 D-051 OPEN 등록. [대화 아키텍처](../ai/CONTINUOUS_CONVERSATION.md), [Context·Memory](../ai/CONVERSATION_CONTEXT.md), [DB](../data/CONVERSATION_DATA_MODEL.md), [개발·품질](../delivery/CONVERSATION_DELIVERY.md), 2개 draw.io와 기존 UI/세션/Runtime/Scheduler/Knowledge/Memory/보안/API/개발·검증·DoD 연결.
+- 단일 사용자 timeline과 내부 Topic/Thread/Turn/Part/Task/Run 수명 분리, 자동 분류/복합 의도/이전 주제·사용자 정정, 안전한 context budget/요약/watermark·private 기억과 공용 지식 경계, 비동기 결과 원래 업무 귀속 및 복수 기기 재접속.
+- 기존 D-006/D-011/D-042/D-047 및 P1~P6 유지. 문서 보강 완료, 구현/기술 확정·실환경 시험 미진행/NOT_RUN.

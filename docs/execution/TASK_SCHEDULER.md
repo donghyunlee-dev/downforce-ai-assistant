@@ -53,3 +53,6 @@
 
 ## Sandbox 실행 환경 할당 — D-046 후보
 Task Scheduler가 Execution Queue/자원 admission을 소유하고 [Sandbox Manager](SANDBOX_MANAGER.md)는 lease 기반 환경 생성·준비·할당·회수만 담당한다. 사용자 로그인마다 생성하지 않고 실제 실행 Task에만 할당한다. cached image / pre-created / pre-started Warm Pool의 준비 지연과 자원비용을 비교한다. 5인 접수와 활성 Sandbox/추론 슬롯 수는 독립이며 Pool 고갈 시 bounded queue, 공정성/aging/timeout을 적용한다. 기존 Task 상태 및 실제 종료 확인 규칙 유지.
+
+## 다중 주제 및 background memory workload — D-050 후보
+[지속 대화](../ai/CONTINUOUS_CONVERSATION.md) Turn·Part/Thread origin을 Task/Run에 고정 연결한다. Topic 전환은 실행 취소/재시도 아님. 지연 결과는 원래 task/turn event로 반환한다. Topic routing·요약·private embedding/recall도 inference/CPU 자원 budget 또는 background queue에서 제한해 interactive 질문의 공정성/latency를 검증한다.

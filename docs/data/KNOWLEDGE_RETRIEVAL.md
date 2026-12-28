@@ -49,3 +49,6 @@ Cache 키는 organization/principal/권한 version/source generation/query model
 
 ## 품질 기준
 검색과 생성의 실패를 분리한다. Recall@K, nDCG/MRR, context precision/claim coverage, fact accuracy, citation validity, grounded answer accuracy, unanswerable abstention, cross-tenant/space leakage, freshness 및 latency를 계산한다. 질문이 답변 가능한 경우 무조건 abstain하면 실패로 처리. 충분한 근거도 없는데 답을 만들면 실패. 상세 [인수 및 개발 작업](../delivery/KNOWLEDGE_DELIVERY.md) 참조. 데이터의 종류/팀별 평가를 별도로 보고한다. 모델/검색 프로필/색인 변경은 기존 평가 세트 재실행 후 승인받는다.
+
+## 이전 대화의 맥락 연계 — D-050 후보
+Conversation Topic Router가 resolved thread/part/entity/time/인가 scope를 제안하고 [Context Composer](../ai/CONVERSATION_CONTEXT.md)가 필요한 private recall과 공식 Knowledge evidence를 분리하여 결합한다. 이전 메시지 요약은 업무 사실의 authoritative source를 대체하지 않으며 관련 운영 값은 live/정형 원천 재조회. 모호한 주제·지시어는 확인, 사용자 정정/권한 회수 시 기존 context invalidation.

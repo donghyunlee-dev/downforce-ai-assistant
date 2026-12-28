@@ -82,3 +82,6 @@ Feedback/Decision Memory, SkillVersion/Certification, EvaluationRun/Result, Dele
 
 ## 전사 지식 DB 기준선 (D-047/D-048)
 [전사 지식 아키텍처](KNOWLEDGE_ARCHITECTURE.md), [분류 체계](KNOWLEDGE_TAXONOMY.md), [상세 관계형/벡터 DB](KNOWLEDGE_DATABASE.md), [Ingestion](KNOWLEDGE_INGESTION.md), [Retrieval](KNOWLEDGE_RETRIEVAL.md)가 위 초기 논리 모델을 확장한다. 조직/부서/Space/권한과 taxonomy/문서 type/profile을 분리하고 정형 entity/fact/관계/temporal 및 source→revision→chunk→embedding lineage를 보존한다. IT 도메인은 최초 seed에 불과하며 부서 추가 시 Core schema 복제 금지. 구현 상세·실측은 미확정.
+
+## 지속 대화 DB — D-050 후보
+[Conversation Data Model](CONVERSATION_DATA_MODEL.md)의 Channel/Topic/Conversation/Turn/Part·assignment/ordered event, context manifest·private summary/memory/source lineage 및 task origin refs가 기존 conversation/message/ai_run/task/evidence 논리 모델을 확장한다. D-048 tenant/Space/ACL 및 source 권한을 준수하며 개인 대화/요약을 전사 vector corpus에 자동 편입하지 않는다.

@@ -77,3 +77,6 @@ P1은 단순 추론·접수만 검증하며 기존 Gate 순서를 유지한다. 
 
 ## 전사 지식 품질 확장
 [Knowledge Delivery](KNOWLEDGE_DELIVERY.md)의 K1~K8 (NOT_RUN)은 G2/G3/G4 및 DOD-KNOWLEDGE를 구체화한다. 기존 G3 표본/지표는 축소하지 않으며 IT 및 상이 부서·공통/교차 권한 질의, 검색/답변 품질, 실제 벡터 index와 데이터 lifecycle을 실증한다. 근거 없는 확정 응답/권한 누출 등 치명적 실패는 전체 평균으로 상쇄하지 않는다.
+
+## 지속형 대화 성능/품질
+D-050 [Conversation Delivery](CONVERSATION_DELIVERY.md)의 multi-turn route/Context/summary/memory fidelity, 5인·다기기·late event 및 token/queue 비용 검증을 기존 G1~G6/K 검증과 연결한다. threshold/SLA는 별도 승인 대상, NOT_RUN.
