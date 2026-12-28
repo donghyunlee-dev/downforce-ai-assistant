@@ -62,3 +62,7 @@
 - D-052 확정 UX 조건, D-053 상세 후보 및 D-054 미결 등록. [Free-floating Desktop](../ui/FREE_FLOATING_DESKTOP.md), [멀티 윈도우 Tool SDK/AI 실행 바인딩](../ui/MULTI_WINDOW_TOOLS.md), [개발·검증](../delivery/MULTI_WINDOW_DELIVERY.md), 모니터 자유 배치/Task-Sandbox 연결 draw.io 2개와 기존 문서 연결.
 - default free-floating, 겹침/Z-order, 실제 monitor viewport/fullscreen 사용자 제약, 좌표/Pan/Zoom/DPI, 상태/복원·사용자 우선, UI Tool과 Sandbox process/Task/Artifact 분리. AI가 실제 Tool을 실행하며 창 열기/바인딩/ACK/결과 표시/안전한 닫기를 수행하는 실행 루프 구체화.
 - 기존 UI-001~012/D-012/D-013/D-042/D-046/D-047·P1~P6 유지. 격자/고정 docking 및 모의 작업 UI 대체 금지. 기술 채택/구현/설치·실환경 검증 전, NOT_RUN.
+
+## 2026-12-29 — 대화 기반 업무 Mini App 검토
+- D-055 PROPOSED/D-056 OPEN. 일반 일회성 업무, 개인/공유 재사용 앱, 제품 Dynamic Plugin 및 Core 변경의 수명주기 분리.
+- Mini App Registry, source/build/version/ACL, 실제 Sandbox 개발·테스트·미리보기/승인·활성화·재실행/rollback 및 Window Host 공통 계약, 모델 후보와 G-APP 검증을 문서화. 구현・실장비 테스트 없음.

@@ -67,3 +67,6 @@ P1 구현 승인 전: 실제 장비/OS/JDK/Boot/Node/모델 tag와 네트워크,
 
 ## 멀티 윈도우 구현 후보 작업
 [멀티 윈도우 Delivery](MULTI_WINDOW_DELIVERY.md)의 W-SHELL/W-WINDOW/W-CANVAS/REGISTRY/BINDING/VIEWER/REMOTE/AGENT-UI/PLUGIN/QUALITY를 P1 최소 Desktop+P5 완성 및 P2~P6 실제 Task/Tool 연결에 조율. D-052 기본 free-floating/monitor viewport 요구 및 기존 G5-UI/G-TOOLS/G-PLUGIN/G-AGENT, P1~P6 순서 보존. NOT_RUN / 승인 별도.
+
+## Mini App 개발 후보 (D-055/D-056)
+기존 G1/G-AGENT/Sandbox와 Window Tool/승인 기반 검증 이후 Static App 경로의 실제 생성→test/build→private preview→승인→영속 version→재접속 실행 PoC 검토. Dedicated renderer 및 업무별 Core 구현 없이 generic Host 검증. 단계 내 확정 위치/추가 runtime/권한 정책은 별도 승인. [G-APP](MINI_APP_DELIVERY.md).

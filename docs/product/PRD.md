@@ -99,3 +99,6 @@ F09 및 기존 Workspace 정의는 [Desktop Shell](../ui/DESKTOP_SHELL.md)의 12
 
 ## 모니터형 멀티 윈도우 — D-052 확정 UX
 모니터 기준 전체 가용 Viewport, 독립 Free-floating Window 자유 배치/겹침/조작, 기본 grid/dock/고정 card 구조 금지. AI가 동일 실제 업무 Sandbox/Tool 실행 상태와 검증된 결과를 origin Task window에 열고, 안전한 범위 내에서 조작/닫기 가능한 구조. Task 실행 및 화면 수명 분리. [상세](../ui/FREE_FLOATING_DESKTOP.md), [Tool 계약](../ui/MULTI_WINDOW_TOOLS.md), [검증](../delivery/MULTI_WINDOW_DELIVERY.md). 기존 UI-001~012, 실제 Tool/Plugin 및 지식 품질 기준 유지.
+
+## Mini App 재사용 요구 후보 (D-055)
+사용자 대화로 독립 업무 앱을 요청하고 실제 개발 진행·preview 창, 검증/승인·사내 영속 저장·개인 카탈로그 재실행·승인 공유 및 개선 version을 지원하는 후보. 최초 보는 업무 예제마다 제품 Core 개발을 요구하지 않는다. 배송비 계산 앱은 검증 사례이며 실제 요율은 사용자/승인 자료 근거 필수. [상세](../execution/MINI_APPS.md), [검증](../delivery/MINI_APP_DELIVERY.md).

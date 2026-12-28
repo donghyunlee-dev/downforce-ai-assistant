@@ -66,3 +66,6 @@ DOD-KNOWLEDGE는 [전사 Knowledge Delivery](KNOWLEDGE_DELIVERY.md) K1~K8의 실
 
 ## 모니터형 자유 배치 및 실제 업무 가시화 — D-052
 DOD-UX의 확정 요구를 [멀티 윈도우 개발·검증](MULTI_WINDOW_DELIVERY.md)으로 구체화한다. 전체 가용 Viewport/자유 배치·겹침/Window 제어를 grid/dock/고정 대화창으로 대체하지 않는다. AI가 실제 Sandbox의 실행 Tool과 Viewer를 연계해 열고 닫고 결과 표시하는 업무 실증, window/task/remoteSession lifecycle 독립, 실제 monitor/DPI 및 PTY/Browser/Artifact data 대조와 권한·복구 시험 필수. 구체 성능 수치는 실측 후 승인, NOT_RUN을 PASS로 표시하지 않는다.
+
+## Mini App 신규 범위 후보
+D-055/D-056은 문서 검토 후보로 확정 인수 범위를 임의 확대/축소하지 않는다. 채택 시 [G-APP](MINI_APP_DELIVERY.md)의 실제 생성·보안·활성화·재실행·version 증거를 추가하며 기존 D-045 확정 Gate 모두 유지.

@@ -77,3 +77,6 @@ default Assistant Channel과 Topic/Conversation/Turn·Part는 제품 Core 정본
 
 ## AI의 화면 Tool 활용과 실제 실행 — D-052/D-053
 [멀티 윈도우 Tool SDK](../ui/MULTI_WINDOW_TOOLS.md)의 실제 Sandbox·task/process/remote session/Artifact → Tool instance/view binding, OPEN/UPDATE/FOCUS/CLOSE 및 ACK 확인을 적용하는 후보. AI는 실제 업무에 필요한 capability를 골라 화면에 연결하고 검증된 결과를 적합한 Viewer에 표시할 수 있어야 한다. UI control과 실행 승인/실제 결과 확인은 별도이며 화면을 닫아도 업무가 종료되지 않는다. UI Tool이 없는 일반 업무도 artifact 반환 가능, 신규 Plugin마다 별도 승인.
+
+## 대화 기반 Mini App (D-055 후보)
+단순 일회성 계산과 영속 업무 앱 요청을 구분한다. [Mini App](MINI_APPS.md)의 범용 source/test/build/preview/version workflow를 Dev Task로 실행, 모델의 임의 배포 금지. 검증된 Static 앱은 이후 LLM 없이 동작하고, 활성 및 재실행은 Core가 권한·version을 정본으로 처리한다. Hermes와 제한 Coding Worker의 실제 결과 비교.

@@ -113,3 +113,6 @@ Command에는 workspaceId, commandId, runId/taskId, sequence, schemaVersion 및 
 | POST | /api/v1/ui-commands/{id}/ack | 실행/거부/충돌 ACK·layout version 및 idempotency |
 | GET | /api/v1/workspaces/{id}/tool-registry | 허용된 manifest/version/capabilities |
 API 경로/SDK 최종 기술 미확정. SSE command/result/progress는 sequence+origin ID, WSS/RFB/remote screen은 별도 승인된 session-bound transport 및 viewport size/frame mapping. Context selection은 range/locator/viewport/dataRef+revision의 서버 검증. [Tool 계약](../ui/MULTI_WINDOW_TOOLS.md) 및 [Viewport](../ui/FREE_FLOATING_DESKTOP.md).
+
+## Mini App 계약 (D-055 후보)
+논리 API 후보: GET/POST /api/v1/apps, GET /api/v1/apps/{appId}/versions, POST /api/v1/apps/{appId}/development-tasks, POST /api/v1/apps/{appId}/versions/{versionId}/activation-requests, POST /api/v1/apps/{appId}/launches, POST /api/v1/apps/{appId}/rollback-requests. appId/versionId/owner scope/hash/approval ref 및 Idempotency-Key; 서버가 인가·상태 전이·version provenance 확인. Launch response는 제한 binding/grant이며 사용자 입력·임의 URL/JS를 Core origin에 실행하지 않는다. app.draft.ready/app.activation.required/app.version.activated/app.revoked 및 ui.command는 기존 SSE 계약. data broker 별도 typed schema/ACL. [상세](../execution/MINI_APPS.md).

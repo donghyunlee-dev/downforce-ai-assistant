@@ -1,6 +1,6 @@
 # 로컬 추론과 모델 검증
 
-확정: RTX 5080급(16GB VRAM, 32GB RAM) 참조 환경, Ollama/Qwen, 사용자 별 세션 분리, 외부 Ollama 노출 금지. 5명 사용자 요청 접수와 GPU 실행은 별개이며 초기 단일 추론 슬롯을 제안한다. Qwen3.5 9B 및 Qwen3 8B/14B 등 기존 설계 후보는 실제 설치 가능 tag/digest, 라이선스, 한국어/도구 요청 정확성, TTFT, tokens/sec, 최대 context/VRAM/RAM 실측 필수. 4K→8K→16K 비교, KV cache, GPU offload, warm/cold, 출력 길이, 품질을 기록한다. 27B/35B 무리한 CPU offload는 실시간 기본안이 아니다. 수치는 [Validation](../delivery/VALIDATION.md) 잠정 목표.
+확정: RTX 5080급(16GB VRAM, 64GB system RAM) 참조 환경, Ollama/Qwen, 사용자 별 세션 분리, 외부 Ollama 노출 금지. 5명 사용자 요청 접수와 GPU 실행은 별개이며 초기 단일 추론 슬롯을 제안한다. Qwen3.5 9B 및 Qwen3 8B/14B 등 기존 설계 후보는 실제 설치 가능 tag/digest, 라이선스, 한국어/도구 요청 정확성, TTFT, tokens/sec, 최대 context/VRAM/RAM 실측 필수. 4K→8K→16K 비교, KV cache, GPU offload, warm/cold, 출력 길이, 품질을 기록한다. 27B/35B 무리한 CPU offload는 실시간 기본안이 아니다. 수치는 [Validation](../delivery/VALIDATION.md) 잠정 목표.
 LLM Provider Port/Ollama Adapter, context composer, streaming, token budget, timeout, cancellation, error mapping, evidence 주입. 사용자 대화와 출처·도구 결과는 분리해 처리하고 모델 출력은 데이터로 취급한다. Keyword/정형 조회는 LLM 대신 실제 API/검색으로 계산. STT/TTS/embedding과 GPU 경합 시 CPU 후보 또는 큐로 조정한다. 대형 모델과 fallback 변경은 품질·성능·권한 검증 후 승인한다.
 
 ## Model Gateway / Router — 추가 제안
@@ -25,3 +25,6 @@ Hermes 공식 [Quickstart](https://hermesagent.com/docs/getting-started/quicksta
 
 ## 주제별 Context 구성 — D-050 후보
 [Context Composer](CONVERSATION_CONTEXT.md)의 per-turn context manifest/cutoff 및 관련 thread/summary/memory/evidence만 선택하고 output/system/tool token reserve를 보존한다. 단일 지속 화면을 무한 context/LLM 세션과 동일시하지 않는다. Topic routing과 background summary/embedding job도 자원 Queue/예산을 사용하고 사용자 응답 지연·성능·16GB VRAM 검증. 실제 effective context 및 64GB RAM 참조 환경은 D-046/기존 실측 기준 유지.
+
+## 소형 앱 개발 모델 검증 — D-055 후보
+RTX 5080의 현재 참조 사양은 16GB VRAM/64GB system RAM(D-046)이며 기존 32GB RAM 문구는 이전 사양이다. [Mini App](../execution/MINI_APPS.md) 세부 비교: Qwen3.5 9B 일반/Agent 후보, Qwen2.5-Coder 14B(공시 약 9GB/32K; Hermes 64K 요구와 불일치), Qwen3-Coder 30B(공시 약 19GB; VRAM 초과 및 offload 실측). 모델 파일 크기와 총 VRAM 요구는 다르다. 동일한 새 앱 요구/실제 검증을 통해 코드 생성·수정·tool-call·개발 완료율, 전체 시간 및 자원 측정. 자체 제한 Coding Worker는 Hermes 불충족 시 비교. 정적 앱 재실행 자체는 LLM 호출 불필요.

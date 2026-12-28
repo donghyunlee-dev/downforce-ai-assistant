@@ -83,3 +83,6 @@ D-050 [Conversation Delivery](CONVERSATION_DELIVERY.md)의 multi-turn route/Cont
 
 ## Free-floating 모니터 및 작업 Tool 검증
 D-052 [멀티 윈도우 필수 인수 조건](MULTI_WINDOW_DELIVERY.md)을 기존 UI-001~012/G5-UI/G-TOOLS/G-PLUGIN/G-AGENT에 연결. 브라우저 가용 viewport/physical resolution/DPR/canvas zoom, 자유 배치·실제 원격 입력·Sandbox 실행 여부/Tool binding·result 검증 및 자원/접근권한에 대한 E2E 증거 요구. 실제 모니터 시험과 수치 승인 전 모두 NOT_RUN.
+
+## Mini App 검증 후보
+[Mini App Delivery](MINI_APP_DELIVERY.md)의 G-APP를 별도 실증한다. 실제 모델/Sandbox/브라우저/저장소에서 승인 후 재부팅/재접속에도 기존 앱 version이 실행되고 사례별 Core 변경과 모델 재생성이 없는지 확인. 후보 상태이며 모든 Gate NOT_RUN.

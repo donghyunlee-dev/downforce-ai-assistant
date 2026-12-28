@@ -108,3 +108,6 @@ PoC는 실제 서비스/격리 환경에서 검증한다. 테스트 외 Mock, �
 
 ## 모니터형 Free-floating / Tool Binding 검증 — D-052/D-053
 [Multi Window Delivery](MULTI_WINDOW_DELIVERY.md) G-DESKTOP-VIEWPORT/FREE/TRANSFORM/RESIZE/LAYOUT/RESTORE 및 G-WINDOW-AI-LOOP/BIND/LIFECYCLE/VIEWERS/REMOTE/SECURITY/RESOURCE. 동일 Sandbox의 실제 Tool 실행·창 여닫기/실제 상태/결과 바인딩, 사용자 이동/lock/focus·복원 및 FHD/QHD/4K/DPR 검증. 고정 grid/단순 UI simulation 실패. 기존 Gate와 연계, 전부 NOT_RUN.
+
+## 재사용 Mini App 검증 후보
+[G-APP-GENERATE/GENERIC/LIFECYCLE/VERSION/SECURITY/UI/RESOURCE/DATA](MINI_APP_DELIVERY.md)와 모델별 실제 task wall time·검증 완료율을 기록. 기존 Plugin 및 범용 Agent Gate를 대체하지 않으며 미실행.

@@ -72,7 +72,7 @@ Core와 Plugin의 경계 및 runtime 계약이 우선이다. 초기부터 모든
 
 ### RTX 5080 검토 및 제한
 
-16GB VRAM/32GB system RAM급 단일 참조 PC에서는 단일 개발 작업 Queue부터 검증한다. LLM 추론과 Hermes의 반복 코드 생성/테스트, Node build, Docker/브라우저 등 CPU/RAM·스토리지 부하도 측정한다. 사용자 질문/작업 접수는 별개로 보존하며 개발 작업과 대화 추론이 GPU를 동시에 무제한 점유하지 않게 슬롯/우선순위/quota를 관리한다. 간단한 Viewer 및 기존 라이브러리 활용은 유력한 PoC 범위이나 모델의 실제 코드 품질, 도구 호출 안정성, 소요 시간/성능, Hermes 자동 호출·완료 연동 및 병렬 처리량은 아직 검증하지 않았다. 복잡한 기능의 자동 개발 및 무인 Core 수정은 초기 보장 범위가 아니다.
+16GB VRAM/64GB system RAM 참조 PC (기존 32GB에서 갱신)에서는 단일 개발 작업 Queue부터 검증한다. LLM 추론과 Hermes의 반복 코드 생성/테스트, Node build, Docker/브라우저 등 CPU/RAM·스토리지 부하도 측정한다. 사용자 질문/작업 접수는 별개로 보존하며 개발 작업과 대화 추론이 GPU를 동시에 무제한 점유하지 않게 슬롯/우선순위/quota를 관리한다. 간단한 Viewer 및 기존 라이브러리 활용은 유력한 PoC 범위이나 모델의 실제 코드 품질, 도구 호출 안정성, 소요 시간/성능, Hermes 자동 호출·완료 연동 및 병렬 처리량은 아직 검증하지 않았다. 복잡한 기능의 자동 개발 및 무인 Core 수정은 초기 보장 범위가 아니다.
 
 관련: [확장 API](../api/EXTENSION_CONTRACTS.md), [확장 검증](../delivery/EXTENSION_TESTS.md), [로드맵](../delivery/ROADMAP.md), [기억](../ai/MEMORY.md).
 
@@ -85,3 +85,6 @@ Core(인증·승인·업무 Scheduler·Memory Manager·Audit·Tool/UI Command �
 
 ## 공통 Window/Tool Host 계약
 신규 Plugin은 [Tool SDK](../ui/MULTI_WINDOW_TOOLS.md)의 manifest/version/instance lifecycle, authorized data binding, error/resize/selection/suspend/dispose 및 host message schema를 재사용한다. Free-floating WindowFrame은 Core가 소유. 일반 업무별 UI를 새로 개발하지 않고 기존 actual result Viewer/다운로드를 사용한다. Plugin이 사용자 창/UI Core/권한을 직접 제어하거나 임의 HTML/JS 로딩 금지.
+
+## Mini App과 제품 Plugin의 경계
+[D-055 Mini App](MINI_APPS.md)은 사용자 업무용 재사용 앱 후보로서 공통 Registry/검증/활성화/격리 Host를 재사용하되 개인 기본 소유권 및 앱별 version을 가진다. 모든 앱을 제품 공통 Plugin이나 Core build로 취급하지 않는다. 단순 정적 앱은 전용 상시 backend/LLM 불필요, 앱 승격 및 공통 Plugin 확장은 별도 승인. 개발/preview/활성화/공유를 분리한다.

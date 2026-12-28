@@ -25,3 +25,5 @@ IT팀의 업무를 이해하고 팀원처럼 협업하며, 사람의 승인 아�
 
 ## 모니터형 멀티 윈도우
 브라우저 전체 가용 Viewport의 자유 배치형 Desktop, 독립 Tool Window와 실제 Agent Sandbox 실행을 연결한다. [Free-floating Desktop](docs/ui/FREE_FLOATING_DESKTOP.md) · [Tool SDK·Binding](docs/ui/MULTI_WINDOW_TOOLS.md).
+
+**추가 검토:** [대화 기반 Mini App 생성 및 재사용](docs/execution/MINI_APPS.md) — 기존 범용 Agent/Plugin/Window Host 활용 후보(D-055/D-056).

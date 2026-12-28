@@ -58,6 +58,9 @@
 | D-052 | CONFIRMED | 운영체제형 자유 배치·겹침 가능한 팝업 Window, 격자/고정 docking/중앙 고정 폭 구조 금지, 모니터 실제 가용 Viewport를 전체 작업 공간으로 사용. AI가 가상 작업 공간의 실제 업무 Tool을 활용하고 필요 창을 열고 닫는 기존 목표의 연계 명확화 | 12-29 사용자 UI 조건 명시 및 문서 보강/계속 요청 / [Free-floating](../ui/FREE_FLOATING_DESKTOP.md) |
 | D-053 | PROPOSED | 좌표/Viewport/zoom/DPI 및 z-order/stacking/lifecycle, Tool Host SDK·Task/Sandbox/remote session·Artifact binding, AI Tool 제어·ACK/실행 검증, user focus/restore/리소스·G-DESKTOP/G-WINDOW 검증 | 12-29 상세 기술 설계 / [Tool SDK](../ui/MULTI_WINDOW_TOOLS.md), [검증](../delivery/MULTI_WINDOW_DELIVERY.md) |
 | D-054 | OPEN | 실제 브라우저/OS/지원 해상도·DPI·library/SDK/renderer 버전, 원격 채널/입력/가시성·FPS/latency/quota 및 AI 자동 개폐 범위·UX의 수치/정책/실장비 검증 | 12-29 미검증·구현 승인 별도 |
+| D-055 | PROPOSED | 대화 기반 재사용 Mini App: 독립 Sandbox 개발·실제 테스트/preview·사내 immutable version 저장·개인 기본 ACL/승인 공유·범용 Host Tool로 재실행 및 rollback. Static/Capability-backed/Managed runtime 분리, 일반 업무·제품 Plugin·Core 변경 경계. RTX 5080 모델/Agent 후보 실측 | 12-29 사용자 가능성 질문 / [Mini App](../execution/MINI_APPS.md), [검증](../delivery/MINI_APP_DELIVERY.md) |
+| D-056 | OPEN | 모델/quant/Hermes 또는 제한 Coding Worker·실장비 품질/시간, 앱 분류별 SDK/저장·origin/승인/공유·보존·quota, 구현·최종 범위 승인 및 실증 | 12-29 미검증 |
+
 
 D-012 세부 목표(실제 작업과 복수 검색 창의 실시간 표시 및 결과 문서화)는 [Tool 설계](../ui/TOOLS.md)에 보완하였다. D-019 상세 후보 및 자원 추정은 실측 미완료이며 D-025/D-026의 기술·성능 결정은 OPEN을 유지한다. 기존 SSH 역방향 터널을 변경하는 결정은 없으며 Outbound WSS는 확장 후보이다.
 

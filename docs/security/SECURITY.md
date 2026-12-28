@@ -31,3 +31,6 @@ Agent가 생성한 모든 코드를 비신뢰 실행으로 분류한다. 단순 
 
 ## 멀티 윈도우·원격 작업 제어
 D-052/D-053 [Tool Host](../ui/MULTI_WINDOW_TOOLS.md)·[Viewport](../ui/FREE_FLOATING_DESKTOP.md). UI 창 생성/포커스/resize/close는 실행 승인 아님. 모든 instance/version/binding/data/remoteSession/origin refs 및 command ACK/sequence/expected revision을 확인. 실제 user gesture의 fullscreen/원격 조작 및 사용자 control handoff·권한 회수 적용. 다른 사용자/Workspace/Task/remote display나 cookie/frame/upload/download 접근 금지, 미승인 Plugin/임의 HTML/JS 및 unsafe Artifact 거부, 화면/selection 민감 데이터의 모델 노출 제한.
+
+## Mini App 격리·활성화 (D-055 후보)
+[Mini App](../execution/MINI_APPS.md)의 별도 untrusted origin/sandbox/CSP·제한 Host message/grant, private 기본 ACL·승인 공유·정확한 version/digest 승인, 미승인 draft 격리, 외부 송신·운영 데이터/credential/Core 직접 접근 금지. 실제 공격 부정 시험, revoke/rollback 및 audit. 생성 앱은 스스로 권한을 부여하거나 활성화하지 못한다.

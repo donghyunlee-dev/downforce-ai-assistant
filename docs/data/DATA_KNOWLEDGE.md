@@ -88,3 +88,6 @@ Feedback/Decision Memory, SkillVersion/Certification, EvaluationRun/Result, Dele
 
 ## 창/Tool/실행 바인딩 데이터 — D-053 후보
 기존 workspace_layout/window_instance/tool_definition/task/artifact/agent_run 모델에 window mode/normal world bounds/viewport version/z-rank/locked, tool_instance(toolId/version/owner/workspace/state), window_binding(bindingId,instanceId,dataKind,authorizedRef/revision,origin turn/topic/task/run/attempt,remoteSession ref,sequence,expiry,visibility,state), ui_command_event(command id,expected layout version,target,origin,ACK) 연결을 검토한다. 권한·기하 상태·runtime 수명 분리, 사용자/팀/조직 경계의 FK 및 CAS 검증. secret/remote cookie/raw credentials 및 실행 명령을 layout에 저장하지 않는다. [계약](../ui/MULTI_WINDOW_TOOLS.md), [Viewport](../ui/FREE_FLOATING_DESKTOP.md).
+
+## Mini App 영속 저장 (D-055 후보)
+[논리 모델](../execution/MINI_APPS.md): app/app_version/app_permission/app_activation/app_instance/app_data, 조직 복합 FK 및 private 기본 ACL, source/build/test artifact digest, immutable version과 활성 pointer, 선택적 데이터 및 schema revision. 비공개 사내 정본, 앱 내용·입력 자동 RAG 학습 또는 공유 금지. Backup/restore·retention·version rollback 별도 검증.

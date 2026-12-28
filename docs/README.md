@@ -15,3 +15,6 @@
 | 관리 | [결정 등록부](governance/DECISIONS.md), [변경 이력](governance/CHANGELOG.md), [프로젝트 지침](governance/PROJECT_INSTRUCTIONS.md) | 이력·승인·동기화 |
 
 확정 요구사항과 설계 후보는 [결정 등록부](governance/DECISIONS.md)를 기준으로 구분한다. 기존 v0.1 문서의 후보 설계 및 실험 기준은 유지하되 후속 확정 요구가 우선한다.
+
+## 대화 기반 Mini App (후보)
+- [Mini App 상세 설계](execution/MINI_APPS.md) · [구성도](architecture/MINI_APPS.drawio) · [개발·검증](delivery/MINI_APP_DELIVERY.md)
