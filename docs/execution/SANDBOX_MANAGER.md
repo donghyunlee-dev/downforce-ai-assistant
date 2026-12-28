@@ -75,3 +75,6 @@ P1 기존 모델/접속 Gate 이후 P2 기반 G-AGENT/AR-P2~4와 함께 합성 f
 - https://docs.docker.com/reference/cli/docker/container/create/
 - https://docs.docker.com/reference/cli/docker/container/run/
 - https://docs.docker.com/engine/containers/resource_constraints/
+
+## 실행 Sandbox와 가시화 Window 연결
+[멀티 윈도우 Binding 및 AI 루프](../ui/MULTI_WINDOW_TOOLS.md)의 실제 Task Sandbox lease에 필요한 Terminal/Browser process/remote session 및 output artifact가 연결된다. 1 Sandbox가 여러 독립 작업 창에 실제 상태를 제공할 수 있고 단순 Viewer/Conversation은 Sandbox 미할당. window close/suspend/hidden→view stream 정책, Task cancel/process exit/lease reclaim은 별도 상태. Artifact는 검증/등록 후 Sandbox 정리 이후에도 인가된 조회 유지.

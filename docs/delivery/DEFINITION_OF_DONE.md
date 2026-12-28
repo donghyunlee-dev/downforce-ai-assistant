@@ -63,3 +63,6 @@ DOD-KNOWLEDGE는 [전사 Knowledge Delivery](KNOWLEDGE_DELIVERY.md) K1~K8의 실
 
 ## 지속형 대화 인수 연계 후보 — D-050
 채택 시 [G-CONV 계열](CONVERSATION_DELIVERY.md)을 DOD-MULTI/DOD-KNOWLEDGE/DOD-UX에 추가 추적하여 단일 입력 화면뿐 아니라 실제 Topic/Thread 분리·복원·정정, memory provenance/권한, 원래 Task 결과 귀속 및 재접속 증거를 확인한다. 현재 PROPOSED이므로 기존 확정 범위는 그대로 유지하며 후보를 PASS로 간주하지 않는다.
+
+## 모니터형 자유 배치 및 실제 업무 가시화 — D-052
+DOD-UX의 확정 요구를 [멀티 윈도우 개발·검증](MULTI_WINDOW_DELIVERY.md)으로 구체화한다. 전체 가용 Viewport/자유 배치·겹침/Window 제어를 grid/dock/고정 대화창으로 대체하지 않는다. AI가 실제 Sandbox의 실행 Tool과 Viewer를 연계해 열고 닫고 결과 표시하는 업무 실증, window/task/remoteSession lifecycle 독립, 실제 monitor/DPI 및 PTY/Browser/Artifact data 대조와 권한·복구 시험 필수. 구체 성능 수치는 실측 후 승인, NOT_RUN을 PASS로 표시하지 않는다.

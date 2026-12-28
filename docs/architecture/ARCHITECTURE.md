@@ -92,3 +92,6 @@ Main AI Assistant가 사용자 요청 접수/계획/분배/보고를 담당하�
 
 ## 지속형 대화 관리 (D-050 후보)
 Conversation Manager 내 Topic Router/Context Composer/Summarizer 및 Timeline Projection 경계, 단일 사용자 Channel과 여러 독립 Thread/Task를 연결한다. 제품 Core의 대화/권한/스케줄러/Knowledge Port 정본 유지. [상세](../ai/CONTINUOUS_CONVERSATION.md), [구성도](CONTINUOUS_CONVERSATION.drawio), [ERD](CONVERSATION_ERD.drawio).
+
+## 모니터형 멀티 윈도우와 실제 Agent Sandbox (D-052/D-053)
+[Free-floating Desktop](../ui/FREE_FLOATING_DESKTOP.md), [Tool SDK/Task View Binding](../ui/MULTI_WINDOW_TOOLS.md), [Task-Sandbox 연결도](MULTI_WINDOW_BINDING.drawio). Core의 Task Scheduler/Execution Gateway가 실제 Sandbox/remote sessions/Tool execution을 관리하고 View Coordinator 및 UI Dispatcher가 인가된 상태/데이터를 Window로 연결한다. Window Manager·결과 Viewer는 실행 정본이 아니라 화면 계층. AI는 runtime capability 및 structured UI command/ACK를 구분하여 실제 업무와 화면을 관찰/제어한다. 기존 GCP/SSH/SSE/WSS 후보 유지.

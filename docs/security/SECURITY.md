@@ -28,3 +28,6 @@ Agent가 생성한 모든 코드를 비신뢰 실행으로 분류한다. 단순 
 
 ## 지속형 대화·개인 기억 경계 — D-050 후보
 [대화 DB](../data/CONVERSATION_DATA_MODEL.md) 및 [Memory](../ai/CONVERSATION_CONTEXT.md)의 private owner/org/channel/scope 및 원천 ACL 교집합, same-channel FK, 인가된 private search/projection/summary·context 및 event subscribe를 검사한다. 명시 ref·topic route·사용자 정정으로 scope 확대 금지, 권한 회수·삭제의 모든 derived summary/vector/cache/manifest/experience recall 차단·정리, 발송/실행 승인 재검증. 개인/공용 memory 자동화·보존/동의는 D-051 검토 전 활성화 금지. 실제 출처·사용자 원문/비밀을 일반 로그 또는 공용 index에 노출하지 않는다.
+
+## 멀티 윈도우·원격 작업 제어
+D-052/D-053 [Tool Host](../ui/MULTI_WINDOW_TOOLS.md)·[Viewport](../ui/FREE_FLOATING_DESKTOP.md). UI 창 생성/포커스/resize/close는 실행 승인 아님. 모든 instance/version/binding/data/remoteSession/origin refs 및 command ACK/sequence/expected revision을 확인. 실제 user gesture의 fullscreen/원격 조작 및 사용자 control handoff·권한 회수 적용. 다른 사용자/Workspace/Task/remote display나 cookie/frame/upload/download 접근 금지, 미승인 Plugin/임의 HTML/JS 및 unsafe Artifact 거부, 화면/selection 민감 데이터의 모델 노출 제한.

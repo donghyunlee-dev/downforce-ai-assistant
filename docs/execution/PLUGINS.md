@@ -82,3 +82,6 @@ Core(인증·승인·업무 Scheduler·Memory Manager·Audit·Tool/UI Command �
 
 ## 일반 실행과 자기 확장의 경계 (D-042)
 제품 개발과 업무 수행을 분리한다. 일반 목표 해결용 임시 Python 등은 제한된 작업 공간에서만 정책에 따라 실행하며 제품 Git/빌드/배포/Registry에 영향을 주지 않는다. 새 Viewer를 명시적으로 요청하거나 승인된 실행 환경으로도 해결할 수 없는 영구 기능이 필요할 때만 별도 개발 승인과 활성화 승인을 거친다. D-013, D-029의 Excel Viewer E2E 및 Level 2 자기 확장 목표는 유지하되 모든 미등록 업무에 적용하지 않는다. Hermes는 일반 실행 엔진 후보와 개발 엔진 후보 모두 가능하나 실행 권한 및 Workspace를 분리한다.
+
+## 공통 Window/Tool Host 계약
+신규 Plugin은 [Tool SDK](../ui/MULTI_WINDOW_TOOLS.md)의 manifest/version/instance lifecycle, authorized data binding, error/resize/selection/suspend/dispose 및 host message schema를 재사용한다. Free-floating WindowFrame은 Core가 소유. 일반 업무별 UI를 새로 개발하지 않고 기존 actual result Viewer/다운로드를 사용한다. Plugin이 사용자 창/UI Core/권한을 직접 제어하거나 임의 HTML/JS 로딩 금지.

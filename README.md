@@ -22,3 +22,6 @@ IT팀의 업무를 이해하고 팀원처럼 협업하며, 사람의 승인 아�
 
 ## 지속형 대화 설계 후보
 한 명의 AI 비서와 계속 대화하는 경험을 위해 내부 Topic/Conversation/Task 분리와 Context·Memory를 검토한다. [Continuous Conversation](docs/ai/CONTINUOUS_CONVERSATION.md).
+
+## 모니터형 멀티 윈도우
+브라우저 전체 가용 Viewport의 자유 배치형 Desktop, 독립 Tool Window와 실제 Agent Sandbox 실행을 연결한다. [Free-floating Desktop](docs/ui/FREE_FLOATING_DESKTOP.md) · [Tool SDK·Binding](docs/ui/MULTI_WINDOW_TOOLS.md).

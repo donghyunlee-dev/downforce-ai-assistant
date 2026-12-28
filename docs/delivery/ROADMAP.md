@@ -64,3 +64,6 @@ P1 구현 승인 전: 실제 장비/OS/JDK/Boot/Node/모델 tag와 네트워크,
 
 ## 지속 대화 개발 작업 — D-050 후보
 [Conversation Delivery](CONVERSATION_DELIVERY.md)의 C-CHANNEL/ROUTE/CONTEXT/RECALL/SUMMARY/MEMORY/ASYNC/UX/QUALITY 및 G-CONV 계열을 P1 최소 접수, P2 지속 저장/라우팅, P3 인가 검색/복원, P4 메모리, P5 UI/음성, P6 업무·승인 연동에 조율한다. 기존 P1~P6 및 K1~K8·G-AGENT 유지, 전부 NOT_RUN.
+
+## 멀티 윈도우 구현 후보 작업
+[멀티 윈도우 Delivery](MULTI_WINDOW_DELIVERY.md)의 W-SHELL/W-WINDOW/W-CANVAS/REGISTRY/BINDING/VIEWER/REMOTE/AGENT-UI/PLUGIN/QUALITY를 P1 최소 Desktop+P5 완성 및 P2~P6 실제 Task/Tool 연결에 조율. D-052 기본 free-floating/monitor viewport 요구 및 기존 G5-UI/G-TOOLS/G-PLUGIN/G-AGENT, P1~P6 순서 보존. NOT_RUN / 승인 별도.

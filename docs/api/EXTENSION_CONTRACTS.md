@@ -102,3 +102,14 @@ Command에는 workspaceId, commandId, runId/taskId, sequence, schemaVersion 및 
 | PATCH | /api/v1/assistant/memory-preferences | 승인된 정책 범위의 자동 기억 일시정지/재개 후보 |
 | GET/PATCH/DELETE | /api/v1/assistant/memories/{memoryId} | 사용자 권한 내 조회/정정/회수, 보존 사유·비동기 purge 상태 별도 |
 입력 후보: clientRequestId/confirmedText/inputMode/replyToMessageId/explicitThreadRef/taskRef/workspaceRef/allowed selection refs. org/owner/scope는 서버 인증, 요청 ID가 권한 증표 아님. 기존 Idempotency-Key 및 Problem Detail를 유지하고 재시도 payload 불일치는 conflict. 응답 상태 ROUTING/CLARIFICATION_REQUIRED/ROUTED/WAITING_TASK/ANSWERED/PARTIAL/...; G-CONV tests에 연결한다. Events TURN_ACCEPTED/TOPIC_ROUTED/ROUTING_CLARIFICATION/MESSAGE_DELTA/MESSAGE_FINAL/TASK_PROGRESS/APPROVAL_REQUIRED/TASK_RESULT/ERROR/ROUTING_CORRECTED 후보. 공통 payload: channelId/sequence/eventId/turnId/partId/conversationId/topicId/taskId/runId 중 해당 ref, causal origin/revision/occurredAt/state. partial token은 final commit과 구분. 사용자 timeline에 복합 요청 원문 1회·비동기 결과는 원래 업무 귀속, SSE replay/epoch gap snapshot 복원 및 인가 검증. [DB/event](../data/CONVERSATION_DATA_MODEL.md).
+
+## Free-floating 및 Tool binding 상세 후보 — D-052/D-053
+기존 windows/workspaces/ui.command 및 Task/Artifact API 계약을 확장한다. window geometry는 world CSS px, viewport mode/zoom/pan/DPR 분리, normal bounds/layoutRevision 추가. OPEN_WINDOW/SET_CONTENT(BIND_VIEW 후보)은 toolId/version, instanceId, bindingId, dataKind, authorized dataRef/revision, origin Task/Run/Turn 및 optional remoteSessionRef를 검증·연계한다. CLOSE_WINDOW는 view dispose이며 cancel Task/remote termination은 별도 승인된 action. ARRANGE는 명시 조건/locked exclusion/preview+undo 후보, MAXIMIZE는 가용 viewport, HIGHLIGHT는 actual target locator/transform. ACK/REJECT/CONFLICT/FAILED를 renderer 상태와 함께 반환하되 실제 업무 완료와 동일시하지 않는다.
+| Method | Path | 목적 후보 |
+|---|---|---|
+| GET | /api/v1/workspaces/{id}/windows | 인가된 Window/Tool 상태 및 layoutRevision |
+| GET | /api/v1/windows/{id}/binding | authorized view refs/revision/remote 상태 |
+| POST | /api/v1/windows/{id}/binding | 검증된 기존 data/task/remote refs로 view 연결 갱신 |
+| POST | /api/v1/ui-commands/{id}/ack | 실행/거부/충돌 ACK·layout version 및 idempotency |
+| GET | /api/v1/workspaces/{id}/tool-registry | 허용된 manifest/version/capabilities |
+API 경로/SDK 최종 기술 미확정. SSE command/result/progress는 sequence+origin ID, WSS/RFB/remote screen은 별도 승인된 session-bound transport 및 viewport size/frame mapping. Context selection은 range/locator/viewport/dataRef+revision의 서버 검증. [Tool 계약](../ui/MULTI_WINDOW_TOOLS.md) 및 [Viewport](../ui/FREE_FLOATING_DESKTOP.md).

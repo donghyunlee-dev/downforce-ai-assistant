@@ -100,3 +100,6 @@ RTX 5080급 16GB VRAM/32GB system RAM 단일 PC에서 Ollama/Qwen 추론과 Herm
 
 ## 전사 검색 부하 및 저장소
 [DB 물리 설계](../data/KNOWLEDGE_DATABASE.md)의 model-specific vector index, 원본/dual generation/backup 용량 산정 및 로컬 embedding batch와 LLM query의 CPU/GPU/RAM/IO 경쟁을 실측한다. 64GB RAM 참조 예산을 활용하되 품질/용량은 실측 후 필요 자원 분리/확장; 지식 플랫폼 필수 범위를 단일 서버 한계로 축소하지 않는다.
+
+## 멀티 윈도우 실행 부하
+D-053 [Tool SDK](../ui/MULTI_WINDOW_TOOLS.md) 및 [실측 Gate](../delivery/MULTI_WINDOW_DELIVERY.md): 64GB RAM 참조 Sandbox 예산의 활성 실행 슬롯과 별도로 visible remote browser/display/PTY/stream/FPS/network/encoding·renderer CPU/RAM 및 local LLM/embedding 부하를 측정. viewer suspend/reduced frame rate/queue·TTL cleanup을 실제 종료/Task 취소와 분리. 표시 창 수를 GPU 모델 수 또는 Sandbox 수로 해석하지 않는다. 모니터/OS 배율/viewport 측정 및 병목 시 확장 검토; 임의 SLA/실행 검증 아님.

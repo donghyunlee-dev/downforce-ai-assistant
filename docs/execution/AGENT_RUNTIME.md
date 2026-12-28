@@ -74,3 +74,6 @@ P1~P6 기존 순서를 유지하며 P1 추론 G1 통과 및 승인 후, P2의 �
 
 ## 지속 대화에서 실행 분리 — D-050 후보
 default Assistant Channel과 Topic/Conversation/Turn·Part는 제품 Core 정본이다. Task origin refs/독립 agentRun/runtimeSession/sandbox와 separate Workspace를 유지하고 [대화 Router](../ai/CONTINUOUS_CONVERSATION.md) 제안을 실행 승인으로 취급하지 않는다. 늦은 Task result/approval event는 origin Thread/Task/Turn에 귀속. Hermes 내부 history는 사용자 정본·지식/기억 ACL을 대체하지 않는다.
+
+## AI의 화면 Tool 활용과 실제 실행 — D-052/D-053
+[멀티 윈도우 Tool SDK](../ui/MULTI_WINDOW_TOOLS.md)의 실제 Sandbox·task/process/remote session/Artifact → Tool instance/view binding, OPEN/UPDATE/FOCUS/CLOSE 및 ACK 확인을 적용하는 후보. AI는 실제 업무에 필요한 capability를 골라 화면에 연결하고 검증된 결과를 적합한 Viewer에 표시할 수 있어야 한다. UI control과 실행 승인/실제 결과 확인은 별도이며 화면을 닫아도 업무가 종료되지 않는다. UI Tool이 없는 일반 업무도 artifact 반환 가능, 신규 Plugin마다 별도 승인.

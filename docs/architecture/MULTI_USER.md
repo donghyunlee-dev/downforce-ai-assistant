@@ -40,3 +40,6 @@ Persona/행동 원칙·승인 정책은 공통이며 공식 지식과 검증 경
 
 ## 기본 Assistant Channel과 독립 Thread — D-050 후보
 기존 user/session/conversation 관계를 [대화 데이터 모델](../data/CONVERSATION_DATA_MODEL.md)의 organization+owner+assistant Channel과 로그인 Session의 독립 수명으로 구체화한다. 하나의 Channel에 Topic/Conversation/Turn/Part 및 복수 Task를 연결하며 same-channel FK/ACL·기기별 선택과 ordered event/idempotency를 검증한다. 다기기 또는 로그아웃 후 P2+ 복원, 타 사용자 완전 분리, 주제 전환·결과의 원래 Task 귀속을 유지한다.
+
+## 창/실행 독립 경계
+D-052/D-053 [멀티 윈도우 Binding](../ui/MULTI_WINDOW_TOOLS.md)으로 사용자·Workspace·tool instance와 origin Task/Run/Sandbox/remote session/artifact refs를 검증한다. 1 Task에 여러 Window 가능, 단순 Viewer는 실행 환경 미할당. 5명 접수 및 독립 창/작업을 유지하되 활성 실행/stream 자원은 실측 제한. 타 사용자 원격 frame/input/파일·event/restore 접근 차단.

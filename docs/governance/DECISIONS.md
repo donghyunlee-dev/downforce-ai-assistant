@@ -1,6 +1,6 @@
 # 결정 등록부
 
-기준일 2026-12-28. CONFIRMED=사용자가 채택한 요구, PROPOSED=설계 후보, OPEN=미결, SUPERSEDED=교체, VERIFIED=검증 완료. 현재 기능 구현 및 실제 장비 검증 없음. 설계 후보를 승인된 구현 결정으로 오해하지 않는다.
+기준일 2026-12-29. CONFIRMED=사용자가 채택한 요구, PROPOSED=설계 후보, OPEN=미결, SUPERSEDED=교체, VERIFIED=검증 완료. 현재 기능 구현 및 실제 장비 검증 없음. 설계 후보를 승인된 구현 결정으로 오해하지 않는다.
 
 | ID | 상태 | 결정 및 범위 | 근거 / 상세 |
 |---|---|---|---|
@@ -55,6 +55,9 @@
 | D-049 | OPEN | DB/Vector/Lexical 엔진 버전·Embedding 모델/dimension/metric·RLS/partition/ANN·검색 프로필 및 실측 SLA, 실제 분류/원천·개별 권한/보존·2차 적용 부서·평가 데이터, 관리 UI·기술 채택/구현 승인 | 12-28 검증 전 |
 | D-050 | PROPOSED | 사용자별 단일 지속 AI 비서 Channel/Command Bar, 내부 Topic·Conversation·Turn/Part 자동 라우팅/복원/정정, 독립 Task 및 비동기 결과 귀속, Context budget·summary·private memory lineage 및 DB·API·품질 시험. 문서화만 승인, 기존 다중 대화·UI/업무/지식·승인 유지 | 12-28 사용자 기술 검토 및 설계 보강 요청 / [Conversation](../ai/CONTINUOUS_CONVERSATION.md) |
 | D-051 | OPEN | 자동 분류 threshold/모델/profile, Context·summary 예산, 개인 기억 허용 scope/동의/보존·삭제, voice/multi-device 세부 UX 및 성능 수치, PostgreSQL 구현·실장비 평가 및 기술 채택 | 12-28 미검증; D-050 및 기존 후보와 연계 |
+| D-052 | CONFIRMED | 운영체제형 자유 배치·겹침 가능한 팝업 Window, 격자/고정 docking/중앙 고정 폭 구조 금지, 모니터 실제 가용 Viewport를 전체 작업 공간으로 사용. AI가 가상 작업 공간의 실제 업무 Tool을 활용하고 필요 창을 열고 닫는 기존 목표의 연계 명확화 | 12-29 사용자 UI 조건 명시 및 문서 보강/계속 요청 / [Free-floating](../ui/FREE_FLOATING_DESKTOP.md) |
+| D-053 | PROPOSED | 좌표/Viewport/zoom/DPI 및 z-order/stacking/lifecycle, Tool Host SDK·Task/Sandbox/remote session·Artifact binding, AI Tool 제어·ACK/실행 검증, user focus/restore/리소스·G-DESKTOP/G-WINDOW 검증 | 12-29 상세 기술 설계 / [Tool SDK](../ui/MULTI_WINDOW_TOOLS.md), [검증](../delivery/MULTI_WINDOW_DELIVERY.md) |
+| D-054 | OPEN | 실제 브라우저/OS/지원 해상도·DPI·library/SDK/renderer 버전, 원격 채널/입력/가시성·FPS/latency/quota 및 AI 자동 개폐 범위·UX의 수치/정책/실장비 검증 | 12-29 미검증·구현 승인 별도 |
 
 D-012 세부 목표(실제 작업과 복수 검색 창의 실시간 표시 및 결과 문서화)는 [Tool 설계](../ui/TOOLS.md)에 보완하였다. D-019 상세 후보 및 자원 추정은 실측 미완료이며 D-025/D-026의 기술·성능 결정은 OPEN을 유지한다. 기존 SSH 역방향 터널을 변경하는 결정은 없으며 Outbound WSS는 확장 후보이다.
 

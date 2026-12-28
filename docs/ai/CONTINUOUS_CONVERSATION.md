@@ -72,3 +72,5 @@ Conversation Tool에서 전체 timeline, Topic 검색/선택·관련 업무 필�
 | 다른 기기/재로그인/수 주 뒤 | 동일 default Channel/권한 내 Thread 복원, 만료된 근거 재검증 |
 | 사용자 부서 이동/권한 회수 | 과거 대화·summary·memory 및 출처 재인가, 제한된 자료 recall/출처 노출 금지 |
 
+## Free-floating Window와 origin Task
+D-052 [Desktop](../ui/FREE_FLOATING_DESKTOP.md) 및 [View Binding](../ui/MULTI_WINDOW_TOOLS.md)으로 대화와 실제 작업 창을 분리한다. AI가 origin Thread/Task 및 인가된 workspace에 실제 Terminal/Browser/Artifact Window를 연결하고 늦은 Task 결과는 현재 다른 화면의 focus를 탈취하지 않으며 사용자의 원래 업무 창으로 반환한다. 창 닫기/최소화는 Topic 및 Task 자동 종료 아님.

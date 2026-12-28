@@ -96,3 +96,6 @@ F09 및 기존 Workspace 정의는 [Desktop Shell](../ui/DESKTOP_SHELL.md)의 12
 | C-F02 | context budget, summary/개인 기억, 공식 지식 근거 및 권한 분리 | G-CONV-CONTEXT/MEMORY/SECURITY |
 | C-F03 | 복합 입력 분해, 독립 Task 및 늦은 결과 귀속, 재접속/복수 기기/복구 | G-CONV-ASYNC/RECONNECT/PERF |
 [상세](../ai/CONTINUOUS_CONVERSATION.md) 및 [검증](../delivery/CONVERSATION_DELIVERY.md). 기존 UI-001~012·D-006/D-042/D-047 유지. 제품 채택/구현 승인 전 설계 후보.
+
+## 모니터형 멀티 윈도우 — D-052 확정 UX
+모니터 기준 전체 가용 Viewport, 독립 Free-floating Window 자유 배치/겹침/조작, 기본 grid/dock/고정 card 구조 금지. AI가 동일 실제 업무 Sandbox/Tool 실행 상태와 검증된 결과를 origin Task window에 열고, 안전한 범위 내에서 조작/닫기 가능한 구조. Task 실행 및 화면 수명 분리. [상세](../ui/FREE_FLOATING_DESKTOP.md), [Tool 계약](../ui/MULTI_WINDOW_TOOLS.md), [검증](../delivery/MULTI_WINDOW_DELIVERY.md). 기존 UI-001~012, 실제 Tool/Plugin 및 지식 품질 기준 유지.

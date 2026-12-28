@@ -56,3 +56,6 @@ tasks/approvals/workspace/tools를 재사용하고 authorized artifact 참조를
 
 ## 지속 대화 UI — D-050 후보
 Command Bar의 기본 Channel 접수, Conversation Tool의 전체 timeline·topic 검색/선택/정정 및 reply-to, SSE ordered event/reconnect와 late task 결과 origin 표시. 화면 focus/Workspace 상태는 thread routing과 독립. TanStack Query 서버 상태와 Zustand UI 상태 경계 유지. [대화 설계](../docs/ai/CONTINUOUS_CONVERSATION.md).
+
+## Free-floating Desktop 및 Tool SDK — D-052/D-053
+DesktopShell은 full available viewport, fixed aspect/card/max-width/grid/dock 금지. Window Manager는 absolute world geometry + world↔viewport transform/zoom, 공통 z-layer 및 portal Command Bar, user lock/optional layout/restore. Tool Host는 manifest/versioned renderer/instance lifecycle, authorized task/session/artifact binding, UI ACK 및 실제 Tool status, independent remote viewport/input mapping. [Free-floating](../docs/ui/FREE_FLOATING_DESKTOP.md), [SDK](../docs/ui/MULTI_WINDOW_TOOLS.md). React/react-rnd 후보 등 라이브러리 확정 전 실제 DPI/zoom/화면·performance/E2E 검증.

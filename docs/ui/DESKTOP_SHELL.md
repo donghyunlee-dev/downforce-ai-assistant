@@ -4,9 +4,9 @@
 
 | ID | 확정 요구 | 상세 동작 및 수용 기준 |
 |---|---|---|
-| UI-001 | OS Desktop Shell | 로그인 후 업무 Desktop. 고정 메뉴/Dashboard 없음. Tool 및 창이 독립적으로 생성, 빈 업무 공간에서 시작 가능 |
+| UI-001 | OS Desktop Shell | 로그인 후 모니터형 전체 가용 Viewport Desktop. 고정 메뉴/Dashboard 및 격자/고정 docking 없음. Free-floating Tool 창이 독립적으로 생성, 빈 업무 공간에서 시작 가능 |
 | UI-002 | Floating Command Bar | 최상위 입력창, 자연어 대화·명령, 음성 전환·취소·실행 상태. 창 이동/최대화 중에도 접근 가능, 가려지지 않음 |
-| UI-003 | Window Manager | Drag 이동, Resize, Maximize/Restore, Minimize, Close, 포커스/Z-order. 키보드 제어, 화면 밖 창 복구 |
+| UI-003 | Window Manager | Drag 자유 이동·겹침, Resize, Maximize/Restore, Minimize, Close, 포커스/Z-order. 키보드 제어, 화면 밖 창 복구, 고정 격자 강제 금지 |
 | UI-004 | Tool Registry | 종류별 manifest 및 독립 컴포넌트, 같은 Tool 다중 Instance(예: 브라우저 3개). 창마다 독립 상태/데이터/권한 |
 | UI-005 | AI Driven UI | AI가 schema 기반 UI Command로 창 열기/닫기/이동/크기/배치/데이터 표시. 임의 JS·DOM·HTML 실행 금지, 사용자 작업 보존 |
 | UI-006 | Virtual Desktop | 업무별 독립 Workspace 생성/전환/복구. 다른 Desktop의 창/상태 섞임 금지 |
@@ -14,7 +14,7 @@
 | UI-008 | AI Cursor | 실제 AI 작업 대상 창/영역을 별도 Cursor/Highlight로 표시. 작업 중/완료/오류 상태와 사용자 포인터 구분 |
 | UI-009 | Workspace Restore | 사용자·Desktop별 창 크기/위치/상태/안전한 데이터 참조 저장, 재로그인 복원. 만료된 출처/권한/플러그인 검증, 실행 재현 금지 |
 | UI-010 | Infinite Canvas | Zoom/Pan으로 업무 영역 확장, 좌표 변환·포커스·창 이동 일관성, reset view |
-| UI-011 | Auto Layout | 여러 창 자동 배열·정렬·크기 조절. 사용자 잠금 창 보호, 미리보기·되돌리기 후보 |
+| UI-011 | Auto Layout | 요청 시 선택적 여러 창 자동 배열·정렬·크기 조절. 자유 배치를 기본으로 유지하고 사용자 잠금 창 보호, 미리보기·되돌리기 후보 |
 | UI-012 | Dynamic Plugin | 부족한 Tool 개발·테스트·등록·버전 관리 후 팀장 승인 시 활성. 코어 수정/권한 승격 금지, 롤백 |
 모든 12개 채택 완료, 구현은 미승인. 개발 순서 후보: Desktop Foundation(001~004) → AI Interaction(005/007/008) → Workspace Management(006/009) → Advanced Workspace(010/011) → Self-Evolution(012). 이 순서는 기존 P1~P6 단계 Gate와 조율한다.
 
@@ -51,3 +51,6 @@ UI Tool Registry는 화면 표시와 상호작용용이며 범용 Agent가 파�
 
 ## 지속형 대화 UX — D-050 후보
 [Continuous Conversation](../ai/CONTINUOUS_CONVERSATION.md)에 따라 기본 Command Bar/음성으로 사용자가 새 대화방을 직접 만들지 않고 질문을 계속하는 경험을 검토한다. 내부 Conversation Manager가 Topic/Thread를 자동 선택·생성한다. Conversation Tool은 전체 timeline/주제 검색·선택·정정·명시 신규/재개, 출처 및 origin Task의 상태 표시를 지원하는 후보. 독립 Window/Virtual Desktop과 기존 12개 UI 요구 그대로 유지. 늦은 백그라운드 결과는 원래 Topic/Task에 표시하고 사용자의 화면 포커스를 탈취하지 않는다.
+
+## 모니터형 Free-floating 기본 UX — D-052 확정
+[상세](FREE_FLOATING_DESKTOP.md) · [16:9 자유 배치 구성도](../architecture/FREE_FLOATING_DESKTOP.drawio). 브라우저 전체 가용 viewport, FHD/QHD/4K 및 다양한 종횡비·DPI를 고려하되 고정 aspect/좁은 카드·grid/dock 레이아웃 금지. Free-floating, 창 겹침·Z-order/사용자 이동 우선, Auto Layout 선택 기능. AI가 Sandbox의 실제 업무 Tool을 활용하고 창 열기/닫기/변경 등을 구조화 명령과 ACK로 수행하는 [Tool SDK·Task 바인딩](MULTI_WINDOW_TOOLS.md)을 연계한다. 구체 디자인/SDK/성능 수치는 PoC 후보.

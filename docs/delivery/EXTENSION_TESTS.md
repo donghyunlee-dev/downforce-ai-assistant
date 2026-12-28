@@ -105,3 +105,6 @@ PoC는 실제 서비스/격리 환경에서 검증한다. 테스트 외 Mock, �
 
 ## 지속형 대화 확장 검증 — D-050 후보
 [Conversation Delivery](CONVERSATION_DELIVERY.md) G-CONV-CHANNEL/ROUTE/CONTEXT/MEMORY/ASYNC/RECONNECT/SECURITY/UX/PERF로 자동 분리/복원/정정, Context budget, private memory, 비동기 결과·다기기, 권한 및 품질 실증을 수행한다. 기존 G-AGENT/G5-UI/G6/K-Gate 유지. 전부 NOT_RUN, 후보 채택·구현 별도 승인.
+
+## 모니터형 Free-floating / Tool Binding 검증 — D-052/D-053
+[Multi Window Delivery](MULTI_WINDOW_DELIVERY.md) G-DESKTOP-VIEWPORT/FREE/TRANSFORM/RESIZE/LAYOUT/RESTORE 및 G-WINDOW-AI-LOOP/BIND/LIFECYCLE/VIEWERS/REMOTE/SECURITY/RESOURCE. 동일 Sandbox의 실제 Tool 실행·창 여닫기/실제 상태/결과 바인딩, 사용자 이동/lock/focus·복원 및 FHD/QHD/4K/DPR 검증. 고정 grid/단순 UI simulation 실패. 기존 Gate와 연계, 전부 NOT_RUN.

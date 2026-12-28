@@ -80,3 +80,6 @@ P1은 단순 추론·접수만 검증하며 기존 Gate 순서를 유지한다. 
 
 ## 지속형 대화 성능/품질
 D-050 [Conversation Delivery](CONVERSATION_DELIVERY.md)의 multi-turn route/Context/summary/memory fidelity, 5인·다기기·late event 및 token/queue 비용 검증을 기존 G1~G6/K 검증과 연결한다. threshold/SLA는 별도 승인 대상, NOT_RUN.
+
+## Free-floating 모니터 및 작업 Tool 검증
+D-052 [멀티 윈도우 필수 인수 조건](MULTI_WINDOW_DELIVERY.md)을 기존 UI-001~012/G5-UI/G-TOOLS/G-PLUGIN/G-AGENT에 연결. 브라우저 가용 viewport/physical resolution/DPR/canvas zoom, 자유 배치·실제 원격 입력·Sandbox 실행 여부/Tool binding·result 검증 및 자원/접근권한에 대한 E2E 증거 요구. 실제 모니터 시험과 수치 승인 전 모두 NOT_RUN.

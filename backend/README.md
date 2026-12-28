@@ -63,3 +63,6 @@ Knowledge Service 내부 catalog, source, ingestion, knowledge, retrieval, evalu
 
 ## Continuous Conversation feature — D-050 후보
 기존 conversation/task/knowledge/memory feature를 확장하고 Channel/Topic/Thread/Turn/Part·ordered events, TopicRoutingPort/ContextComposer/PrivateRecallPort/SummaryJob, task origin mapping과 ACL repository로 분리한다. PostgreSQL DDL/이벤트 idempotency/summary CAS 및 test-first 구현은 승인 후. [DB](../docs/data/CONVERSATION_DATA_MODEL.md) 및 [개발 작업](../docs/delivery/CONVERSATION_DELIVERY.md).
+
+## 작업과 Window 바인딩 — D-053 후보
+workspace/window/tool instance/binding 및 UI Command Dispatcher·View Coordinator, task/run/sandbox/remote session/Artifact refs를 Core의 기존 feature/Port로 연계. 창 제어 command ACK와 실행 Tool/Task 성공 상태 분리. Task/Conversation origin refs와 사용자/리소스 ACL, layout revision, idempotency/sequences/reconnect; [Tool 계약](../docs/ui/MULTI_WINDOW_TOOLS.md), [개발 검증](../docs/delivery/MULTI_WINDOW_DELIVERY.md). 실제 모듈/SDK 확정 및 구현은 승인 별도.

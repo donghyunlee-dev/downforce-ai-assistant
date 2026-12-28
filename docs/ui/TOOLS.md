@@ -75,3 +75,6 @@ Tool은 독립적인 application lifecycle을 가진다. 하나의 Tool 타입�
 
 ## Tool의 역할 구분
 UI Tool은 결과 표현 및 조작, 실행 Tool은 Agent Runtime에서 인가된 데이터를 읽거나 작업을 수행하는 capability로 구분한다. Excel Viewer가 없더라도 범용 실행 환경이 실제 파일을 생성·검증하고 Artifact로 반환할 수 있어야 한다. 새 UI Plugin이 꼭 필요한 경우만 별도 승인 후 개발. [Runtime](../execution/AGENT_RUNTIME.md).
+
+## 멀티 윈도우 SDK 및 AI 실제 실행
+[Tool Instance/Binding](MULTI_WINDOW_TOOLS.md), [자유 배치 Desktop](FREE_FLOATING_DESKTOP.md) 적용. 각 Terminal/browser/Viewer는 독립 window/instance·인가된 binding 및 origin Task/Session/Artifact를 연결. AI가 Sandbox에서 실제 작업→OPEN/BIND/ACK→실행 관찰→검증 artifact 표시→필요 없는 AI-owned view를 안전하게 닫는 runtime 루프를 구체화한다. 창 닫기와 Task 종료를 분리. 무단 사용자 창 종료·격자 강제·가짜 로그 및 결과 표시 금지.

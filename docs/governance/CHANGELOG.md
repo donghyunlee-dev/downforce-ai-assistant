@@ -57,3 +57,8 @@
 - D-050 PROPOSED 및 D-051 OPEN 등록. [대화 아키텍처](../ai/CONTINUOUS_CONVERSATION.md), [Context·Memory](../ai/CONVERSATION_CONTEXT.md), [DB](../data/CONVERSATION_DATA_MODEL.md), [개발·품질](../delivery/CONVERSATION_DELIVERY.md), 2개 draw.io와 기존 UI/세션/Runtime/Scheduler/Knowledge/Memory/보안/API/개발·검증·DoD 연결.
 - 단일 사용자 timeline과 내부 Topic/Thread/Turn/Part/Task/Run 수명 분리, 자동 분류/복합 의도/이전 주제·사용자 정정, 안전한 context budget/요약/watermark·private 기억과 공용 지식 경계, 비동기 결과 원래 업무 귀속 및 복수 기기 재접속.
 - 기존 D-006/D-011/D-042/D-047 및 P1~P6 유지. 문서 보강 완료, 구현/기술 확정·실환경 시험 미진행/NOT_RUN.
+
+## 2026-12-29 — 모니터형 자유 배치 Window 및 Agent Sandbox 연결
+- D-052 확정 UX 조건, D-053 상세 후보 및 D-054 미결 등록. [Free-floating Desktop](../ui/FREE_FLOATING_DESKTOP.md), [멀티 윈도우 Tool SDK/AI 실행 바인딩](../ui/MULTI_WINDOW_TOOLS.md), [개발·검증](../delivery/MULTI_WINDOW_DELIVERY.md), 모니터 자유 배치/Task-Sandbox 연결 draw.io 2개와 기존 문서 연결.
+- default free-floating, 겹침/Z-order, 실제 monitor viewport/fullscreen 사용자 제약, 좌표/Pan/Zoom/DPI, 상태/복원·사용자 우선, UI Tool과 Sandbox process/Task/Artifact 분리. AI가 실제 Tool을 실행하며 창 열기/바인딩/ACK/결과 표시/안전한 닫기를 수행하는 실행 루프 구체화.
+- 기존 UI-001~012/D-012/D-013/D-042/D-046/D-047·P1~P6 유지. 격자/고정 docking 및 모의 작업 UI 대체 금지. 기술 채택/구현/설치·실환경 검증 전, NOT_RUN.

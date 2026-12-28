@@ -85,3 +85,6 @@ Feedback/Decision Memory, SkillVersion/Certification, EvaluationRun/Result, Dele
 
 ## 지속 대화 DB — D-050 후보
 [Conversation Data Model](CONVERSATION_DATA_MODEL.md)의 Channel/Topic/Conversation/Turn/Part·assignment/ordered event, context manifest·private summary/memory/source lineage 및 task origin refs가 기존 conversation/message/ai_run/task/evidence 논리 모델을 확장한다. D-048 tenant/Space/ACL 및 source 권한을 준수하며 개인 대화/요약을 전사 vector corpus에 자동 편입하지 않는다.
+
+## 창/Tool/실행 바인딩 데이터 — D-053 후보
+기존 workspace_layout/window_instance/tool_definition/task/artifact/agent_run 모델에 window mode/normal world bounds/viewport version/z-rank/locked, tool_instance(toolId/version/owner/workspace/state), window_binding(bindingId,instanceId,dataKind,authorizedRef/revision,origin turn/topic/task/run/attempt,remoteSession ref,sequence,expiry,visibility,state), ui_command_event(command id,expected layout version,target,origin,ACK) 연결을 검토한다. 권한·기하 상태·runtime 수명 분리, 사용자/팀/조직 경계의 FK 및 CAS 검증. secret/remote cookie/raw credentials 및 실행 명령을 layout에 저장하지 않는다. [계약](../ui/MULTI_WINDOW_TOOLS.md), [Viewport](../ui/FREE_FLOATING_DESKTOP.md).
